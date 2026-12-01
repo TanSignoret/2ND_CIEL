@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTF — Le grand CTF</title>
+    <link rel="stylesheet" href="../../Ressources/style.css">
+    <style>
+        /* ===== Nav bar ===== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: #101a33;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 8px 16px;
+            overflow-x: auto;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .25);
+        }
+
+        .navbar a {
+            color: #dfe6ff;
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            white-space: nowrap;
+            font-size: .92em;
+            font-weight: 500;
+        }
+
+        .navbar a:hover {
+            background: #2a3350;
+            color: #fff;
+        }
+
+        .navbar a.actif {
+            background: #1a4fb4;
+            color: #fff;
+        }
+
+        /* ===== Barre de score ===== */
+        .ctf-scorebar {
+            background: #101a33;
+            color: #fff;
+            padding: 14px 18px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .ctf-scorebar .score {
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .ctf-scorebar .score .num {
+            font-family: monospace;
+            font-size: 1.15em;
+            color: #7ee787;
+        }
+
+        .ctf-bar {
+            flex: 1;
+            min-width: 150px;
+            height: 10px;
+            background: #2a3350;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .ctf-bar>div {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #3f7dff, #7ee787);
+            transition: width .4s;
+        }
+
+        .btn-reset {
+            border: 1px solid #55628a;
+            background: transparent;
+            color: #aab6d8;
+            padding: 5px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: .85em;
+        }
+
+        .btn-reset:hover {
+            background: #2a3350;
+            color: #fff;
+        }
+
+        /* ===== Cartes de catégories (sommaire) ===== */
+        .themes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 14px;
+            margin: 20px 0;
+        }
+
+        .theme-card {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            background: #fff;
+            border: 1px solid #d5dbeb;
+            border-left: 5px solid #1a4fb4;
+            border-radius: 10px;
+            padding: 14px 16px;
+            transition: box-shadow .2s, transform .2s;
+        }
+
+        .theme-card:hover {
+            box-shadow: 0 4px 14px rgba(26, 79, 180, .15);
+            transform: translateY(-2px);
+        }
+
+        .theme-card .tc-titre {
+            font-weight: bold;
+            margin: 4px 0 2px;
+        }
+
+        .theme-card .tc-desc {
+            font-size: .85em;
+            color: #556;
+            margin-bottom: 8px;
+        }
+
+        .theme-card .tc-stats {
+            font-size: .8em;
+            color: #889;
+            font-family: monospace;
+        }
+
+        .theme-card .tc-bar {
+            height: 6px;
+            background: #e8ecf6;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .theme-card .tc-bar>div {
+            height: 100%;
+            width: 0%;
+            background: #2ea44f;
+            transition: width .4s;
+        }
+
+        /* ===== Section thématique ===== */
+        .theme-progress {
+            margin: 8px 0 16px;
+        }
+
+        .theme-progress .tp-label {
+            font-family: monospace;
+            font-size: .85em;
+            color: #556;
+        }
+
+        .theme-progress .tp-bar {
+            height: 8px;
+            background: #e8ecf6;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 4px;
+        }
+
+        .theme-progress .tp-bar>div {
+            height: 100%;
+            width: 0%;
+            background: #2ea44f;
+            transition: width .4s;
+        }
+
+        /* ===== Carte de défi ===== */
+        .chall {
+            background: #fff;
+            border: 1px solid #d5dbeb;
+            border-radius: 10px;
+            padding: 14px 18px;
+            margin: 12px 0;
+            position: relative;
+        }
+
+        .chall-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .chall-head h3 {
+            margin: 0;
+            font-size: 1.05em;
+            flex: 1;
+        }
+
+        .diff {
+            font-size: .78em;
+            font-weight: bold;
+            padding: 2px 10px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        .diff.facile {
+            background: #e6f7ea;
+            color: #1a7f37;
+        }
+
+        .diff.moyen {
+            background: #fff7e0;
+            color: #9a6700;
+        }
+
+        .diff.difficile {
+            background: #fdeaea;
+            color: #c0392b;
+        }
+
+        .chall-body {
+            margin: 10px 0;
+        }
+
+        .chall-check {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .flag-input {
+            font-family: monospace;
+            padding: 7px 12px;
+            min-width: 240px;
+            flex: 1;
+            border: 1px solid #99a;
+            border-radius: 6px;
+            background: #fbfcff;
+        }
+
+        .flag-input:focus {
+            outline: 2px solid #1a4fb4;
+        }
+
+        .btn-valider {
+            padding: 7px 18px;
+            border: none;
+            border-radius: 6px;
+            background: #1a4fb4;
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-valider:hover {
+            background: #163c8c;
+        }
+
+        .verdict {
+            font-weight: bold;
+            min-height: 1.2em;
+        }
+
+        .verdict.ok {
+            color: #1a7f37;
+        }
+
+        .verdict.ko {
+            color: #c0392b;
+        }
+
+        /* Défi validé */
+        .chall.valide {
+            border-color: #2ea44f;
+            background: #f4fcf5;
+        }
+
+        .chall.valide::before {
+            content: "✓ validé";
+            position: absolute;
+            top: -10px;
+            right: 14px;
+            background: #2ea44f;
+            color: #fff;
+            font-size: .75em;
+            font-weight: bold;
+            padding: 2px 10px;
+            border-radius: 12px;
+        }
+
+        .chall.valide .flag-input,
+        .chall.valide .btn-valider {
+            opacity: .55;
+        }
+
+        .chall.valide .btn-valider {
+            background: #555;
+            cursor: default;
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0)
+            }
+
+            25% {
+                transform: translateX(-5px)
+            }
+
+            75% {
+                transform: translateX(5px)
+            }
+        }
+
+        .chall.err .chall-check {
+            animation: shake .25s;
+        }
+
+        /* ===== Petits éléments repris des anciennes versions ===== */
+        .zone {
+            border: 1px solid #ccd;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin: 10px 0;
+            background: #fbfcff;
+        }
+
+        .flagbox {
+            font-family: monospace;
+            background: #f0f4ff;
+            border: 1px dashed #8899cc;
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        .survol-secret:hover::after {
+            content: " CIEL{css_hover_revele}";
+            font-family: monospace;
+            font-weight: bold;
+            color: #1a4fb4;
+        }
+
+        .sous-partie {
+            margin: 26px 0 6px;
+            padding-bottom: 4px;
+            border-bottom: 2px solid #e3e8f5;
+        }
+
+        .camouflage {
+            color: #ffffff;
+            background: #ffffff;
+        }
+
+        .media-secret {
+            display: none;
+        }
+
+        @media (max-width: 620px) {
+            .media-secret {
+                display: block;
+            }
+        }
+
+        .final {
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #1a7f37;
+            display: none;
+        }
+
+        /* Un comment a dit : CIEL{commentaire_css} — et les commentaires CSS ne s'affichent jamais à l'écran. */
+    </style>
+</head>
+
+<body>
+    <!-- Nav bar -->
+    <nav class="navbar" id="mainNav">
+        <a href="../../index.html">🏠 Accueil</a>
+        <a href="#m1">Hygiène numérique</a>
+        <a href="#m2">🖥️ Composants</a>
+        <a href="#m3">💻 OS</a>
+        <a href="#m4">🌐 Web</a>
+    </nav>
+
+    <header class="hero">
+        <div class="eyebrow">CTF — Le grand CTF · 4h</div>
+        <h1>🏆 Le grand CTF</h1>
+        <p class="lede">Quatre thématiques vues depuis la rentrée, <strong>28 défis</strong> classés par difficulté :
+            🟢 facile (5 pts) · 🟡 moyen (10 pts) · 🔴 difficile (15 pts).<br>Piochez, montez en difficulté,
+            validez vos flags ci-dessous — votre progression est enregistrée sur ce poste.</p>
+        <div class="chips">
+            <span class="chip">Seconde Bac Pro CIEL</span>
+            <span class="chip">28 défis</span>
+            <span class="chip">4h</span>
+        </div>
+    </header>
+
+    <div class="callout">
+        <span class="lbl">🎯 Règles du jeu</span>
+        <p>Chaque défi rapporte un <strong>flag</strong> de la forme <code class="flagbox">CIEL{...}</code>.</p>
+        <p>Tapez le flag dans la zone du défi puis cliquez sur <strong>Valider</strong> : le score monte automatiquement. Pour chaque flag : notez aussi
+        <strong>comment</strong> vous l'avez obtenu (2 phrases), dans le compte rendu.</p>
+        <p><strong>Les quatre thématiques sont
+                indépendantes</strong> : commencez par votre point fort.</p>
+        <p><strong>Internet autorisé</strong> (doc, recherches) · <strong>IA interdites</strong>.</p>
+    </div>
+
+    <!-- Sommaire : cartes de catégories -->
+    <section id="sommaire">
+        <div class="sec-head">
+            <span class="sec-num">00</span>
+            <h2>Les quatre thématiques</h2>
+            <span class="sec-tag">cliquez pour y aller</span>
+        </div>
+        <div class="themes-grid" id="themesGrid">
+            <a class="theme-card" href="#m1" data-theme="m1" style="border-left-color:#c0392b;">
+                <span>🧼</span>
+                <div class="tc-titre">M1 — Hygiène numérique</div>
+                <div class="tc-desc">Mots de passe, communication en ligne, mails pros.</div>
+                <div class="tc-stats">85 pts · 9 défis · <span class="tc-val">0</span> validés</div>
+                <div class="tc-bar">
+                    <div></div>
+                </div>
+            </a>
+            <a class="theme-card" href="#m2" data-theme="m2" style="border-left-color:#16a085;">
+                <span>🖥️</span>
+                <div class="tc-titre">M2 — Composants</div>
+                <div class="tc-desc">PC démonté, étiquettes, code source du cours.</div>
+                <div class="tc-stats">35 pts · 4 défis · <span class="tc-val">0</span> validés</div>
+                <div class="tc-bar">
+                    <div></div>
+                </div>
+            </a>
+            <a class="theme-card" href="#m3" data-theme="m3" style="border-left-color:#2980b9;">
+                <span>💻</span>
+                <div class="tc-titre">M3 — Système d'exploitation</div>
+                <div class="tc-desc">VM à importer, terminal, installation complète.</div>
+                <div class="tc-stats">35 pts · 3 défis · <span class="tc-val">0</span> validés</div>
+                <div class="tc-bar">
+                    <div></div>
+                </div>
+            </a>
+            <a class="theme-card" href="#m4" data-theme="m4" style="border-left-color:#f1c40f;">
+                <span>🌐</span>
+                <div class="tc-titre">M4 — Web : HTML, CSS, JS</div>
+                <div class="tc-desc">Douze flags cachés dans cette page : HTML, CSS, JS.</div>
+                <div class="tc-stats">115 pts · 12 défis · <span class="tc-val">0</span> validés</div>
+                <div class="tc-bar">
+                    <div></div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Barre de score (juste après le sommaire) -->
+    <div class="ctf-scorebar">
+        <span class="score">🏆 Score : <span class="num" id="scorePts">0</span>/270 pts · <span class="num"
+                id="scoreDefis">0</span>/27 défis</span>
+        <div class="ctf-bar">
+            <div id="barreGlobale"></div>
+        </div>
+        <button class="btn-reset" id="btnReset" title="Efface la progression enregistrée sur ce poste">↺ Remise à
+            zéro</button>
+    </div>
+
+    <!-- M1 -->
+    <section class="theme" id="m1">
+        <div class="sec-head">
+            <span class="sec-num">01</span>
+            <h2>🧼 M1 — Hygiène numérique</h2>
+            <span class="sec-tag">9 défis · 85 pts</span>
+        </div>
+        <div class="theme-progress">
+            <span class="tp-label">Avancement : <span class="tp-count">0/9</span> défis · <span
+                    class="tp-pts">0/85</span> pts</span>
+            <div class="tp-bar">
+                <div></div>
+            </div>
+        </div>
+
+        <h3 class="sous-partie">🔑 Mots de passe (4 défis)</h3>
+
+        <article class="chall" data-id="1.1" data-pts="5">
+            <div class="chall-head">
+                <span class="diff facile">🟢 5 pts</span>
+                <h3>Défi 1.1 — Le post-it</h3>
+            </div>
+            <div class="chall-body">
+                <p>Un ancien stagiaire a laissé une <strong>archive protégée</strong>
+                    (<code>coffre_stagiaire.zip</code>) et un post-it sur son écran : « <em>mot de passe =
+                        le prénom de mon chien + année de naissance. Mon chien s'appelle Rex, je suis né en 2008. Pour
+                        le bureau, c'est pareil sans l'année.</em> »</p>
+                <p>Voici l'archive : <a href="Ressources/coffre_stagiaire.zip" download>coffre_stagiaire.zip</a> à vous de trouver le flag.</p>
+            </div>
+            <div class="chall-check">
+                <input type="text" class="flag-input" placeholder="CIEL{...}" autocomplete="off">
+                <button class="btn-valider">Valider</button>
+                <span class="verdict"></span>
+            </div>
+        </article>
+
+        <article class="chall" data-id="1.2" data-pts="10">
+            <div class="chall-head">
+                <span class="diff moyen">🟡 10 pts</span>
+                <h3>Défi 1.2 — Autopsie du post-it</h3>
+            </div>
+            <div class="chall-body">
+                <p>Dans le compte rendu : citez <strong>quatre fautes d'hygiène numérique</strong> commises par ce stagiaire
+                    et proposez pour chacune <strong>la bonne pratique</strong>.<br>Montrez votre compte rendu au professeur : il vous remet le flag.</p>
+            </div>
+            <div class="chall-check">
+                <input type="text" class="flag-input" placeholder="CIEL{...}" autocomplete="off">
+                <button class="btn-valider">Valider</button>
+                <span class="verdict"></span>
+            </div>
+        </article>
+
+        <article class="chall" data-id="1.3" data-pts="10">
+            <div class="chall-head">
+                <span class="diff moyen">🟡 10 pts</span>
+                <h3>Défi 1.3 — Le mot de passe du coffre fort</h3>
+            </div>
+            <div class="chall-body">
+                <p>Sur un post-it à côté du bureau, le stagiaire vous trouver une feuille de notes avec marqué :</p>
+                <ul>
+                    <li>rocket2025</li>
+                    <li>GTA2026!</li>
+                    <li>1234567891011121314151617181920</li>
+                    <li>Horizon-Licorne-Vert-2026!</li>
+                    <li>AZERTY1234</li>
+                </ul>
+                <p>Selon vous, lequel est le mot de passe correct ? Et pourquoi les autres sont-ils faibles ?</p>
+                <p>Voici l'archive : <a href="Ressources/coffre_fort.zip" download>coffre_fort.zip</a> à vous de trouver le flag.
+                </p>
+            </div>
+            <div class="chall-check">
+                <input type="text" class="flag-input" placeholder="CIEL{...}" autocomplete="off">
+                <button class="btn-valider">Valider</button>
+                <span class="verdict"></span>
+            </div>
+        </article>
+        <h3 class="sous-partie">👥 Communication en ligne (2 défis)</h3>
+
+        <article class="chall" data-id="1.5" data-pts="10">
+            <div class="chall-head">
+                <span class="diff facile">🟢 10 pts</span>
+                <h3>Défi 1.5 — Le partage qui fuit</h3>
+            </div>
+            <div class="chall-body">
+                <p>Voici la capture du panneau de partage du planning de la professeur documentaliste :</p>
+                <img src="Ressources/panneau_partage.png" alt="Capture du panneau de partage">
+                <p>Identifiez les problèmes de sécurité dans cette configuration et notez-les dans votre compte rendu.</p>
+                <p>Un fois validé, le professeur vous remettra le flag.</p>
+            </div>
+            <div class="chall-check">
+                <input type="text" class="flag-input" placeholder="CIEL{...}" autocomplete="off">
+                <button class="btn-valider">Valider</button>
+                <span class="verdict"></span>
+            </div>
+        </article>
+
+        <article class="chall" data-id="1.6" data-pts="15">
+            <div class="chall-head">
+                <span class="diff difficile">🔴 15 pts</span>
+                <h3>Défi 1.6 — Le document sabordé</h3>
+            </div>
+            <div class="chall-body">
+                <p>Le document partagé <a href="https://drive.proton.me/urls/4JHW0NJCE8#ZXqF0kiacnmF" target="_blank">Planning révisions</a> a été modifié : la date du contrôle a changé !</p>
+                <p>Quelqu'un a caché le flag dans une des pages du document.</p>
+            </div>
+            <div class="chall-check">
+                <input type="text" class="flag-input" placeholder="CIEL{...}" autocomplete="off">
+                <button class="btn-valider">Valider</button>
+                <span class="verdict"></span>
+            </div>
+        </article>
+        <h3 class="sous-partie">✉️ Mails professionnels (3 défis)</h3>
+
+        <article class="chall" data-id="1.7" data-pts="10">
+            <div class="chall-head">
+                <span class="diff facile">🟢 10 pts</span>
+                <h3>Défi 1.7 — Le mail qui fâche</h3>
+            </div>
+            <div class="chall-body">
+                <p>Un apprenti a envoyé ce mail à un client :</p>
+                <div class="zone">
+                    <p><strong>De :</strong> pitchou38000@gmail.com<br>
+                        <strong>À :</strong> contact@atelier-fablab.fr<br>
+                        <strong>Objet :</strong> (vide)<br><br>
+                        bonjour madame
+                        je c pa si ces vous qui fallait contacter mais j'ai un probleme avec la machine que
+                        votre entreprise a livré chez nous ya 2 semaine elle fé un bruit bizar
+                        repondé moi vite svp c urgen<br><br>
+                        merci beaucoup
+                        luc
+                    </p>
+                </div>
+                <p>Relevez <strong>six erreurs</strong>, en justifiant les plus graves.<br>Le professeur valide votre liste et vous remet le flag.</p>
+            </div>
+            <div class="chall-check">
+                <input type="text" class="flag-input" placeholder="CIEL{...}" autocomplete="off">
+                <button class="btn-valider">Valider</button>
+                <span class="verdict"></span>
+            </div>
+        </article>
+
+        <article class="chall" data-id="1.8" data-pts="10">
+            <div class="chall-head">
+                <span class="diff moyen">🟡 10 pts</span>
+                <h3>Défi 1.8 — Le mail de réparation</h3>
+            </div>
+            <div class="chall-body">
+                <p>Rédigez un <strong>mail de candidature professionnel</strong> :</p>
+                <div class="zone">
+                    <p>Expéditeur : votre adresse mail professionnelle<br>
+                        Objectif : Candidature pour un stage de seconde dans le cadre de votre BAC Pro CIEL.<br>Vous contactez l'entreprise Re-phone pour votre stage de Janvier.<br><br>
+                        Un mail proffesionnel est attendu, avec un objet clair, sans fautes d'orthographe, une expression soignée, et une présentation et une demande claire.
+                    </p>
+                </div>
+                <strong>Envoyez-le au professeur depuis votre adresse de l'ENT</strong> : il joue le client et répond — le flag est
+                    dans sa réponse (si votre mail est acceptable). Votre mail doit aussi être dans votre compte rendu.</p>
+            </div>
+            <div class="chall-check">
+                <input type="text" class="flag-input" placeholder="CIEL{...}" autocomplete="off">
+                <button class="btn-valider">Valider</button>
+                <span class="verdict"></span>
+            </div>
+        </article>
+
+        <article class="chall" data-id="1.9" data-pts="15">
+            <div class="chall-head">
+                <span class="diff difficile">🔴 15 pts</span>
+                <h3>Défi 1.9 — Le mail qui pêche</h3>
+            </div>
+            <div class="chall-body">
+                <p>Vous avez reçu cet email « de votre banque » :</p>
+                    <div class="zone">
+                        <p><strong>De :</strong> Banque Horizon — Service Sécurité &lt;securite.clients@alerte-banque-horizon.fr&gt;<br>
+                            <strong>À :</strong> tous les élèves de la classe<br>
+                            <strong>Objet :</strong> ⚠️ Votre compte sera suspendu sous 24 heures — action requise<br>
+                            <strong>Reçu :</strong> ce matin, 6h42
+                        </p>
+                        <hr>
+                        <p>Cher client,</p>
+                        <p>Nous avons detecté une activité suspecte sur votre compte bancaire. Pour des raisons de
+                            sécurité, votre accès sera <strong>suspendu dans moins de 24 heures</strong> si vous ne
+                            confirmez pas vos identifiants sans attendre.</p>
+                        <p>Merci de cliquer immediatement sur le lien ci-dessous pour vérifier votre compte :</p>
+                        <p><a href="https://mail-rapide.xyz/CIEL{phishing_detecte}">https://www.banque-horizon.fr/verification-securite</a>
+                        </p>
+                        <p>Cordialement,<br>
+                            Le Service Sécurité de votre banque<br>
+                            <em>Ce message a été envoyé automatiquement, merci d'y répondre rapidement.</em>
+                        </p>
+                    </div>
+                <p>Dans votre compte rendu : expliquez de quel <strong>type de menace</strong> il s'agit et <strong>pourquoi</strong>.</p>
+            </div>
+            <div class="chall-check">
+                <input type="text" class="flag-input" placeholder="CIEL{...}" autocomplete="off">
+                <button class="btn-valider">Valider</button>
+                <span class="verdict"></span>
+            </div>
+        </article>
+    </section>
+
+    <!-- M2 : Composants -->
+    <section class="theme" id="m2">
+        <div class="sec-head">
+            <span class="sec-num">02</span>
+            <h2>🖥️ M2 — Composants de l'ordinateur</h2>
+            <span class="sec-tag">4 défis · 35 pts</span>
+        </div>
+        <div class="theme-progress">
+            <span class="tp-label">Avancement : <span class="tp-count">0/4</span> défis · <span
+                    class="tp-pts">0/35</span> pts</span>
+            <div class="tp-bar">
+                <div></div>
+            </div>
+        </div>
+
+        <article class="chall" data-id="2.1" data-pts="5">
+            <div class="chall-head">
+                <span class="diff facile">🟢 5 pts</span>
+                <h3>Défi 2.1 — Le flag du cours</h3>
+            </div>
+            <div class="chall-body">
+                <p>Un flag est caché dans le <strong>site du cours</strong>, dans un des cours de la séquence sur les ordinateurs. Fouillez les pages et vous trouverez le flag.</p>
+            </div>
+            <div class="chall-check">
+                <input type="text" class="flag-input" placeholder="CIEL{...}" autocomplete="off">
+                <button class="btn-valider">Valider</button>
+                <span class="verdict"></span>
+            </div>
+        </article>
+
+        <article class="chall" data-id="2.2" data-pts="5">
+            <div class="chall-head">
+                <span class="diff facile">🟢 5 pts</span>
+                <h3>Défi 2.2 — Le PC démonté</h3>
+            </div>
+            <div class="chall-body">
+                <p>Un PC ouvert est installé sur la paillasse du fond.</p>
+                <p>Identifiez le <strong>stockage</strong> et la <strong>mémoire</strong> du PC.</p>
+                <p>Présentez votre réponse au professeur et il vous donnera le flag.</p>
+            </div>
+            <div class="chall-check">
+                <input type="text" class="flag-input" placeholder="CIEL{...}" autocomplete="off">
+                <button class="btn-valider">Valider</button>
+                <span class="verdict"></span>
+            </div>
+        </article>
+
+        <article class="chall" data-id="2.3" data-pts="10">
+            <div class="chall-head">
+                <span class="diff difficile">🟡 10 pts</span>
+                <h3>Défi 2.3 — Mémoire</h3>
+            </div>
+            <div class="chall-body">
+                <p>Quel est la <strong>capacité de mémoire</strong> du PC, en <strong>bits</strong> ?</p>
+                <p>Flag remis après validation de l'explication. Notez votre réponse dans le compte rendu.</p>
+            </div>
+            <div class="chall-check">
+                <input type="text" class="flag-input" placeholder="CIEL{...}" autocomplete="off">
+                <button class="btn-valider">Valider</button>
+                <span class="verdict"></span>
+            </div>
+        </article>
+
+        <article class="chall" data-id="2.4" data-pts="15">
+            <div class="chall-head">
+                <span class="diff moyen">🔴 15 pts</span>
+                <h3>Défi 2.4 — Composants</h3>
+            </div>
+            <div class="chall-body">
+                <p>Identifiez le <strong>fabricant de la carte mère</strong> et le <strong>cavalier</strong> de sécurisation du
+                    BIOS.</p>
+                <p>Vérifiez-le auprès du professeur : il donnera le flag.</p>
+            </div>
+            <div class="chall-check">
+                <input type="text" class="flag-input" placeholder="CIEL{...}" autocomplete="off">
+                <button class="btn-valider">Valider</button>
+                <span class="verdict"></span>
+            </div>
+        </article>
+    </section>
+
+    <!-- M3 : OS -->
+    <section class="theme" id="m3">
+        <div class="sec-head">
+            <span class="sec-num">03</span>
+            <h2>💻 M3 — Système d'exploitation</h2>
+            <span class="sec-tag">3 défis · 35 pts</span>
+        </div>
+        <div class="theme-progress">
+            <span class="tp-label">Avancement : <span class="tp-count">0/3</span> défis · <span
+                    class="tp-pts">0/35</span> pts</span>
+            <div class="tp-bar">
+                <div></div>
+            </div>
+        </div>
+
+        <article class="chall" data-id="3.1" data-pts="10">
+            <div class="chall-head">
+                <span class="diff moyen">🟡 10 pts</span>
+                <h3>Défi 3.1 — Importer la VM</h3>
+            </div>
+            <div class="chall-body">
+                <p>Le professeur fournit <strong>vm-ctf.ova</strong>.</p>
+                <p>Dans VirtualBox : <em>Fichier → Importer une appliance</em> → démarrer.</p>
+                <p>Vérifiez avec <code>free -h</code> la RAM et <code>df -h</code> le disque. Les valeurs détectées sont-elles cohérentes avec les paramètres VirtualBox ?</p>
+                <p>Dans le compte rendu : qu'est-ce qu'un fichier <strong>.ova</strong> ?</p>
+                <p>Montrez vos valeurs au professeur et le flag vous sera remis.</p>
+            </div>
+            <div class="chall-check">
+                <input type="text" class="flag-input" placeholder="CIEL{...}" autocomplete="off">
+                <button class="btn-valider">Valider</button>
+                <span class="verdict"></span>
+            </div>
+        </article>
+
+        <article class="chall" data-id="3.2" data-pts="10">
+            <div class="chall-head">
+                <span class="diff moyen">🟡 10 pts</span>
+                <h3>Défi 3.2 — La chasse au flag terminal</h3>
+            </div>
+            <div class="chall-body">
+                <p>Sur la VM importée (utilisateur <code>technicien</code>, mot de passe <code>Ciel2026!</code>) :
+                    le flag est dans un <strong>dossier caché</strong> du dossier personnel (les dossiers cachés
+                    commencent par un point).</p>
+                <p>Avec <code>ls -a</code>, <code>cd</code> et <code>cat</code> : trouvez <code>flag.txt</code> et lisez-le.
+                </p>
+            </div>
+            <div class="chall-check">
+                <input type="text" class="flag-input" placeholder="CIEL{...}" autocomplete="off">
+                <button class="btn-valider">Valider</button>
+                <span class="verdict"></span>
+            </div>
+        </article>
+
+        <article class="chall" data-id="3.3" data-pts="20">
+            <div class="chall-head">
+                <span class="diff difficile">🔴 20 pts</span>
+                <h3>Défi 3.3 — Installez la vôtre</h3>
+            </div>
+            <div class="chall-body">
+                <p>Créez une <strong>nouvelle VM</strong> de zéro (comme en début d'année) et installez Ubuntu :
+                    ISO officiel, 4 Go de RAM minimum, disque 25 Go, installation complète avec un
+                    utilisateur (<code>ubuntu</code>, mot de passe <code>ubuntu</code>).</p>
+                <p>Flag remis par le professeur quand la VM boote seule.</p>
+            </div>
+            <div class="chall-check">
+                <input type="text" class="flag-input" placeholder="CIEL{...}" autocomplete="off">
+                <button class="btn-valider">Valider</button>
+                <span class="verdict"></span>
+            </div>
+        </article>
+    </section>
+
+    <!-- M4 : Web -->
+    <section class="theme" id="m4">
+        <div class="sec-head">
+            <span class="sec-num">04</span>
+            <h2>🌐 M4 — Web : HTML, CSS, JS</h2>
+            <span class="sec-tag">12 défis · 115 pts</span>
+        </div>
+        <div class="theme-progress">
+            <span class="tp-label">Avancement : <span class="tp-count">0/12</span> défis · <span
+                    class="tp-pts">0/115</span> pts</span>
+            <div class="tp-bar">
+                <div></div>
+            </div>
+        </div>
+        <p><strong>Douze flags se cachent dans cette page même</strong> : cinq dans le HTML, quatre dans le
+            CSS, trois dans le JavaScript. Vos outils : <kbd>Ctrl</kbd>+<kbd>U</kbd> (code source),
+            <kbd>F12</kbd> (onglets Éléments, Styles, Console), la souris, et un peu de recherche.
+        </p>
+        <!-- Cherchez bien : CIEL{html_source} -->
+
+        <h3 class="sous-partie">📄 Les 5 défis HTML</h3>
+
+        <article class="chall" data-id="4.1" data-pts="5">
+            <div class="chall-head">
+                <span class="diff facile">🟢 5 pts</span>
+                <h3>Défi 4.1 — Le commentaire</h3>
+            </div>
+            <div class="chall-body">
+                <p>Un flag se cache dans un <strong>commentaire HTML</strong> de la section M4 de cette page.
+                    Ouvrez le code source (<kbd>Ctrl</kbd>+<kbd>U</kbd>).</p>
+            </div>
+            <div class="chall-check">
+                <input type="text" class="flag-input" placeholder="CIEL{...}" autocomplete="off">
+                <button class="btn-valider">Valider</button>
+                <span class="verdict"></span>
+            </div>
+        </article>
+
+        <article class="chall" data-id="4.2" data-pts="5">
+            <div class="chall-head">
+                <span class="diff facile">🟢 5 pts</span>
+                <h3>Défi 4.2 — L'attribut indiscret</h3>
+            </div>
+            <div class="chall-body">
+                <p>Ce paragraphe semble anodin à l'écran… mais il transporte un attribut
+                    <strong>personnalisé</strong> qui ne s'affiche pas. Ouvrez l'onglet <strong>Éléments</strong>
+                    (<kbd>F12</kbd>) et inspectez-le, ou relisez le code source.
+                </p>
+                <p data-indice="Le flag : CIEL{attribut_cache}">📌 Ce paragraphe en sait plus qu'il n'en montre.</p>
+            </div>
+            <div class="chall-check">
+                <input type="text" class="flag-input" placeholder="CIEL{...}" autocomplete="off">
+                <button class="btn-valider">Valider</button>
+                <span class="verdict"></span>
+            </div>
+        </article>
+
+        <article class="chall" data-id="4.3" data-pts="10">
+            <div class="chall-head">
+                <span class="diff moyen">🟡 10 pts</span>
+                <h3>Défi 4.3 — Le message codé</h3>
+            </div>
+            <div class="chall-body">
+                <p>Dans le code source de cette section se cache une suite de <strong>entités HTML</strong>
+                    décimales (<code>&amp;#67;&amp;#73;…</code>) : chaque nombre correspond à un caractère
+                    (table ASCII).</p>
+                <!-- Indice muré : &#67;&#73;&#69;&#76;&#123;&#101;&#110;&#116;&#105;&#116;&#233;&#115;&#95;&#100;&#233;&#99;&#111;&#100;&#233;&#101;&#115;&#125; -->
+            </div>
+            <div class="chall-check">
+                <input type="text" class="flag-input" placeholder="CIEL{...}" autocomplete="off">
+                <button class="btn-valider">Valider</button>
+                <span class="verdict"></span>
+            </div>
+        </article>
+
+        <article class="chall" data-id="4.4" data-pts="10">
+            <div class="chall-head">
+                <span class="diff moyen">🟡 10 pts</span>
+                <h3>Défi 4.4 — Le bloc replié</h3>
+            </div>
+            <div class="chall-body">
+                <p>La balise HTML <code>&lt;details&gt;</code> masque son contenu tant qu'on ne clique pas sur
+                    son <strong>résumé</strong>. Un bloc de la section M4 nx27attend que vous… et si le clic ne
+                    suffit pas, l'onglet Éléments montrera son contenu de toute façon.</p>
+                <details>
+                    <summary>📜 Rien d'intéressant ici, promis</summary>
+                    <p>Le flag : <code class="flagbox">CIEL{details_ouverts}</code></p>
+                </details>
+            </div>
+            <div class="chall-check">
+                <input type="text" class="flag-input" placeholder="CIEL{...}" autocomplete="off">
+                <button class="btn-valider">Valider</button>
+                <span class="verdict"></span>
+            </div>
+        </article>
+
+        <article class="chall" data-id="4.5" data-pts="15">
+            <div class="chall-head">
+                <span class="diff difficile">🔴 15 pts</span>
+                <h3>Défi 4.5 — Le champ fantôme</h3>
+            </div>
+            <div class="chall-body">
+                <p>Cette page contient un <strong>champ de formulaire caché</strong>
+                    (<code>&lt;input type="hidden"&gt;</code>) : invisible à l'écran, mais bien présent dans
+                    la page. Débusquez-le dans l'onglet Éléments.</p>
+                <input type="hidden" name="piege" value="CIEL{champ_cache}">
+            </div>
+            <div class="chall-check">
+                <input type="text" class="flag-input" placeholder="CIEL{...}" autocomplete="off">
+                <button class="btn-valider">Valider</button>
+                <span class="verdict"></span>
+            </div>
+        </article>
+
+        <h3 class="sous-partie">🎨 Les 4 défis CSS</h3>
+
+        <article class="chall" data-id="4.6" data-pts="5">
+            <div class="chall-head">
+                <span class="diff facile">🟢 5 pts</span>
+                <h3>Défi 4.6 — Le survol</h3>
+            </div>
+            <div class="chall-body">
+                <p>Ce badge révèle quelque chose <strong>au survol</strong>… mais lisez plutôt la règle
+                    <code>.survol-secret:hover::after</code> dans les styles de la page :
+                </p>
+                <div class="zone">
+                    <p class="survol-secret">🎖️ Survolez ce badge (ou lisez le CSS)</p>
+                </div>
+            </div>
+            <div class="chall-check">
+                <input type="text" class="flag-input" placeholder="CIEL{...}" autocomplete="off">
+                <button class="btn-valider">Valider</button>
+                <span class="verdict"></span>
+            </div>
+        </article>
+
+        <article class="chall" data-id="4.7" data-pts="10">
+            <div class="chall-head">
+                <span class="diff moyen">🟡 10 pts</span>
+                <h3>Défi 4.7 — Le camouflage</h3>
+            </div>
+            <div class="chall-body">
+                <p>Un flag est écrit <strong>dans cette zone</strong>… mais il a la même couleur que le fond.
+                    Sélectionnez le texte (<kbd>Ctrl</kbd>+<kbd>A</kbd>), ou lisez la règle
+                    <code>.camouflage</code> dans le CSS.
+                </p>
+                <div class="zone">
+                    <p>Rien à voir ici… ou peut-être si : <span class="camouflage">CIEL{texte_invisible}</span>…</p>
+                </div>
+            </div>
+            <div class="chall-check">
+                <input type="text" class="flag-input" placeholder="CIEL{...}" autocomplete="off">
+                <button class="btn-valider">Valider</button>
+                <span class="verdict"></span>
+            </div>
+        </article>
+
+        <article class="chall" data-id="4.8" data-pts="10">
+            <div class="chall-head">
+                <span class="diff moyen">🟡 10 pts</span>
+                <h3>Défi 4.8 — L'écran sélectif</h3>
+            </div>
+            <div class="chall-body">
+                <p>Un bloc de la page ne s'affiche <strong>que si la fenêtre est étroite</strong> : il obéit à
+                    une <strong>media query</strong> CSS. Réduisez la fenêtre, ou utilisez le <strong>mode
+                        responsive</strong> des DevTools, ou lisez la règle dans le CSS.</p>
+                <div class="media-secret zone">
+                    <p>📱 Bien vu ! Le flag : <code class="flagbox">CIEL{media_query}</code></p>
+                </div>
+            </div>
+            <div class="chall-check">
+                <input type="text" class="flag-input" placeholder="CIEL{...}" autocomplete="off">
+                <button class="btn-valider">Valider</button>
+                <span class="verdict"></span>
+            </div>
+        </article>
+
+        <article class="chall" data-id="4.9" data-pts="15">
+            <div class="chall-head">
+                <span class="diff difficile">🔴 15 pts</span>
+                <h3>Défi 4.9 — Le commentaire de style</h3>
+            </div>
+            <div class="chall-body">
+                <p>Les CSS ont aussi leurs <strong>commentaires</strong> (<code>/* … */</code>) et ils ne
+                    s'affichent nulle part. Cherchez dans le bloc <code>&lt;style&gt;</code> de la page —
+                    l'onglet Éléments les montre aussi, dans le volet Styles.</p>
+            </div>
+            <div class="chall-check">
+                <input type="text" class="flag-input" placeholder="CIEL{...}" autocomplete="off">
+                <button class="btn-valider">Valider</button>
+                <span class="verdict"></span>
+            </div>
+        </article>
+
+        <h3 class="sous-partie">⚙️ Les 3 défis JavaScript</h3>
+
+        <article class="chall" data-id="4.10" data-pts="5">
+            <div class="chall-head">
+                <span class="diff facile">🟢 5 pts</span>
+                <h3>Défi 4.10 — Le coffre à l'envers</h3>
+            </div>
+            <div class="chall-body">
+                <p>Ce coffre vérifie un mot de passe <strong>dans votre navigateur</strong> : le code est
+                    visible. Lisez la fonction <code>ouvrirCoffreWeb</code> — le mot de passe y est caché
+                    <strong>à l'envers</strong>. Le coffre vous révèle alors le flag… que vous validez
+                    ci-dessous.
+                </p>
+                <div class="zone">
+                    <input type="text" id="mdpWeb" placeholder="mot de passe" autocomplete="off">
+                    <button onclick="ouvrirCoffreWeb()">Ouvrir</button>
+                    <p class="verdict" id="verdictWeb"></p>
+                </div>
+            </div>
+            <div class="chall-check">
+                <input type="text" class="flag-input" placeholder="CIEL{...}" autocomplete="off">
+                <button class="btn-valider">Valider</button>
+                <span class="verdict"></span>
+            </div>
+        </article>
+
+        <article class="chall" data-id="4.11" data-pts="10">
+            <div class="chall-head">
+                <span class="diff moyen">🟡 10 pts</span>
+                <h3>Défi 4.11 — Le coffre de César</h3>
+            </div>
+            <div class="chall-body">
+                <p>Ce second coffre chiffre le mot de passe avec le <strong>chiffre de César</strong>
+                    (décalage de 3 lettres, avec bouclage sur l'alphabet) avant de le comparer : le code
+                    contient le mot de passe <strong>déjà chiffré</strong>. Lisez la fonction
+                    <code>ouvrirCoffreCesar</code>, décalez les lettres de 3 en arrière… et ouvrez.
+                </p>
+                <div class="zone">
+                    <input type="text" id="mdpCesar" placeholder="mot de passe" autocomplete="off">
+                    <button onclick="ouvrirCoffreCesar()">Ouvrir</button>
+                    <p class="verdict" id="verdictCesar"></p>
+                </div>
+            </div>
+            <div class="chall-check">
+                <input type="text" class="flag-input" placeholder="CIEL{...}" autocomplete="off">
+                <button class="btn-valider">Valider</button>
+                <span class="verdict"></span>
+            </div>
+        </article>
+
+        <article class="chall" data-id="4.12" data-pts="15">
+            <div class="chall-head">
+                <span class="diff difficile">🔴 15 pts</span>
+                <h3>Défi 4.12 — La fonction endormie</h3>
+            </div>
+            <div class="chall-body">
+                <p>Le JavaScript de cette page définit une fonction qui <strong>ne s'exécute jamais toute
+                        seule</strong> : elle assemble le flag à partir de morceaux. Trouvez son nom dans le code,
+                    puis <strong>appelez-la vous-même</strong> dans l'onglet <strong>Console</strong> des
+                    DevTools.</p>
+            </div>
+            <div class="chall-check">
+                <input type="text" class="flag-input" placeholder="CIEL{...}" autocomplete="off">
+                <button class="btn-valider">Valider</button>
+                <span class="verdict"></span>
+            </div>
+        </article>
+    </section>
+
+    <p class="final" id="finalMsg">🎉 CTF terminé : les 28 défis sont validés ! Pensez au compte rendu sur Pronote.</p>
+
+    <!-- Compte rendu -->
+    <section id="compte-rendu">
+        <div class="sec-head">
+            <span class="sec-num">07</span>
+            <h2>Le compte rendu</h2>
+            <span class="sec-tag">Sur Pronote en PDF</span>
+        </div>
+        <p>Un compte rendu <strong>individuel</strong> à déposer sur Pronote (document PDF), contenant :
+        </p>
+        <ol class="steps">
+            <li class="step">
+                <span class="step-num">1</span>
+                <div class="step-head">
+                    <span class="step-title">L'en-tête</span>
+                </div>
+                <div class="step-body">
+                    <p>Nom, date, score total affiché en haut de page, liste des défis essayés.</p>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">2</span>
+                <div class="step-head">
+                    <span class="step-title">Le tableau des flags</span>
+                </div>
+                <div class="step-body">
+                    <p>Pour chaque défi réussi : le flag + la méthode en 2 phrases (quel outil, quelle
+                        manipulation). Un flag sans méthode ne compte pas.</p>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">3</span>
+                <div class="step-head">
+                    <span class="step-title">Les productions attendues</span>
+                </div>
+                <div class="step-body">
+                    <p>Les réponses aux défis qui demandent un travail écrit (mail, explication).
+                    </p>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">4</span>
+                <div class="step-head">
+                    <span class="step-title">Le bilan (10 lignes)</span>
+                </div>
+                <div class="step-body">
+                    <p>Ce que ce CTF vous a appris <strong>sur la sécurité au quotidien</strong> : mots de
+                        passe, partages, mails. Une faute d'hygiène que vous ne ferez plus.</p>
+                </div>
+            </li>
+        </ol>
+        <div class="callout">
+            <span class="lbl">📊 Notation</span>
+            <p>28 défis : 285 pts · compte rendu complet et soigné : <strong>obligatoire</strong> (sans lui,
+                les flags ne comptent que pour moitié).</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>Seconde Bac Pro CIEL — Lycée Charlie Chaplin</strong></p>
+        <p>TP réalisé par <strong>Tanguy Signoret</strong> | <a
+                href="mailto:tanguy.signoret@ac-lyon.fr">tanguy.signoret@ac-lyon.fr</a></p>
+        <p>Mise à jour : novembre 2026</p>
+    </footer>
+
+    <script>
+        /* ===== Coffre JS du défi 4.10 (le mot de passe y est caché à l'envers) ===== */
+        function ouvrirCoffreWeb() {
+            var essai = document.getElementById('mdpWeb').value;
+            var secret = 'leicuaeser'.split('').reverse().join('');
+            if (essai.toLowerCase() === secret) {
+                document.getElementById('verdictWeb').textContent =
+                    '🔓 Coffre ouvert ! Flag : CIEL{js_compris}';
+            } else {
+                document.getElementById('verdictWeb').textContent = '🔒 Mot de passe refusé.';
+            }
+        }
+
+        /* ===== Coffre JS du défi 4.11 (chiffre de César, décalage de 3) =====
+           Le mot de passe correct est stocké CHIFFRÉ ici (chaque lettre décalée de +3).
+           La machine décale la saisie de +3 avant de comparer : ouvrez avec le mot de passe en clair. */
+        function chiffrerCesar(texte) {
+            var sortie = '';
+            for (var i = 0; i < texte.length; i++) {
+                var c = texte.charCodeAt(i);
+                if (c >= 97 && c <= 122) { sortie += String.fromCharCode((c - 97 + 3) % 26 + 97); }
+                else { sortie += texte.charAt(i); }
+            }
+            return sortie;
+        }
+        function ouvrirCoffreCesar() {
+            var essai = document.getElementById('mdpCesar').value.toLowerCase();
+            if (chiffrerCesar(essai) === 'vwborvdih') {
+                document.getElementById('verdictCesar').textContent =
+                    '🔓 Coffre ouvert ! Flag : CIEL{cesar_dechiffre}';
+            } else {
+                document.getElementById('verdictCesar').textContent = '🔒 Mot de passe refusé.';
+            }
+        }
+
+        /* ===== Fonction endormie du défi 4.12 =====
+           Cette fonction assemble le flag à partir de morceaux… mais rien dans la page
+           ne l'appelle. À vous de la réveiller, dans la Console des DevTools. */
+        var morceauxConsole = ['CIEL{', 'conso', 'le_ma', 'itre}'];
+        function reveillerConsole() {
+            return morceauxConsole.join('');
+        }
+
+        /* ===== Validation des flags =====
+           Les flags ne sont PAS stockés en clair dans cette page : seule leur
+           empreinte SHA-256 (non réversible) est comparée à celle de votre saisie. */
+        var EMPREINTES = {
+            "1.1": "447bfce0fc1f8d13c512a0b1fb31ce57576583e6f1682889d096d8d6ca771554",
+            "1.2": "0d7db0cc3a8d7a2c8a257dcc29156fcbc89a5074f7bbd3aae62c317f7cebf8a6",
+            "1.3": "3acf623a726db01791a57cadb59a7d75fe7dc5542782273fe0f33a076378df0f",
+            "1.4": "8c17fdc370c0cb28c34ac494c50c5424927480454beaa91132d891695e12bf38",
+            "1.5": "6ebc7c2c84cc21e36078e8160c2f6bfadc525f15d2c187320b3a7718579b7541",
+            "1.6": "19e54db5be7caeb3df121609d9c84443e3cd7230315a0e7a46a90f14f56a50ec",
+            "1.7": "4904bdaffb97951ac4a0fc1578e5bd4d6742a5eea19ece82abdda3c8a46a219d",
+            "1.8": "93baf2533d29b180cb7ab82b1bb7c51202860f71910b0db1f5c6f106f518cccb",
+            "1.9": "478ad03edb46914f8506da243ab296446a6abd0512ec176db50f9fba282cd2f7",
+            "2.1": "b514d3ea2efb6e8ec222967543b4bbceae1bef44b451ed77467bdda907d3a19e",
+            "2.2": "bad7fd3a807bab55c4c127c1023d6630bcc732a3b0b57c3d645e618eda1376ae",
+            "2.3": "5c24e626624092a2caf275b5f80e181651db83061a035cdb192ef845b0be15e0",
+            "2.4": "a602bb4d063af86255cf42714c486cc0bf81d66072d13f17dce3dbfc5b7feb3f",
+            "3.1": "6f0c0b3282139bb78c2c7de9b98af41af86d966e2bc054cabe633ed012c8817f",
+            "3.2": "bb0ec5a91dc0d747baf23866b60c9142d7e9b795c528da6d3ebfc95303d5a3c2",
+            "3.3": "22d716dac77c5e6425eea15cdaaeac75a53f222bc644487cd85ee133e7ad9c11",
+            "4.1": "d8e13e4bf25f7741a1b0344780ca9097a021d5569dfb5ea1f1806fb2794fd991",
+            "4.2": "a43f6410e9e2e562c2ef593c7bd35211dec472941a0ea6ce64b5a442601bc655",
+            "4.3": "121398d3d762f9b921e7ec9d5139497ccaeb06eb80b2800cc79abe8bd91f2982",
+            "4.4": "871b3e446e7452368418d44219f17cd801848b6730e5f35d7c025fecde1ffe7f",
+            "4.5": "68a150d5330bc6e615352dd5022931c172326eab6e7385f9cc509f5a35f42ee7",
+            "4.6": "06a7bc1a9038f2fc4c6898d85393f50de85a5085f23d97be958a188cafcca18b",
+            "4.7": "c2b0c8f011a0fb24ace364e96ae3ca44d3606f252304fb7e02722bc738297291",
+            "4.8": "9dc60046320d9b31d6714efab7fadb829bbbe5ece009e9122df29f78d3a9ff73",
+            "4.9": "a9d0b6e1d00fa1243e5f44d1d850f4c199ba9956a33231c5fd0364111527f518",
+            "4.10": "faebd2e911ca4e36237d997db1fe569de9b6de8447fe83bef588b491ef1222e9",
+            "4.11": "2049152d16595546449d8a8814ab7c709e3e4612775efeee177be771126597f7",
+            "4.12": "e094f5ee4605472d45d93d3ec19c6805b57ce518351aedd1cfd849d13588458c"
+        };
+
+        var CLE = 'ctf-revisions-v2';
+
+        /* SHA-256 pur JavaScript (fonctionne aussi en local, sans serveur) */
+        function sha256(ascii) {
+            function rr(v, a) { return (v >>> a) | (v << (32 - a)); }
+            var maxWord = Math.pow(2, 32), result = '', words = [],
+                bits = ascii.length * 8, hash = [], k = [], pc = 0, comp = {},
+                i, j, candidate;
+            for (candidate = 2; pc < 64; candidate++) {
+                if (!comp[candidate]) {
+                    for (i = 0; i < 313; i += candidate) comp[i] = candidate;
+                    hash[pc] = (Math.pow(candidate, .5) * maxWord) | 0;
+                    k[pc++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
+                }
+            }
+            ascii += '\x80';
+            while ((ascii.length % 64) - 56) ascii += '\x00';
+            for (i = 0; i < ascii.length; i++) {
+                j = ascii.charCodeAt(i);
+                if (j >> 8) return '';
+                words[i >> 2] |= j << ((3 - i) % 4) * 8;
+            }
+            words[words.length] = (bits / maxWord) | 0;
+            words[words.length] = bits;
+            for (j = 0; j < words.length; j += 16) {
+                var w = words.slice(j, j + 16), old = hash.slice(0, 8);
+                for (i = 0; i < 64; i++) {
+                    var w15 = w[i - 15], w2 = w[i - 2], a = hash[0], e = hash[4],
+                        t1 = hash[7] + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25)) +
+                            ((e & hash[5]) ^ (~e & hash[6])) + k[i] +
+                            (w[i] = i < 16 ? w[i] : (w[i - 16] +
+                                (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3)) + w[i - 7] +
+                                (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))) | 0),
+                        t2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) +
+                            ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+                    hash = [(t1 + t2) | 0].concat(hash.slice(0, 7));
+                    hash[4] = (hash[4] + t1) | 0;
+                }
+                for (i = 0; i < 8; i++) hash[i] = (hash[i] + old[i]) | 0;
+            }
+            for (i = 0; i < 8; i++) {
+                for (j = 3; j + 1; j--) {
+                    var b = (hash[i] >> (j * 8)) & 255;
+                    result += ((b < 16) ? '0' : '') + b.toString(16);
+                }
+            }
+            return result;
+        }
+
+        function lireProgression() {
+            try { return JSON.parse(localStorage.getItem(CLE)) || {}; }
+            catch (e) { return {}; }
+        }
+        function ecrireProgression(p) {
+            try { localStorage.setItem(CLE, JSON.stringify(p)); } catch (e) { }
+        }
+
+        function marquerValide(card, silencieux) {
+            card.classList.add('valide');
+            var input = card.querySelector('.flag-input'),
+                btn = card.querySelector('.btn-valider'),
+                verdict = card.querySelector('.verdict');
+            input.disabled = true; btn.disabled = true;
+            verdict.textContent = '✓ Flag accepté · +' + card.dataset.pts + ' pts';
+            verdict.className = 'verdict ok';
+            if (!silencieux) input.value = input.value;
+        }
+
+        function majAvancement() {
+            var prog = lireProgression();
+            var totalPts = 0, totalDefis = 0;
+            document.querySelectorAll('section.theme').forEach(function (theme) {
+                var cards = theme.querySelectorAll('.chall'),
+                    nb = cards.length, ptsTheme = 0, ptsVal = 0, val = 0;
+                cards.forEach(function (c) {
+                    var p = parseInt(c.dataset.pts, 10);
+                    ptsTheme += p;
+                    if (prog[c.dataset.id]) { val++; ptsVal += p; totalPts += p; }
+                });
+                totalDefis += val;
+                theme.querySelector('.tp-count').textContent = val + '/' + nb;
+                theme.querySelector('.tp-pts').textContent = ptsVal + '/' + ptsTheme;
+                theme.querySelector('.tp-bar > div').style.width =
+                    Math.round(100 * val / nb) + '%';
+                /* carte du sommaire */
+                var carte = document.querySelector('.theme-card[data-theme="' + theme.id + '"]');
+                if (carte) {
+                    carte.querySelector('.tc-val').textContent = val;
+                    carte.querySelector('.tc-bar > div').style.width =
+                        Math.round(100 * val / nb) + '%';
+                }
+            });
+            document.getElementById('scorePts').textContent = totalPts;
+            document.getElementById('scoreDefis').textContent = totalDefis;
+            document.getElementById('barreGlobale').style.width =
+                Math.round(100 * totalPts / 285) + '%';
+            document.getElementById('finalMsg').style.display = (totalDefis === 28) ? 'block' : 'none';
+        }
+
+        document.querySelectorAll('.chall').forEach(function (card) {
+            var input = card.querySelector('.flag-input'),
+                btn = card.querySelector('.btn-valider'),
+                verdict = card.querySelector('.verdict');
+            function verifier() {
+                var saisie = input.value.trim().toLowerCase();
+                if (!saisie) return;
+                var h = sha256(saisie);
+                if (EMPREINTES[card.dataset.id] && h === EMPREINTES[card.dataset.id]) {
+                    var prog = lireProgression();
+                    prog[card.dataset.id] = 1;
+                    ecrireProgression(prog);
+                    marquerValide(card, true);
+                    majAvancement();
+                } else {
+                    verdict.textContent = '✗ Flag incorrect — réessayez.';
+                    verdict.className = 'verdict ko';
+                    card.classList.remove('err');
+                    void card.offsetWidth;
+                    card.classList.add('err');
+                }
+            }
+            btn.addEventListener('click', verifier);
+            input.addEventListener('keydown', function (ev) {
+                if (ev.key === 'Enter') verifier();
+            });
+        });
+
+        document.getElementById('btnReset').addEventListener('click', function () {
+            if (confirm('Effacer toute la progression de ce poste ? (à faire entre deux binômes)')) {
+                ecrireProgression({});
+                document.querySelectorAll('.chall').forEach(function (c) {
+                    c.classList.remove('valide');
+                    var i = c.querySelector('.flag-input'), b = c.querySelector('.btn-valider'),
+                        v = c.querySelector('.verdict');
+                    i.disabled = false; b.disabled = false; i.value = '';
+                    v.textContent = ''; v.className = 'verdict';
+                });
+                majAvancement();
+            }
+        });
+
+        /* Restauration au chargement */
+        (function () {
+            var prog = lireProgression();
+            document.querySelectorAll('.chall').forEach(function (c) {
+                if (prog[c.dataset.id]) marquerValide(c, true);
+            });
+            majAvancement();
+        })();
+
+        /* Lien actif dans la nav bar selon la section visible */
+        (function () {
+            var liens = document.querySelectorAll('#mainNav a[href^="#"]');
+            var sections = [];
+            liens.forEach(function (l) {
+                var s = document.querySelector(l.getAttribute('href'));
+                if (s) sections.push({ lien: l, section: s });
+            });
+            function majNav() {
+                var y = window.scrollY + 120, courant = sections[0];
+                sections.forEach(function (s) {
+                    if (s.section.offsetTop <= y) courant = s;
+                });
+                sections.forEach(function (s) { s.lien.classList.remove('actif'); });
+                if (courant) courant.lien.classList.add('actif');
+            }
+            window.addEventListener('scroll', majNav);
+            majNav();
+        })();
+    </script>
+</body>
+
+</html>
