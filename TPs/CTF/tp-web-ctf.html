@@ -387,7 +387,7 @@
     <!-- Nav bar -->
     <nav class="navbar" id="mainNav">
         <a href="../../index.html">🏠 Accueil</a>
-        <a href="#m1">Hygiène numérique</a>
+        <a href="#m1">🧼 Hygiène numérique</a>
         <a href="#m2">🖥️ Composants</a>
         <a href="#m3">💻 OS</a>
         <a href="#m4">🌐 Web</a>
@@ -396,12 +396,12 @@
     <header class="hero">
         <div class="eyebrow">CTF — Le grand CTF · 4h</div>
         <h1>🏆 Le grand CTF</h1>
-        <p class="lede">Quatre thématiques vues depuis la rentrée, <strong>28 défis</strong> classés par difficulté :
-            🟢 facile (5 pts) · 🟡 moyen (10 pts) · 🔴 difficile (15 pts).<br>Piochez, montez en difficulté,
+        <p class="lede">Quatre thématiques vues depuis la rentrée, <strong>27 défis</strong> classés par difficulté :
+            🟢 facile (5 pts) · 🟡 moyen (10 pts) · 🔴 difficile (15-20 pts).<br>Piochez, montez en difficulté,
             validez vos flags ci-dessous — votre progression est enregistrée sur ce poste.</p>
         <div class="chips">
             <span class="chip">Seconde Bac Pro CIEL</span>
-            <span class="chip">28 défis</span>
+            <span class="chip">27 défis · 275 pts</span>
             <span class="chip">4h</span>
         </div>
     </header>
@@ -409,8 +409,10 @@
     <div class="callout">
         <span class="lbl">🎯 Règles du jeu</span>
         <p>Chaque défi rapporte un <strong>flag</strong> de la forme <code class="flagbox">CIEL{...}</code>.</p>
-        <p>Tapez le flag dans la zone du défi puis cliquez sur <strong>Valider</strong> : le score monte automatiquement. Pour chaque flag : notez aussi
-        <strong>comment</strong> vous l'avez obtenu (2 phrases), dans le compte rendu.</p>
+        <p>Tapez le flag dans la zone du défi puis cliquez sur <strong>Valider</strong> : le score monte
+            automatiquement. Pour chaque flag : notez aussi
+            <strong>comment</strong> vous l'avez obtenu (2 phrases), dans le compte rendu.
+        </p>
         <p><strong>Les quatre thématiques sont
                 indépendantes</strong> : commencez par votre point fort.</p>
         <p><strong>Internet autorisé</strong> (doc, recherches) · <strong>IA interdites</strong>.</p>
@@ -428,7 +430,7 @@
                 <span>🧼</span>
                 <div class="tc-titre">M1 — Hygiène numérique</div>
                 <div class="tc-desc">Mots de passe, communication en ligne, mails pros.</div>
-                <div class="tc-stats">85 pts · 9 défis · <span class="tc-val">0</span> validés</div>
+                <div class="tc-stats">85 pts · 8 défis · <span class="tc-val">0</span> validés</div>
                 <div class="tc-bar">
                     <div></div>
                 </div>
@@ -446,7 +448,7 @@
                 <span>💻</span>
                 <div class="tc-titre">M3 — Système d'exploitation</div>
                 <div class="tc-desc">VM à importer, terminal, installation complète.</div>
-                <div class="tc-stats">35 pts · 3 défis · <span class="tc-val">0</span> validés</div>
+                <div class="tc-stats">40 pts · 3 défis · <span class="tc-val">0</span> validés</div>
                 <div class="tc-bar">
                     <div></div>
                 </div>
@@ -465,7 +467,7 @@
 
     <!-- Barre de score (juste après le sommaire) -->
     <div class="ctf-scorebar">
-        <span class="score">🏆 Score : <span class="num" id="scorePts">0</span>/270 pts · <span class="num"
+        <span class="score">🏆 Score : <span class="num" id="scorePts">0</span>/275 pts · <span class="num"
                 id="scoreDefis">0</span>/27 défis</span>
         <div class="ctf-bar">
             <div id="barreGlobale"></div>
@@ -479,17 +481,17 @@
         <div class="sec-head">
             <span class="sec-num">01</span>
             <h2>🧼 M1 — Hygiène numérique</h2>
-            <span class="sec-tag">9 défis · 85 pts</span>
+            <span class="sec-tag">8 défis · 85 pts</span>
         </div>
         <div class="theme-progress">
-            <span class="tp-label">Avancement : <span class="tp-count">0/9</span> défis · <span
+            <span class="tp-label">Avancement : <span class="tp-count">0/8</span> défis · <span
                     class="tp-pts">0/85</span> pts</span>
             <div class="tp-bar">
                 <div></div>
             </div>
         </div>
 
-        <h3 class="sous-partie">🔑 Mots de passe (4 défis)</h3>
+        <h3 class="sous-partie">🔑 Mots de passe (3 défis)</h3>
 
         <article class="chall" data-id="1.1" data-pts="5">
             <div class="chall-head">
@@ -501,7 +503,8 @@
                     (<code>coffre_stagiaire.zip</code>) et un post-it sur son écran : « <em>mot de passe =
                         le prénom de mon chien + année de naissance. Mon chien s'appelle Rex, je suis né en 2008. Pour
                         le bureau, c'est pareil sans l'année.</em> »</p>
-                <p>Voici l'archive : <a href="Ressources/coffre_stagiaire.zip" download>coffre_stagiaire.zip</a> à vous de trouver le flag.</p>
+                <p>Voici l'archive : <a href="Ressources/coffre_stagiaire.zip" download>coffre_stagiaire.zip</a> à vous
+                    de trouver le flag.</p>
             </div>
             <div class="chall-check">
                 <input type="text" class="flag-input" placeholder="CIEL{...}" autocomplete="off">
@@ -516,8 +519,10 @@
                 <h3>Défi 1.2 — Autopsie du post-it</h3>
             </div>
             <div class="chall-body">
-                <p>Dans le compte rendu : citez <strong>quatre fautes d'hygiène numérique</strong> commises par ce stagiaire
-                    et proposez pour chacune <strong>la bonne pratique</strong>.<br>Montrez votre compte rendu au professeur : il vous remet le flag.</p>
+                <p>Dans le compte rendu : citez <strong>quatre fautes d'hygiène numérique</strong> commises par ce
+                    stagiaire
+                    et proposez pour chacune <strong>la bonne pratique</strong>.<br>Montrez votre compte rendu au
+                    professeur : il vous remet le flag.</p>
             </div>
             <div class="chall-check">
                 <input type="text" class="flag-input" placeholder="CIEL{...}" autocomplete="off">
@@ -532,7 +537,7 @@
                 <h3>Défi 1.3 — Le mot de passe du coffre fort</h3>
             </div>
             <div class="chall-body">
-                <p>Sur un post-it à côté du bureau, le stagiaire vous trouver une feuille de notes avec marqué :</p>
+                <p>Sur un post-it à côté du bureau, le stagiaire a laissé une feuille de notes avec marqué :</p>
                 <ul>
                     <li>rocket2025</li>
                     <li>GTA2026!</li>
@@ -541,7 +546,8 @@
                     <li>AZERTY1234</li>
                 </ul>
                 <p>Selon vous, lequel est le mot de passe correct ? Et pourquoi les autres sont-ils faibles ?</p>
-                <p>Voici l'archive : <a href="Ressources/coffre_fort.zip" download>coffre_fort.zip</a> à vous de trouver le flag.
+                <p>Voici l'archive : <a href="Ressources/coffre_fort.zip" download>coffre_fort.zip</a> à vous de trouver
+                    le flag.
                 </p>
             </div>
             <div class="chall-check">
@@ -550,6 +556,7 @@
                 <span class="verdict"></span>
             </div>
         </article>
+
         <h3 class="sous-partie">👥 Communication en ligne (2 défis)</h3>
 
         <article class="chall" data-id="1.5" data-pts="10">
@@ -558,10 +565,11 @@
                 <h3>Défi 1.5 — Le partage qui fuit</h3>
             </div>
             <div class="chall-body">
-                <p>Voici la capture du panneau de partage du planning de la professeur documentaliste :</p>
+                <p>Voici la capture du panneau de partage du planning de la professeure documentaliste :</p>
                 <img src="Ressources/panneau_partage.png" alt="Capture du panneau de partage">
-                <p>Identifiez les problèmes de sécurité dans cette configuration et notez-les dans votre compte rendu.</p>
-                <p>Un fois validé, le professeur vous remettra le flag.</p>
+                <p>Identifiez les problèmes de sécurité dans cette configuration et notez-les dans votre compte rendu.
+                </p>
+                <p>Une fois validé, le professeur vous remettra le flag.</p>
             </div>
             <div class="chall-check">
                 <input type="text" class="flag-input" placeholder="CIEL{...}" autocomplete="off">
@@ -576,7 +584,8 @@
                 <h3>Défi 1.6 — Le document sabordé</h3>
             </div>
             <div class="chall-body">
-                <p>Le document partagé <a href="https://drive.proton.me/urls/4JHW0NJCE8#ZXqF0kiacnmF" target="_blank">Planning révisions</a> a été modifié : la date du contrôle a changé !</p>
+                <p>Le document partagé <a href="https://drive.proton.me/urls/4JHW0NJCE8#ZXqF0kiacnmF"
+                        target="_blank">Planning révisions</a> a été modifié : la date du contrôle a changé !</p>
                 <p>Quelqu'un a caché le flag dans une des pages du document.</p>
             </div>
             <div class="chall-check">
@@ -585,6 +594,7 @@
                 <span class="verdict"></span>
             </div>
         </article>
+
         <h3 class="sous-partie">✉️ Mails professionnels (3 défis)</h3>
 
         <article class="chall" data-id="1.7" data-pts="10">
@@ -606,7 +616,8 @@
                         luc
                     </p>
                 </div>
-                <p>Relevez <strong>six erreurs</strong>, en justifiant les plus graves.<br>Le professeur valide votre liste et vous remet le flag.</p>
+                <p>Relevez <strong>six erreurs</strong>, en justifiant les plus graves.<br>Le professeur valide votre
+                    liste et vous remet le flag.</p>
             </div>
             <div class="chall-check">
                 <input type="text" class="flag-input" placeholder="CIEL{...}" autocomplete="off">
@@ -618,18 +629,20 @@
         <article class="chall" data-id="1.8" data-pts="10">
             <div class="chall-head">
                 <span class="diff moyen">🟡 10 pts</span>
-                <h3>Défi 1.8 — Le mail de réparation</h3>
+                <h3>Défi 1.8 — Le mail de candidature</h3>
             </div>
             <div class="chall-body">
                 <p>Rédigez un <strong>mail de candidature professionnel</strong> :</p>
                 <div class="zone">
                     <p>Expéditeur : votre adresse mail professionnelle<br>
-                        Objectif : Candidature pour un stage de seconde dans le cadre de votre BAC Pro CIEL.<br>Vous contactez l'entreprise Re-phone pour votre stage de Janvier.<br><br>
-                        Un mail proffesionnel est attendu, avec un objet clair, sans fautes d'orthographe, une expression soignée, et une présentation et une demande claire.
-                    </p>
+                        Objectif du mail : candidature pour un stage de seconde dans le cadre de votre BAC Pro CIEL.<br>
+                        Vous contactez l'entreprise Re-phone pour votre stage de janvier.</p>
+                    <p>Un mail professionnel est attendu, avec un objet clair, sans fautes d'orthographe,
+                        une expression soignée, et une présentation et une demande claires.</p>
                 </div>
-                <strong>Envoyez-le au professeur depuis votre adresse de l'ENT</strong> : il joue le client et répond — le flag est
-                    dans sa réponse (si votre mail est acceptable). Votre mail doit aussi être dans votre compte rendu.</p>
+                <p><strong>Envoyez-le au professeur depuis votre adresse de l'ENT</strong> : il joue le recruteur
+                    et répond — le flag est dans sa réponse (si votre mail est acceptable). Votre mail doit aussi
+                    être dans votre compte rendu.</p>
             </div>
             <div class="chall-check">
                 <input type="text" class="flag-input" placeholder="CIEL{...}" autocomplete="off">
@@ -645,26 +658,30 @@
             </div>
             <div class="chall-body">
                 <p>Vous avez reçu cet email « de votre banque » :</p>
-                    <div class="zone">
-                        <p><strong>De :</strong> Banque Horizon — Service Sécurité &lt;securite.clients@alerte-banque-horizon.fr&gt;<br>
-                            <strong>À :</strong> tous les élèves de la classe<br>
-                            <strong>Objet :</strong> ⚠️ Votre compte sera suspendu sous 24 heures — action requise<br>
-                            <strong>Reçu :</strong> ce matin, 6h42
-                        </p>
-                        <hr>
-                        <p>Cher client,</p>
-                        <p>Nous avons detecté une activité suspecte sur votre compte bancaire. Pour des raisons de
-                            sécurité, votre accès sera <strong>suspendu dans moins de 24 heures</strong> si vous ne
-                            confirmez pas vos identifiants sans attendre.</p>
-                        <p>Merci de cliquer immediatement sur le lien ci-dessous pour vérifier votre compte :</p>
-                        <p><a href="https://mail-rapide.xyz/CIEL{phishing_detecte}">https://www.banque-horizon.fr/verification-securite</a>
-                        </p>
-                        <p>Cordialement,<br>
-                            Le Service Sécurité de votre banque<br>
-                            <em>Ce message a été envoyé automatiquement, merci d'y répondre rapidement.</em>
-                        </p>
-                    </div>
-                <p>Dans votre compte rendu : expliquez de quel <strong>type de menace</strong> il s'agit et <strong>pourquoi</strong>.</p>
+                <div class="zone">
+                    <p><strong>De :</strong> Banque Horizon — Service Sécurité
+                        &lt;securite.clients@alerte-banque-horizon.fr&gt;<br>
+                        <strong>À :</strong> tous les élèves de la classe<br>
+                        <strong>Objet :</strong> ⚠️ Votre compte sera suspendu sous 24 heures — action requise<br>
+                        <strong>Reçu :</strong> ce matin, 6h42
+                    </p>
+                    <hr>
+                    <p>Cher client,</p>
+                    <p>Nous avons detecté une activité suspecte sur votre compte bancaire. Pour des raisons de
+                        sécurité, votre accès sera <strong>suspendu dans moins de 24 heures</strong> si vous ne
+                        confirmez pas vos identifiants sans attendre.</p>
+                    <p>Merci de cliquer immediatement sur le lien ci-dessous pour vérifier votre compte :</p>
+                    <p><a
+                            href="https://mail-rapide.xyz/CIEL{phishing_detecte}">https://www.banque-horizon.fr/verification-securite</a>
+                    </p>
+                    <p>Cordialement,<br>
+                        Le Service Sécurité de votre banque<br>
+                        <em>Ce message a été envoyé automatiquement, merci d'y répondre rapidement.</em>
+                    </p>
+                </div>
+                <p>Dans votre compte rendu : expliquez de quel <strong>type de menace</strong> il s'agit et
+                    <strong>pourquoi</strong> (relevez au moins quatre indices), puis décrivez la bonne réaction.
+                </p>
             </div>
             <div class="chall-check">
                 <input type="text" class="flag-input" placeholder="CIEL{...}" autocomplete="off">
@@ -695,7 +712,8 @@
                 <h3>Défi 2.1 — Le flag du cours</h3>
             </div>
             <div class="chall-body">
-                <p>Un flag est caché dans le <strong>site du cours</strong>, dans un des cours de la séquence sur les ordinateurs. Fouillez les pages et vous trouverez le flag.</p>
+                <p>Un flag est caché dans le <strong>site du cours</strong>, dans un des cours de la séquence sur
+                    les ordinateurs. Fouillez les pages et vous trouverez le flag.</p>
             </div>
             <div class="chall-check">
                 <input type="text" class="flag-input" placeholder="CIEL{...}" autocomplete="off">
@@ -723,12 +741,13 @@
 
         <article class="chall" data-id="2.3" data-pts="10">
             <div class="chall-head">
-                <span class="diff difficile">🟡 10 pts</span>
+                <span class="diff moyen">🟡 10 pts</span>
                 <h3>Défi 2.3 — Mémoire</h3>
             </div>
             <div class="chall-body">
-                <p>Quel est la <strong>capacité de mémoire</strong> du PC, en <strong>bits</strong> ?</p>
-                <p>Flag remis après validation de l'explication. Notez votre réponse dans le compte rendu.</p>
+                <p>Quelle est la <strong>capacité de mémoire</strong> du PC, en <strong>bits</strong> ?</p>
+                <p>Notez votre réponse et votre calcul dans le compte rendu. Le flag est remis après validation
+                    de l'explication.</p>
             </div>
             <div class="chall-check">
                 <input type="text" class="flag-input" placeholder="CIEL{...}" autocomplete="off">
@@ -739,13 +758,13 @@
 
         <article class="chall" data-id="2.4" data-pts="15">
             <div class="chall-head">
-                <span class="diff moyen">🔴 15 pts</span>
+                <span class="diff difficile">🔴 15 pts</span>
                 <h3>Défi 2.4 — Composants</h3>
             </div>
             <div class="chall-body">
-                <p>Identifiez le <strong>fabricant de la carte mère</strong> et le <strong>cavalier</strong> de sécurisation du
-                    BIOS.</p>
-                <p>Vérifiez-le auprès du professeur : il donnera le flag.</p>
+                <p>Identifiez le <strong>fabricant de la carte mère</strong> et le <strong>cavalier</strong> de
+                    sécurisation du BIOS.</p>
+                <p>Vérifiez auprès du professeur : il donnera le flag.</p>
             </div>
             <div class="chall-check">
                 <input type="text" class="flag-input" placeholder="CIEL{...}" autocomplete="off">
@@ -760,11 +779,11 @@
         <div class="sec-head">
             <span class="sec-num">03</span>
             <h2>💻 M3 — Système d'exploitation</h2>
-            <span class="sec-tag">3 défis · 35 pts</span>
+            <span class="sec-tag">3 défis · 40 pts</span>
         </div>
         <div class="theme-progress">
             <span class="tp-label">Avancement : <span class="tp-count">0/3</span> défis · <span
-                    class="tp-pts">0/35</span> pts</span>
+                    class="tp-pts">0/40</span> pts</span>
             <div class="tp-bar">
                 <div></div>
             </div>
@@ -778,7 +797,8 @@
             <div class="chall-body">
                 <p>Le professeur fournit <strong>vm-ctf.ova</strong>.</p>
                 <p>Dans VirtualBox : <em>Fichier → Importer une appliance</em> → démarrer.</p>
-                <p>Vérifiez avec <code>free -h</code> la RAM et <code>df -h</code> le disque. Les valeurs détectées sont-elles cohérentes avec les paramètres VirtualBox ?</p>
+                <p>Vérifiez avec <code>free -h</code> la RAM et <code>df -h</code> le disque. Les valeurs détectées
+                    sont-elles cohérentes avec les paramètres VirtualBox ?</p>
                 <p>Dans le compte rendu : qu'est-ce qu'un fichier <strong>.ova</strong> ?</p>
                 <p>Montrez vos valeurs au professeur et le flag vous sera remis.</p>
             </div>
@@ -795,10 +815,11 @@
                 <h3>Défi 3.2 — La chasse au flag terminal</h3>
             </div>
             <div class="chall-body">
-                <p>Sur la VM importée (utilisateur <code>technicien</code>, mot de passe <code>cIEL2026</code>) :
+                <p>Sur la VM importée (utilisateur <code>technicien</code>, mot de passe <code>Ciel2026!</code>) :
                     le flag est dans un <strong>dossier caché</strong> du dossier personnel (les dossiers cachés
                     commencent par un point).</p>
-                <p>Avec <code>ls -a</code>, <code>cd</code> et <code>cat</code> : trouvez <code>flag.txt</code> et lisez-le.
+                <p>Avec <code>ls -a</code>, <code>cd</code> et <code>cat</code> : trouvez <code>flag.txt</code> et
+                    lisez-le.
                 </p>
             </div>
             <div class="chall-check">
@@ -909,7 +930,7 @@
             </div>
             <div class="chall-body">
                 <p>La balise HTML <code>&lt;details&gt;</code> masque son contenu tant qu'on ne clique pas sur
-                    son <strong>résumé</strong>. Un bloc de la section M4 nx27attend que vous… et si le clic ne
+                    son <strong>résumé</strong>. Un bloc de la section M4 n'attend que vous… et si le clic ne
                     suffit pas, l'onglet Éléments montrera son contenu de toute façon.</p>
                 <details>
                     <summary>📜 Rien d'intéressant ici, promis</summary>
@@ -1078,9 +1099,10 @@
             </div>
             <div class="chall-body">
                 <p>Le JavaScript de cette page définit une fonction qui <strong>ne s'exécute jamais toute
-                        seule</strong> : elle assemble le flag à partir de morceaux. Trouvez son nom dans le code,
-                    puis <strong>appelez-la vous-même</strong> dans l'onglet <strong>Console</strong> des
-                    DevTools.</p>
+                        seule</strong> : elle déchiffre le flag à l'aide d'une clé présente dans le code.
+                    Trouvez son nom, puis <strong>appelez-la vous-même</strong> dans l'onglet
+                    <strong>Console</strong> des DevTools.
+                </p>
             </div>
             <div class="chall-check">
                 <input type="text" class="flag-input" placeholder="CIEL{...}" autocomplete="off">
@@ -1090,12 +1112,12 @@
         </article>
     </section>
 
-    <p class="final" id="finalMsg">🎉 CTF terminé : les 28 défis sont validés ! Pensez au compte rendu sur Pronote.</p>
+    <p class="final" id="finalMsg">🎉 CTF terminé : les 27 défis sont validés ! Pensez au compte rendu sur Pronote.</p>
 
     <!-- Compte rendu -->
     <section id="compte-rendu">
         <div class="sec-head">
-            <span class="sec-num">07</span>
+            <span class="sec-num">05</span>
             <h2>Le compte rendu</h2>
             <span class="sec-tag">Sur Pronote en PDF</span>
         </div>
@@ -1144,7 +1166,7 @@
         </ol>
         <div class="callout">
             <span class="lbl">📊 Notation</span>
-            <p>28 défis : 285 pts · compte rendu complet et soigné : <strong>obligatoire</strong> (sans lui,
+            <p>27 défis : 275 pts · compte rendu complet et soigné : <strong>obligatoire</strong> (sans lui,
                 les flags ne comptent que pour moitié).</p>
         </div>
     </section>
@@ -1154,17 +1176,28 @@
         <p><strong>Seconde Bac Pro CIEL — Lycée Charlie Chaplin</strong></p>
         <p>TP réalisé par <strong>Tanguy Signoret</strong> | <a
                 href="mailto:tanguy.signoret@ac-lyon.fr">tanguy.signoret@ac-lyon.fr</a></p>
-        <p>Mise à jour : novembre 2026</p>
+        <p>Mise à jour : décembre 2026</p>
     </footer>
 
     <script>
-        /* ===== Coffre JS du défi 4.10 (le mot de passe y est caché à l'envers) ===== */
+        /* ===== Décodage des messages secrets (XOR, clé en dur) =====
+           Les réponses des défis JS ne sont jamais stockées en clair. */
+        function reveler(messageChiffre) {
+            var cle = 'ciel', sortie = '';
+            for (var i = 0; i < messageChiffre.length; i += 2) {
+                var octet = parseInt(messageChiffre.substr(i, 2), 16) ^ cle.charCodeAt((i / 2) % cle.length);
+                sortie += String.fromCharCode(octet);
+            }
+            return sortie;
+        }
+
+        /* ===== Coffre JS du défi 4.10 ===== */
         function ouvrirCoffreWeb() {
             var essai = document.getElementById('mdpWeb').value;
             var secret = 'leicuaeser'.split('').reverse().join('');
             if (essai.toLowerCase() === secret) {
-                document.getElementById('verdictWeb').textContent =
-                    '🔓 Coffre ouvert ! Flag : CIEL{js_compris}';
+                document.getElementById('verdictWeb').textContent = '🔓 ' +
+                    reveler('2006030a110c4503161f001e1749444c2505040b4353452f2a2c2917091a3a0f0c04151e0a1a18');
             } else {
                 document.getElementById('verdictWeb').textContent = '🔒 Mot de passe refusé.';
             }
@@ -1185,19 +1218,18 @@
         function ouvrirCoffreCesar() {
             var essai = document.getElementById('mdpCesar').value.toLowerCase();
             if (chiffrerCesar(essai) === 'vwborvdih') {
-                document.getElementById('verdictCesar').textContent =
-                    '🔓 Coffre ouvert ! Flag : CIEL{cesar_dechiffre}';
+                document.getElementById('verdictCesar').textContent = '🔓 ' +
+                    reveler('2006030a110c4503161f001e1749444c2505040b4353452f2a2c2917000c160d1136010900010c0a051b0011');
             } else {
                 document.getElementById('verdictCesar').textContent = '🔒 Mot de passe refusé.';
             }
         }
 
         /* ===== Fonction endormie du défi 4.12 =====
-           Cette fonction assemble le flag à partir de morceaux… mais rien dans la page
-           ne l'appelle. À vous de la réveiller, dans la Console des DevTools. */
-        var morceauxConsole = ['CIEL{', 'conso', 'le_ma', 'itre}'];
+           Cette fonction déchiffre un message avec la même clé que les coffres… mais
+           rien dans la page ne l'appelle. À vous de la réveiller, dans la Console. */
         function reveillerConsole() {
-            return morceauxConsole.join('');
+            return reveler('20202020180a0a02100609093c040405171b0011');
         }
 
         /* ===== Validation des flags =====
@@ -1207,7 +1239,6 @@
             "1.1": "447bfce0fc1f8d13c512a0b1fb31ce57576583e6f1682889d096d8d6ca771554",
             "1.2": "0d7db0cc3a8d7a2c8a257dcc29156fcbc89a5074f7bbd3aae62c317f7cebf8a6",
             "1.3": "3acf623a726db01791a57cadb59a7d75fe7dc5542782273fe0f33a076378df0f",
-            "1.4": "8c17fdc370c0cb28c34ac494c50c5424927480454beaa91132d891695e12bf38",
             "1.5": "6ebc7c2c84cc21e36078e8160c2f6bfadc525f15d2c187320b3a7718579b7541",
             "1.6": "19e54db5be7caeb3df121609d9c84443e3cd7230315a0e7a46a90f14f56a50ec",
             "1.7": "4904bdaffb97951ac4a0fc1578e5bd4d6742a5eea19ece82abdda3c8a46a219d",
@@ -1234,7 +1265,7 @@
             "4.12": "e094f5ee4605472d45d93d3ec19c6805b57ce518351aedd1cfd849d13588458c"
         };
 
-        var CLE = 'ctf-revisions-v2';
+        var CLE = 'ctf-revisions-v3';
 
         /* SHA-256 pur JavaScript (fonctionne aussi en local, sans serveur) */
         function sha256(ascii) {
@@ -1329,8 +1360,8 @@
             document.getElementById('scorePts').textContent = totalPts;
             document.getElementById('scoreDefis').textContent = totalDefis;
             document.getElementById('barreGlobale').style.width =
-                Math.round(100 * totalPts / 285) + '%';
-            document.getElementById('finalMsg').style.display = (totalDefis === 28) ? 'block' : 'none';
+                Math.round(100 * totalPts / 275) + '%';
+            document.getElementById('finalMsg').style.display = (totalDefis === 27) ? 'block' : 'none';
         }
 
         document.querySelectorAll('.chall').forEach(function (card) {
@@ -1362,7 +1393,7 @@
         });
 
         document.getElementById('btnReset').addEventListener('click', function () {
-            if (confirm('Effacer toute la progression de ce poste ? (à faire entre deux binômes)')) {
+            if (confirm('Effacer toute la progression de ce poste ? (à faire entre deux élèves)')) {
                 ecrireProgression({});
                 document.querySelectorAll('.chall').forEach(function (c) {
                     c.classList.remove('valide');
