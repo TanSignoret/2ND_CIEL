@@ -328,6 +328,302 @@
         </div>
     </section>
 
+    <!-- Partie 4 : DHCP -->
+    <section id="partie4">
+        <div class="sec-head">
+            <span class="sec-num">04</span>
+            <h2>Le serveur DHCP : des adresses automatiques</h2>
+            <span class="sec-tag">≈ 25 min</span>
+        </div>
+        <p><strong>Équipement à découvrir : le serveur DHCP.</strong> Jusqu'ici, vous avez configuré
+            les adresses IP <strong>à la main</strong>, machine par machine. Dans une entreprise
+            avec 200 postes, personne ne fait ça : le serveur <strong>DHCP</strong> distribue les
+            adresses automatiquement aux machines qui démarrent.</p>
+        <ol class="steps">
+            <li class="step">
+                <span class="step-num">1</span>
+                <div class="step-head"><span class="step-title">Installer le service DHCP</span></div>
+                <div class="step-body">
+                    <p>Passez en mode <strong>Simulation</strong>, double-cliquez sur
+                        <code>SERV-WEB</code> → <strong>Bureau</strong> → gestion des logiciels →
+                        installez <strong>Serveur DHCP</strong>. Redémarrez le serveur.
+                    </p>
+                    <p>Ouvrez le logiciel <strong>Serveur DHCP</strong> et configurez la plage
+                        d'adresses qu'il peut distribuer :</p>
+                    <div class="tw">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Paramètre</th>
+                                    <th>Valeur</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Première adresse de la plage</td>
+                                    <td><span class="adresse">192.168.10.100</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Dernière adresse de la plage</td>
+                                    <td><span class="adresse">192.168.10.200</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Passerelle distribuée</td>
+                                    <td><span class="adresse">192.168.10.254</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">2</span>
+                <div class="step-head"><span class="step-title">Basculer un poste en automatique</span></div>
+                <div class="step-body">
+                    <p>Revenez en mode <strong>Conception</strong>, double-cliquez sur
+                        <code>PC2</code> et, dans la configuration IP, passez-le en
+                        <strong>adresse automatique (DHCP)</strong>. Repassez en simulation et
+                        <strong>redémarrez PC2</strong> (éteindre/allumer).
+                    </p>
+                    <p>Sur PC2, ouvrez le terminal et tapez <code>ipconfig</code> : l'adresse
+                        affichée doit appartenir à la plage distribuée (entre 100 et 200).
+                        Notez-la : elle est <strong>choisie par le serveur</strong>, pas par vous.</p>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">3</span>
+                <div class="step-head"><span class="step-title">Vérifier que tout fonctionne encore</span></div>
+                <div class="step-body">
+                    <p>Depuis PC2 (en automatique) : <code>ping 192.168.10.10</code> puis ouvrez le
+                        site web dans le navigateur. Tout doit marcher comme avant : pour la
+                        machine, rien n'a changé, elle a juste reçu son adresse autrement.</p>
+                    <p><strong>Capture 5</strong> : la fenêtre du serveur DHCP (plage visible) et le
+                        <code>ipconfig</code> de PC2 avec l'adresse reçue.
+                    </p>
+                </div>
+            </li>
+        </ol>
+        <div class="callout question">
+            <span class="lbl">❓ Question 7</span>
+            <p>Éteignez le serveur DHCP, repassez PC3 en automatique et redémarrez-le. Qu'affiche
+                <code>ipconfig</code> ? Peut-il encore pinguer le serveur web ? Expliquez pourquoi
+                un réseau d'entreprise garde toujours un plan B quand son serveur DHCP tombe en
+                panne.
+            </p>
+        </div>
+    </section>
+
+    <!-- Partie 5 : DNS -->
+    <section id="partie5">
+        <div class="sec-head">
+            <span class="sec-num">05</span>
+            <h2>Le serveur DNS : appeler les machines par leur nom</h2>
+            <span class="sec-tag">≈ 20 min</span>
+        </div>
+        <p><strong>Équipement à découvrir : le serveur DNS.</strong> Personne ne retient
+            <code>192.168.10.10</code> : on retient <strong>un nom</strong>. Le serveur
+            <strong>DNS</strong> est l'annuaire du réseau : il traduit les noms en adresses IP.
+        </p>
+        <ol class="steps">
+            <li class="step">
+                <span class="step-num">1</span>
+                <div class="step-head"><span class="step-title">Installer le service DNS</span></div>
+                <div class="step-body">
+                    <p>Sur <code>SERV-WEB</code> (mode Simulation → Bureau), installez aussi le
+                        logiciel <strong>Serveur DNS</strong> et redémarrez le serveur. Ouvrez le
+                        logiciel DNS et créez un <strong>enregistrement</strong> :</p>
+                    <div class="tw">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nom</th>
+                                    <th>Adresse IP</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>www.atelier.local</code></td>
+                                    <td><span class="adresse">192.168.10.10</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>C'est l'équivalent d'une ligne dans un annuaire : « ce nom correspond à
+                        cette adresse ».</p>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">2</span>
+                <div class="step-head"><span class="step-title">Indiquer l'annuaire aux machines</span></div>
+                <div class="step-body">
+                    <p>Dans la configuration IP de chaque poste (mode Conception → propriétés),
+                        renseignez le champ <strong>Serveur DNS</strong> :
+                        <span class="adresse">192.168.10.10</span>. Faites-le pour PC1, PC2, BUREAU1
+                        et BUREAU2.
+                    </p>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">3</span>
+                <div class="step-head"><span class="step-title">Tester avec le nom, pas l'adresse</span></div>
+                <div class="step-body">
+                    <p>Redémarrez les machines, puis dans le navigateur de <code>BUREAU1</code> :</p>
+                    <div class="zone">
+                        <p>http://<strong>www.atelier.local</strong>
+                    </div>
+                </div>
+                <p>Le site s'affiche alors que vous n'avez tapé <strong>aucune adresse IP</strong> :
+                    le poste a demandé au serveur DNS la traduction du nom avant d'envoyer la
+                    requête.</p>
+                <p><strong>Capture 6</strong> : le site ouvert sur <code>www.atelier.local</code>
+                    dans le navigateur d'un poste du bureau, barre d'adresse visible.</p>
+                </div>
+            </li>
+        </ol>
+        <div class="callout question">
+            <span class="lbl">❓ Question 8</span>
+            <p>Supprimez l'enregistrement <code>www.atelier.local</code> dans le serveur DNS et
+                rechargez la page. Que se passe-t-il ? Le ping vers <code>192.168.10.10</code>
+                fonctionne-t-il toujours ? Expliquez : DNS met-il en panne le réseau, ou seulement
+                l'annuaire ?</p>
+        </div>
+    </section>
+
+    <!-- Partie : le routeur -->
+    <section id="partie-routeur">
+        <div class="sec-head">
+            <span class="sec-num">03</span>
+            <h2>Le routeur : relier deux réseaux</h2>
+            <span class="sec-tag">≈ 35 min</span>
+        </div>
+        <p><strong>Équipement à découvrir : le routeur.</strong> Objectif : l'atelier et le bureau sont
+            <strong>deux réseaux différents</strong>. Le switch ne sait pas les relier : seul le
+            <strong>routeur</strong> sait.
+        </p>
+        <ol class="steps">
+            <li class="step">
+                <span class="step-num">1</span>
+                <div class="step-head"><span class="step-title">Construire le second réseau</span></div>
+                <div class="step-body">
+                    <p>Ajoutez un <strong>second switch</strong>, <strong>2 ordinateurs</strong> du bureau
+                        (<code>BUREAU1</code> et <code>BUREAU2</code>) et reliez-les entre eux. Adresses
+                        du réseau bureau :</p>
+                    <div class="tw">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Machine</th>
+                                    <th>Adresse IP</th>
+                                    <th>Masque</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>BUREAU1</td>
+                                    <td><span class="adresse">192.168.20.1</span></td>
+                                    <td><span class="adresse">255.255.255.0</span></td>
+                                </tr>
+                                <tr>
+                                    <td>BUREAU2</td>
+                                    <td><span class="adresse">192.168.20.2</span></td>
+                                    <td><span class="adresse">255.255.255.0</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>Vérifiez que <code>ping 192.168.20.1</code> depuis PC1 échoue : les deux réseaux
+                        sont bien séparés, même dans le même simulateur.</p>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">2</span>
+                <div class="step-head"><span class="step-title">Placer le routeur</span></div>
+                <div class="step-body">
+                    <p>Ajoutez un <strong>routeur</strong>. Un routeur possède
+                        <strong>plusieurs interfaces</strong> : une dans chaque réseau. Câblez :
+                    </p>
+                    <ul class="plain">
+                        <li>l'interface <strong>eth0</strong> du routeur sur le <strong>switch atelier</strong>,</li>
+                        <li>l'interface <strong>eth1</strong> du routeur sur le <strong>switch bureau</strong>.</li>
+                    </ul>
+                    <p>Configurez les interfaces du routeur (attention, c'est l'adresse la plus trompeuse
+                        du TP) :</p>
+                    <div class="tw">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Interface</th>
+                                    <th>Adresse IP</th>
+                                    <th>Réseau relié</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>eth0</td>
+                                    <td><span class="adresse">192.168.10.254</span></td>
+                                    <td>Atelier (192.168.10.0)</td>
+                                </tr>
+                                <tr>
+                                    <td>eth1</td>
+                                    <td><span class="adresse">192.168.20.254</span></td>
+                                    <td>Bureau (192.168.20.0)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>Le routeur a <strong>une adresse dans chaque réseau</strong> : c'est comme s'il
+                        habitait aux deux endroits à la fois.</p>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">3</span>
+                <div class="step-head"><span class="step-title">Configurer les passerelles</span></div>
+                <div class="step-body">
+                    <p>Dernière étape : chaque machine doit savoir <strong>par où sortir</strong> quand
+                        elle parle à un autre réseau. Dans les propriétés de chaque ordinateur,
+                        renseignez la <strong>passerelle</strong> :</p>
+                    <ul class="plain">
+                        <li>machines de l'atelier (192.168.10.x) → passerelle
+                            <span class="adresse">192.168.10.254</span>,
+                        </li>
+                        <li>machines du bureau (192.168.20.x) → passerelle
+                            <span class="adresse">192.168.20.254</span>.
+                        </li>
+                    </ul>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">4</span>
+                <div class="step-head"><span class="step-title">Tester l'interconnexion</span></div>
+                <div class="step-body">
+                    <p>Depuis <code>BUREAU1</code> :</p>
+                    <div class="fil">ping 192.168.10.1</div>
+                    <p>Le ping traverse maintenant le switch du bureau, le routeur, le switch de
+                        l'atelier… et revient. Activez l'animation des paquets pour voir le trajet.</p>
+                    <p>Et la cerise sur le réseau : dans le navigateur de <code>BUREAU1</code>, ouvrez
+                        <code>http://192.168.10.10</code>. Le site de l'atelier s'affiche
+                        <strong>depuis le réseau du bureau</strong>.
+                    </p>
+                    <p><strong>Capture 4</strong> : le ping réussi entre les deux réseaux
+                        (navigateur ouvert sur le site de l'atelier pour les plus rapides).</p>
+                </div>
+            </li>
+        </ol>
+        <div class="callout question">
+            <span class="lbl">❓ Question 5</span>
+            <p>Supprimez la passerelle sur PC1 uniquement, puis refaites un ping de PC1 vers BUREAU1.
+                Expliquez précisément pourquoi le ping échoue alors que le routeur fonctionne
+                parfaitement. <em>Remettez la passerelle après le test.</em></p>
+        </div>
+        <div class="callout question">
+            <span class="lbl">❓ Question 6 (schéma, dans le compte rendu)</span>
+            <p>Dessinez votre réseau final : 2 switchs, le routeur, le serveur et les 5 postes, avec
+                toutes les adresses IP et les passerelles. Ce schéma est votre première
+                <strong>documentation réseau</strong>, comme en entreprise.
+            </p>
+        </div>
+    </section>
+
     <!-- Mémo -->
     <section id="memo">
         <div class="sec-head">
