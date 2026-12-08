@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TP — VM, GitLab et serveur web : réparez le Snake !</title>
+    <link rel="stylesheet" href="../../Ressources/style.css">
+    <style>
+        .cmd {
+            font-family: monospace;
+            background: #101a33;
+            color: #7ee787;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin: 8px 0;
+            overflow-x: auto;
+        }
+
+        .cmd .prompt {
+            color: #7fb4ff;
+            user-select: none;
+        }
+
+        .zone {
+            border: 1px solid #ccd;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin: 10px 0;
+            background: #fbfcff;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="hero">
+        <div class="eyebrow">TP · 2h · Systèmes &amp; réseaux · Web</div>
+        <h1>🐍 VM, GitLab et serveur web : réparez le Snake !</h1>
+        <p class="lede">Votre défi : déployer le jeu snake sur une machine virtuelle !</p>
+        <div class="chips">
+            <span class="chip">Seconde Bac Pro CIEL</span>
+            <span class="chip">2h</span>
+            <span class="chip">VirtualBox · Ubuntu · Git · HTTP</span>
+            <span class="chip">Compte rendu sur Pronote</span>
+        </div>
+    </header>
+
+    <div class="callout">
+        <span class="lbl">🎯 Situation professionnelle</span>
+        <p>Vous êtes technicien dans une PME. Un développeur a fait son travailsous forme d'un
+            dépôt (dossier) Git et d'une machine virtuelle de test.<br>Votre mission : tout remettre en route et
+            corriger les erreurs de code qu'il a laissées.</p>
+    </div>
+
+    <!-- Plan -->
+    <section id="plan">
+        <div class="sec-head">
+            <span class="sec-num">00</span>
+            <h2>Déroulé de la séance</h2>
+            <span class="sec-tag">2h · 6 parties</span>
+        </div>
+        <div class="tw">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Partie</th>
+                        <th>Ce que vous faites</th>
+                        <th>Durée</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>01</td>
+                        <td>Importer et lancer la machine virtuelle (fichier <code>.ova</code>)</td>
+                        <td>≈ 25 min</td>
+                    </tr>
+                    <tr>
+                        <td>02</td>
+                        <td>Récupérer le site depuis GitLab avec <code>git clone</code></td>
+                        <td>≈ 15 min</td>
+                    </tr>
+                    <tr>
+                        <td>03</td>
+                        <td>Lancer le serveur web et voir le site dans la VM</td>
+                        <td>≈ 15 min</td>
+                    </tr>
+                    <tr>
+                        <td>04</td>
+                        <td>Voir le site depuis votre poste, puis depuis le poste voisin</td>
+                        <td>≈ 15 min</td>
+                    </tr>
+                    <tr>
+                        <td>05</td>
+                        <td>Réparer les 5 bugs du jeu Snake</td>
+                        <td>≈ 40 min</td>
+                    </tr>
+                    <tr>
+                        <td>06</td>
+                        <td>Compte rendu profesionnel sur Pronote</td>
+                        <td>≈ 10 min</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Partie 1 : OVA -->
+    <section id="partie1">
+        <div class="sec-head">
+            <span class="sec-num">01</span>
+            <h2>Importer et lancer la machine virtuelle</h2>
+            <span class="sec-tag">≈ 25 min</span>
+        </div>
+        <p>Un fichier <code>.ova</code> est une <strong>appliance</strong> : une machine virtuelle déjà
+            installée et paramétrée : on la « déballe » dans VirtualBox, sans rien réinstaller.</p>
+        <ol class="steps">
+            <li class="step">
+                <span class="step-num">1</span>
+                <div class="step-head"><span class="step-title">Importer l'appliance</span></div>
+                <div class="step-body">
+                    <p>Sur le poste, VirtualBox est déjà installé et le fichier <code>vm-atelier.ova</code>
+                        est dans le dossier partagé indiqué par le professeur. Ouvrez VirtualBox puis :</p>
+                    <div class="zone">
+                        <p>Vous trouverez le fichier <code>vm-atelier.ova</code> dans le dossier partagé.</p>
+                        <p><strong>Fichier → Importer un appareil virtuel…</strong> → <em>Importer</em>.
+                        </p>
+                    </div>
+                    <img src="Ressources/vm-import.png" alt="Importation de l'appliance" class="illu">
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">2</span>
+                <div class="step-head"><span class="step-title">Régler le réseau avant de démarrer</span></div>
+                <div class="step-body">
+                    <p>La VM doit être <strong>visible depuis les autres postes de
+                            la salle</strong>. Machine éteinte, <em>Configuration → Réseau → Carte 1</em> :</p>
+                    <div class="tw">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Paramètre</th>
+                                    <th>Valeur</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Mode d'accès réseau</td>
+                                    <td><strong>Accès par pont</strong> (Bridged)</td>
+                                </tr>
+                                <tr>
+                                    <td>Nom</td>
+                                    <td>La carte réseau physique du poste</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <img src="Ressources/vm-network.png" alt="Configuration réseau de la VM" class="illu">
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">3</span>
+                <div class="step-head"><span class="step-title">Démarrer et se connecter</span></div>
+                <div class="step-body">
+                    <p>Démarrez la VM et connectez-vous :</p>
+                    <div class="tw">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Utilisateur</th>
+                                    <th>Mot de passe</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>ubuntu</code></td>
+                                    <td><code>ubuntu</code></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>Ouvrez un <strong>terminal</strong> et changer la langue du clavier :
+                    <div class="cmd"><span class="prompt">ubuntu@ubuntu:~$</span> sudo loadkeys fr</div></p>
+                    <p>Puis notez l'adresse IP de la VM :
+                    <div class="cmd"><span class="prompt">ubuntu@ubuntu:~$</span> ip a</div></p>
+                    <p><strong>Capture 1</strong> : le bureau de la VM allumée, avec le terminal
+                        <code>ip a</code> et l'adresse IP visible.
+                    </p>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">4</span>
+                <div class="step-head"><span class="step-title">Prendre un instantané (snapshot)</span></div>
+                <div class="step-body">
+                    <p>Avant de toucher à quoi que ce soit : <em>Machine → Prendre un instantané</em>,
+                        nommez-le <code>etat-initial</code>. Vous pourrez y revenir d'un clic si vous
+                        cassez quelque chose.</p>
+                </div>
+            </li>
+        </ol>
+        <div class="callout question">
+            <span class="lbl">Question 1</span>
+            <p>Selon vous, quels sont les avantages d'utiliser un fichier OVA ?</p>
+        </div>
+    </section>
+
+    <!-- Partie 2 : git -->
+    <section id="partie2">
+        <div class="sec-head">
+            <span class="sec-num">02</span>
+            <h2>Récupérer le site depuis GitLab</h2>
+            <span class="sec-tag">≈ 15 min</span>
+        </div>
+        <p>Le développeur a déposé son code sur <strong>GitLab</strong>, dans un dépôt
+            <strong>public</strong>. Pas besoin de compte : <code>git</code> sait télécharger
+            (« cloner ») un dépôt public avec une simple adresse HTTPS.
+        </p>
+        <ol class="steps">
+            <li class="step">
+                <span class="step-num">1</span>
+                <div class="step-head"><span class="step-title">Vérifier que git est installé</span></div>
+                <div class="step-body">
+                    <div class="cmd"><span class="prompt">ubuntu@ubuntu:~$</span> git --version</div>
+                    <p>Si la commande n'existe pas : <code>sudo apt update</code> puis
+                        <code>sudo apt install git</code>.
+                    </p>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">2</span>
+                <div class="step-head"><span class="step-title">Cloner le dépôt, sans compte</span></div>
+                <div class="step-body">
+                    <p>L'adresse du dépôt est (elle est aussi écrite au tableau) :</p>
+                    <div class="zone">
+                        <p>https://forge.apps.education.fr/tanguysignoret/2nd_web_game.git</p>
+                    </div>
+                    <p>Dans le terminal :</p>
+                    <div class="cmd"><span class="prompt">ubuntu@ubuntu:~$</span> git clone
+                        https://forge.apps.education.fr/tanguysignoret/2nd_web_game.git</div>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">3</span>
+                <div class="step-head"><span class="step-title">Explorer le projet</span></div>
+                <div class="step-body">
+                    <div class="cmd"><span class="prompt">ubuntu@ubuntu:~$</span> cd 2nd_web_game</div>
+                    <div class="cmd"><span class="prompt">ubuntu@ubuntu:~/2nd_web_game$</span> ls -l</div>
+                    <div class="cmd"><span class="prompt">ubuntu@ubuntu:~/2nd_web_game$</span> git log --oneline
+                    </div>
+                    <p>Vous devez trouver 3 fichiers du site : <code>index.html</code>,
+                        <code>style.css</code>, <code>script.js</code>. Ouvrez
+                        <code>index.html</code> avec <code>cat</code> ou l'éditeur de texte et repérez
+                        les balises vues en cours : titres, paragraphes, listes, tableaux.
+                    </p>
+                    <p><strong>Capture 2</strong> : le terminal avec le <code>git clone</code> réussi
+                        et le <code>ls -l</code> du projet.</p>
+                </div>
+            </li>
+        </ol>
+        <div class="callout question">
+            <span class="lbl">Question 2</span>
+            <p>Que fait la commande <code>git clone</code> ?</p>
+        </div>
+    </section>
+
+    <!-- Partie 3 : serveur -->
+    <section id="partie3">
+        <div class="sec-head">
+            <span class="sec-num">03</span>
+            <h2>Lancer le serveur web</h2>
+            <span class="sec-tag">≈ 15 min</span>
+        </div>
+        <p>Pour tester un site, il faut un <strong>serveur web</strong>. Ici on utilisera le mini-serveur intégré à Python.</p>
+        <ol class="steps">
+            <li class="step">
+                <span class="step-num">1</span>
+                <div class="step-head"><span class="step-title">Démarrer le serveur</span></div>
+                <div class="step-body">
+                    <p>Restez dans le dossier <code>2nd_web_game</code> (le serveur sert le dossier
+                        où on le lance !) :</p>
+                    <div class="cmd"><span class="prompt">ubuntu@ubuntu:~/2nd_web_game$</span> python3 -m
+                        http.server 8000</div>
+                    <p>Le terminal affiche <code>Serving HTTP on 0.0.0.0 port 8000</code> puis se
+                        bloque : c'est normal, le serveur tourne et affiche chaque requête reçue.
+                        <strong>Laissez cette fenêtre ouverte</strong> et ouvrez un second terminal.
+                    </p>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">2</span>
+                <div class="step-head"><span class="step-title">Tester dans la VM</span></div>
+                <div class="step-body">
+                    <p>Dans la VM, ouvrez Firefox et allez à :</p>
+                    <div class="zone">
+                        <p>http://localhost:8000</p>
+                    </div>
+                    <p>La page du Snake s'affiche : titres, règles, tableau de commandes… mais le jeu
+                        est cassé. Normal : il reste à corriger ! Vous pouvez aussi tester dans le
+                        terminal :</p>
+                    <div class="cmd"><span class="prompt">ubuntu@ubuntu:~$</span> curl http://localhost:8000
+                    </div>
+                    <p>Que renvoie cette commande ? Recopiez la première ligne dans le compte rendu.</p>
+                    <p><strong>Capture 3</strong> : le site affiché dans Firefox <em>de la VM</em>.</p>
+                </div>
+            </li>
+        </ol>
+        <div class="callout question">
+            <span class="lbl">❓ Question 3</span>
+            <p>Expliquez avec vos mots ce que fait la commande <code>python3 -m http.server 8000</code>.
+                Quels fichiers sert-elle ? Sur quel port « écoute »-t-elle ?</p>
+        </div>
+    </section>
+
+    <!-- Partie 4 : depuis le poste -->
+    <section id="partie4">
+        <div class="sec-head">
+            <span class="sec-num">04</span>
+            <h2>Voir le site depuis votre poste… et celui du voisin</h2>
+            <span class="sec-tag">≈ 15 min</span>
+        </div>
+        <ol class="steps">
+            <li class="step">
+                <span class="step-num">1</span>
+                <div class="step-head"><span class="step-title">Depuis votre poste (hors VM)</span></div>
+                <div class="step-body">
+                    <p><code>localhost</code> désigne la machine <em>sur laquelle on est</em> : depuis
+                        votre poste, il faut donc viser la VM. Prenez son adresse IP (partie 01) et,
+                        dans le navigateur <strong>de votre poste</strong> :</p>
+                    <div class="zone">
+                        <p>http://<strong>adresse-ip-de-la-vm</strong>:8000</p>
+                    </div>
+                    <p>Le <code>:8000</code> est indispensable : c'est le port choisi au lancement du
+                        serveur. Si rien ne s'affiche, vérifiez le mode pont et que le serveur tourne
+                        toujours dans la VM.</p>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">2</span>
+                <div class="step-head"><span class="step-title">Le test ultime : le poste du voisin</span></div>
+                <div class="step-body">
+                    <p>Échangez l'adresse IP de votre VM avec le binôme voisin, et ouvrez
+                        <strong>son</strong> adresse depuis <strong>votre</strong> navigateur. Votre
+                        serveur répond maintenant à des machines extérieures : c'est un vrai serveur
+                        du réseau local.
+                    </p>
+                    <p><strong>Capture 4</strong> : le site du binôme voisin affiché depuis votre
+                        poste, avec la barre d'adresse visible.</p>
+                </div>
+            </li>
+        </ol>
+        <div class="callout question">
+            <span class="lbl">❓ Question 4</span>
+            <p>Pourquoi <code>http://localhost:8000</code> fonctionne-t-il dans la VM mais
+                <strong>pas</strong> depuis votre poste ? Quelle adresse faut-il utiliser, et pourquoi ?
+            </p>
+        </div>
+    </section>
+
+    <!-- Partie 5 : corriger le jeu -->
+    <section id="partie5">
+        <div class="sec-head">
+            <span class="sec-num">05</span>
+            <h2>Réparer le jeu Snake : 5 bugs à corriger</h2>
+            <span class="sec-tag">≈ 40 min</span>
+        </div>
+        <p>Le jeu est servi, mais il est <strong>cassé</strong> : le développeur a laissé 5 erreurs,
+            chacune marquée d'un commentaire <code>BUG n°X</code> dans le code. Ouvrez les fichiers
+            avec l'éditeur de texte de la VM (ou <code>nano</code>) et corrigez-les <strong>une par
+                une</strong>, en rechargeant la page (touche <code>F5</code>) après chaque correction.
+            Après chaque bug corrigé, vérifiez que le site répond toujours : si un bug revient, vous
+            saurez lequel.</p>
+
+        <div class="tw">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Bug</th>
+                        <th>Symptôme</th>
+                        <th>Où chercher</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1</strong></td>
+                        <td>Le serpent est invisible</td>
+                        <td><code>style.css</code> — la couleur du serpent</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2</strong></td>
+                        <td>Le jeu va tellement vite qu'on ne voit rien</td>
+                        <td><code>script.js</code> — la constante <code>VITESSE</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>3</strong></td>
+                        <td>Les flèches haut et bas sont inversées</td>
+                        <td><code>script.js</code> — l'écouteur <code>keydown</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>4</strong></td>
+                        <td>Le score ne monte jamais</td>
+                        <td><code>script.js</code> — dans <code>deplacer()</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>5</strong></td>
+                        <td>On peut sortir du terrain d'une case, puis le jeu se bloque</td>
+                        <td><code>script.js</code> — le test des bords</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="callout">
+            <span class="lbl">🔧 Personnalisation</span>
+            <p>Une fois les 5 bugs corrigés, personnalisez le jeu :
+                <ul>
+                    <li>Changez le <strong>titre</strong> de la page</li>
+                    <li>Changez le <strong>texte d'introduction</strong></li>
+                    <li>Changez la <strong>couleur du serpent</strong></li>
+                    <li>Changez la <strong>couleur du fond</strong></li>
+                    <li>Ajoutez une <strong>ligne de règle</strong> dans la liste numérotée</li>
+                </ul>
+        </div>
+
+        <p><strong>Capture 5</strong> : le jeu corrigé et personnalisé, en pleine partie, avec le
+            score visible dans la fenêtre du navigateur.</p>
+
+        <div class="callout question">
+            <span class="lbl">Question 5</span>
+            <p>À quoi sert la fonction <code>setInterval(deplacer, VITESSE)</code> à la fin de
+                <code>script.js</code> ? Que se passe-t-il si on l'enlève ? Testez pour vérifier
+                votre réponse.
+            </p>
+        </div>
+        <div class="callout question">
+            <span class="lbl">Question 6</span>
+            <p>Recopiez le tableau des 5 bugs complété d'une colonne « Correction apportée » : quel
+                fichier, quelle ligne, qu'avez-vous changé ?</p>
+        </div>
+    </section>
+
+    <!-- Mémo -->
+    <section id="memo">
+        <div class="sec-head">
+            <span class="sec-num">06</span>
+            <h2>Mémo des commandes</h2>
+            <span class="sec-tag">à coller dans le compte rendu</span>
+        </div>
+        <div class="tw">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Commande</th>
+                        <th>Effet</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>git --version</code></td>
+                        <td>Vérifie que git est installé</td>
+                    </tr>
+                    <tr>
+                        <td><code>git clone adresse</code></td>
+                        <td>Télécharge un dépôt public, sans compte</td>
+                    </tr>
+                    <tr>
+                        <td><code>git log --oneline</code></td>
+                        <td>Liste les versions (commits) du projet</td>
+                    </tr>
+                    <tr>
+                        <td><code>cd / ls / cat</code></td>
+                        <td>Naviguer, lister, afficher un fichier</td>
+                    </tr>
+                    <tr>
+                        <td><code>python3 -m http.server 8000</code></td>
+                        <td>Lance un serveur web sur le dossier courant, port 8000</td>
+                    </tr>
+                    <tr>
+                        <td><code>curl http://localhost:8000</code></td>
+                        <td>Teste le serveur depuis le terminal</td>
+                    </tr>
+                    <tr>
+                        <td><code>ip a</code></td>
+                        <td>Affiche l'adresse IP de la VM</td>
+                    </tr>
+                    <tr>
+                        <td><code>nano fichier</code></td>
+                        <td>Modifie un fichier dans le terminal</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Compte rendu -->
+    <section id="compte-rendu">
+        <div class="sec-head">
+            <span class="sec-num">07</span>
+            <h2>Le compte rendu (sur Pronote, en PDF)</h2>
+            <span class="sec-tag">≈ 10 min</span>
+        </div>
+        <p>Un compte rendu <strong>par binôme</strong>, contenant dans l'ordre :</p>
+        <ol class="steps">
+            <li class="step">
+                <span class="step-num">1</span>
+                <div class="step-head"><span class="step-title">L'en-tête</span></div>
+                <div class="step-body">
+                    <p>Prénoms du binôme, date, adresse IP de la VM, version de git
+                        (<code>git --version</code>).</p>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">2</span>
+                <div class="step-head"><span class="step-title">Les réponses aux 6 questions</span></div>
+                <div class="step-body">
+                    <p>Rédigées avec vos mots, avec les commandes réellement tapées.</p>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">3</span>
+                <div class="step-head"><span class="step-title">Les 5 captures</span></div>
+                <div class="step-body">
+                    <p>Capture 1 : VM allumée + <code>ip a</code> · Capture 2 : <code>git clone</code>
+                        et <code>ls -l</code> · Capture 3 : le site dans la VM · Capture 4 : le site du
+                        voisin depuis votre poste · Capture 5 : le jeu réparé et personnalisé.</p>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">4</span>
+                <div class="step-head"><span class="step-title">Le tableau des bugs corrigé</span></div>
+                <div class="step-body">
+                    <p>Le tableau des 5 bugs avec la colonne « Correction apportée » (question 6).</p>
+                </div>
+            </li>
+        </ol>
+    </section>
+
+    <!-- Bonus -->
+    <section id="bonus">
+        <div class="sec-head">
+            <span class="sec-num">08</span>
+            <h2>🚀 Aller plus loin (si vous avez fini)</h2>
+            <span class="sec-tag">facultatif</span>
+        </div>
+        <ul class="plain">
+            <li>Faites perdre la partie quand le serpent se <strong>mord lui-même</strong> (testez si
+                la tête touche une autre case du corps, indice : <code>serpent.some(...)</code>).</li>
+            <li>Ajoutez un <strong>meilleur score</strong> qui survit au rechargement de la page
+                (indice : <code>localStorage</code>).</li>
+            <li>Changez la taille de la grille (constante <code>TAILLE</code>) : pourquoi la page
+                s'adapte-t-elle sans rien modifier d'autre ?</li>
+        </ul>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>Seconde Bac Pro CIEL — Lycée Charlie Chaplin</strong></p>
+        <p>TP réalisé par <strong>Tanguy Signoret</strong> | <a
+                href="mailto:tanguy.signoret@ac-lyon.fr">tanguy.signoret@ac-lyon.fr</a></p>
+        <p>Mise à jour : décembre 2026</p>
+    </footer>
+</body>
+
+</html>

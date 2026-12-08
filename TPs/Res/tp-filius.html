@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TP — Construire ses premiers réseaux avec Filius</title>
+    <link rel="stylesheet" href="../../Ressources/style.css">
+    <style>
+        .zone {
+            border: 1px solid #ccd;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin: 10px 0;
+            background: #fbfcff;
+        }
+
+        .fil {
+            font-family: monospace;
+            background: #101a33;
+            color: #7ee787;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin: 8px 0;
+        }
+
+        .adresse {
+            font-family: monospace;
+            background: #f0f4ff;
+            border: 1px dashed #8899cc;
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="hero">
+        <div class="eyebrow">TP · 2h · Réseaux</div>
+        <h1>🔌 Construire ses premiers réseaux</h1>
+        <p class="lede">Avec le simulateur <strong>Filius</strong>, vous allez câbler vos premières machines,
+            découvrir le rôle du <strong>switch</strong>, faire tourner un <strong>serveur web</strong>,
+            puis relier deux réseaux grâce à un <strong>routeur</strong>. Sans toucher au vrai matériel…
+            mais exactement comme si.</p>
+        <div class="chips">
+            <span class="chip">Seconde Bac Pro CIEL</span>
+            <span class="chip">2h · individuel</span>
+            <span class="chip">Filius</span>
+        </div>
+    </header>
+
+    <div class="callout">
+        <span class="lbl">🎯 Situation professionnelle</span>
+        <p>Vous êtes technicien dans une petite entreprise. On vous confie la mise en place du réseau du
+            nouvel atelier : d'abord <strong>deux postes qui doivent se parler</strong>, puis un petit
+            réseau local avec un <strong>serveur web interne</strong> (documentation de l'atelier), et
+            enfin la liaison avec le <strong>réseau du bureau voisin</strong>. Avant de toucher au vrai
+            matériel, vous validez tout dans un simulateur.</p>
+    </div>
+
+    <!-- Préparation -->
+    <section id="preparation">
+        <div class="sec-head">
+            <span class="sec-num">00</span>
+            <h2>Découvrir Filius</h2>
+            <span class="sec-tag">10 min</span>
+        </div>
+        <p><strong>Filius</strong> est un simulateur de réseaux créé pour l'enseignement. Il se lance sans
+            installation (fichier <code>filius.jar</code> fourni, ou version installée sur les postes).</p>
+        <ol class="steps">
+            <li class="step">
+                <span class="step-num">1</span>
+                <div class="step-head"><span class="step-title">Lancer le mode « Conception »</span></div>
+                <div class="step-body">
+                    <p>Deux modes existent :
+                        <ul>
+                            <li><strong>Conception</strong> : on câble le réseau, on configure les machines.</li>
+                            <li><strong>Simulation</strong> : on lance les logiciels et on observe le réseau
+                                fonctionner.</li>
+                        </ul>
+                    </p>
+                    <img src="Ressources/filius-home.png" alt="Filius en mode conception" class="illu">
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">2</span>
+                <div class="step-head"><span class="step-title">Repérer les briques</span></div>
+                <div class="step-body">
+                    <p>La palette d'outils contient les briques de base pour construire un réseau. On y trouve notamment :</p>
+                    <div class="tw">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Élément</th>
+                                    <th>À quoi ça sert</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Ordinateur</td>
+                                    <td>Un poste de travail : il a une carte réseau et une adresse IP</td>
+                                </tr>
+                                <tr>
+                                    <td>Switch</td>
+                                    <td>Relie plusieurs machines dans le même réseau et distribue les messages</td>
+                                </tr>
+                                <tr>
+                                    <td>Routeur</td>
+                                    <td>Relie <strong>deux réseaux différents</strong> entre eux</td>
+                                </tr>
+                                <tr>
+                                    <td>Serveur</td>
+                                    <td>Une machine qui rend un service : ici, un site web</td>
+                                </tr>
+                                <tr>
+                                    <td>Câble</td>
+                                    <td>Relie deux équipements</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <img src="Ressources/filius-palette.png" alt="Palette d'outils Filius" class="illu">
+                </div>
+            </li>
+        </ol>
+        <div class="callout question">
+            <span class="lbl">Question</span>
+            <p>Dans la vraie vie, à quoi ressemblent physiquement un switch, un
+                routeur et un câble réseau ?</p>
+        </div>
+    </section>
+
+    <!-- Partie 1 -->
+    <section id="partie1">
+        <div class="sec-head">
+            <span class="sec-num">01</span>
+            <h2>Le switch : un premier réseau local</h2>
+            <span class="sec-tag">40 min</span>
+        </div>
+        <p>Objectif : deux postes qui communiquent à travers un switch. C'est le plus petit réseau
+            local (LAN) possible.</p>
+        <ol class="steps">
+            <li class="step">
+                <span class="step-num">1</span>
+                <div class="step-head"><span class="step-title">Câbler</span></div>
+                <div class="step-body">
+                    <p>Déposez <strong>2 ordinateurs</strong> et <strong>1 switch</strong> dans la zone de
+                        travail, puis reliez chaque PC au switch avec un câble. Renommez les PC :
+                        <code>PC1</code> et <code>PC2</code> (clic droit → propriétés).
+                    </p>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">2</span>
+                <div class="step-head"><span class="step-title">Donner des adresses IP</span></div>
+                <div class="step-body">
+                    <p>Un réseau sans adresse, c'est une ville sans noms de rue. Dans les propriétés de
+                        chaque PC, renseignez :</p>
+                    <div class="tw">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Machine</th>
+                                    <th>Adresse IP</th>
+                                    <th>Masque de sous-réseau</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>PC1</td>
+                                    <td><span class="adresse">192.168.10.1</span></td>
+                                    <td><span class="adresse">255.255.255.0</span></td>
+                                </tr>
+                                <tr>
+                                    <td>PC2</td>
+                                    <td><span class="adresse">192.168.10.2</span></td>
+                                    <td><span class="adresse">255.255.255.0</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <img src="Ressources/filius-ip-settings.png" alt="Câbles et adresses IP" class="illu">
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">3</span>
+                <div class="step-head"><span class="step-title">Tester avec ping</span></div>
+                <div class="step-body">
+                    <p>Passez en mode <strong>Simulation</strong>. Double-cliquez sur <code>PC1</code> : choissiez le <strong>terminal</strong> (ligne de
+                        commande). Ouvrez-le et tapez :</p>
+                    <div class="fil">ping 192.168.10.2</div>
+                    <p>La réponse doit arriver. Testez aussi l'inverse depuis PC2.</p>
+                    <table>
+                        <tr>
+                            <th>Invite de commande</th>
+                            <th>Faire un ping</th>
+                        </tr>
+                        <tr>
+                            <td><img src="Ressources/filius-home-pc.png" alt="Ouvrir l'invite de commande" class="illu"></td>
+                            <td><img src="Ressources/filius-ping.png" alt="Faire un ping" class="illu"></td>
+                        </tr>
+                    </table>
+                    <div class="callout question">
+                        <span class="lbl">Question</span>
+                        <p>A partir de cet essai, à quoi sert l'outil <code>ping</code> ?</p>
+                    </div>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">4</span>
+                <div class="step-head"><span class="step-title">Observer le switch travailler</span></div>
+                <div class="step-body">
+                    <p>Filius peut afficher les <strong>échanges en direct</strong> (mode simulation,
+                        animation des paquets). Relancez un ping et observez : les paquets partent de
+                        PC1, arrivent au switch, repartent vers PC2. Le switch <strong>apprend</strong>
+                        sur quel port se trouve chaque machine pour transmettre efficacement.</p>
+                </div>
+            </li>
+        </ol>
+        <div class="callout question">
+            <span class="lbl">Question</span>
+            <p>Ajouter un troisième ordinateur (<code>PC3</code>) au réseau et configurez-le avec l'adresse <span class="adresse">192.168.20.2</span> et le masque de sous-réseau <span class="adresse">255.255.255.0</span> et
+                refaites le ping depuis PC1.</p>
+            <p>Que se passe-t-il ? Que pouvez-vous en déduire ?</p>
+        </div>
+        <div class="callout question">
+            <span class="lbl">Question</span>
+            <p>Supprimez le câble entre PC2 et le switch et refaites un ping.</p>
+            <p>Quel message d'erreur obtenez-vous ? Que devrait vérifier un technicien face à ce
+                message sur un vrai réseau ?</p>
+        </div>
+    </section>
+
+    <!-- Partie 2 -->
+    <section id="partie2">
+        <div class="sec-head">
+            <span class="sec-num">02</span>
+            <h2>Le serveur web : un site sur notre LAN</h2>
+            <span class="sec-tag">40 min</span>
+        </div>
+        <p>Objectif : ajouter un serveur qui héberge un site web, et le consulter depuis un poste du
+            réseau.</p>
+        <ol class="steps">
+            <li class="step">
+                <span class="step-num">1</span>
+                <div class="step-head"><span class="step-title">Ajouter le serveur au réseau</span></div>
+                <div class="step-body">
+                    <p>Ajoutez un <strong>ordinateur</strong> et <strong>1 serveur</strong> au réseau,
+                        câblés au même switch. Configurez les équipements avec les adresses IP suivantes :
+                    </p>
+                    <div class="tw">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Machine</th>
+                                    <th>Nom</th>
+                                    <th>Adresse IP</th>
+                                    <th>Masque</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>PC</td>
+                                    <td><code>PC4</code></td>
+                                    <td><span class="adresse">192.168.10.3</span></td>
+                                    <td><span class="adresse">255.255.255.0</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Serveur</td>
+                                    <td><code>SERV-WEB</code></td>
+                                    <td><span class="adresse">192.168.10.10</span></td>
+                                    <td><span class="adresse">255.255.255.0</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <img src="Ressources/filius-plan.png" alt="Câbles et adresses IP" class="illu">
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">2</span>
+                <div class="step-head"><span class="step-title">Installer le serveur web</span></div>
+                <div class="step-body">
+                    <p>En mode simulation, double-cliquez sur le serveur → <strong>Bureau</strong> →
+                        <strong>Installation de logiciels</strong> → installez
+                        <strong>Serveur web</strong>. Lancez-le.
+                    </p>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">3</span>
+                <div class="step-head"><span class="step-title">Consulter le site depuis un poste</span></div>
+                <div class="step-body">
+                    <p>Sur <code>PC1</code> : bureau → installez le logiciel <strong>Navigateur
+                            web</strong>, puis ouvrez <code>http://192.168.10.10</code>.</p>
+                    <p><strong>Capture 2</strong> : votre page web affichée dans le navigateur de PC1.</p>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">4</span>
+                <div class="step-head"><span class="step-title">Regarder les journaux du serveur</span></div>
+                <div class="step-body">
+                    <p>Sur le serveur, ouvrez le logiciel <strong>Analyses de données</strong> (journal du
+                        serveur web) et observez : chaque visite depuis un poste y est enregistrée, avec
+                        l'adresse IP du visiteur et l'heure. C'est exactement ce que fait le vrai
+                        <code>access.log</code> d'Apache.
+                    </p>
+                    <img src="Ressources/filius-web-srv.png" alt="Journal du serveur web" class="illu">
+                    <p><strong>Capture 3</strong> : le journal avec les requêtes de PC1 et PC3 visibles.</p>
+                </div>
+            </li>
+
+            <li class="step">
+                <span class="step-num">5</span>
+                <div class="step-head"><span class="step-title">Changer la page d'accueil</span></div>
+                <div class="step-body">
+                    <p>Ouvrez l'éditeur de page web puis remplacez la page d'accueil par une page qui affiche :</p>
+                    <div class="zone">
+                        <p>« Atelier 2nd CIEL — Serveur de <em>votre prénom</em> suivi de la date du jour.
+                            (En HTML libre : a minima un titre et un paragraphe | En CSS : a minima une couleur de fond et une police de caractères )</p>
+                    </div>
+                </div>
+            </li>
+        </ol>
+        <div class="callout question">
+            <span class="lbl">Question</span>
+            <p>Dans votre réseau, qui connaît l'adresse <span class="adresse">192.168.10.10</span> ? Que faut-il faire pour rendre ce site accessible depuis Internet ?</p>
+        </div>
+    </section>
+
+    <!-- Mémo -->
+    <section id="memo">
+        <div class="sec-head">
+            <span class="sec-num">04</span>
+            <h2>Mémo : qui fait quoi ?</h2>
+            <span class="sec-tag">à coller dans le compte rendu</span>
+        </div>
+        <div class="tw">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Équipement</th>
+                        <th>Niveau</th>
+                        <th>Rôle en une phrase</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Câble</td>
+                        <td>Physique</td>
+                        <td>Relie physiquement deux équipements (RJ45)</td>
+                    </tr>
+                    <tr>
+                        <td>Switch</td>
+                        <td>Réseau local</td>
+                        <td>Relie des machines du <strong>même</strong> réseau et distribue les trames au bon port</td>
+                    </tr>
+                    <tr>
+                        <td>Routeur</td>
+                        <td>Inter-réseaux</td>
+                        <td>Relie <strong>deux réseaux différents</strong> et choisit la meilleure route pour les
+                            paquets</td>
+                    </tr>
+                    <tr>
+                        <td>Passerelle</td>
+                        <td>Configuration</td>
+                        <td>Adresse du routeur, indiquée à chaque machine : « par où sortir du réseau »</td>
+                    </tr>
+                    <tr>
+                        <td>Serveur web</td>
+                        <td>Service</td>
+                        <td>Machine qui répond aux requêtes HTTP et fournit les pages</td>
+                    </tr>
+                    <tr>
+                        <td>Adresse IP + masque</td>
+                        <td>Configuration</td>
+                        <td>Identité d'une machine : réseau + numéro de machine (ex. 192.168.10.x / 255.255.255.0)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Bonus -->
+    <section id="bonus">
+        <div class="sec-head">
+            <span class="sec-num">06</span>
+            <h2>🚀 Aller plus loin (si vous avez fini)</h2>
+            <span class="sec-tag">facultatif</span>
+        </div>
+        <ul class="plain">
+            <li>Ajoutez un <strong>serveur DHCP</strong> (logiciel à installer sur un serveur du réseau
+                atelier) et configurez les postes en adresse automatique : que constatez-vous après
+                redémarrage des machines ?</li>
+            <li>Ajoutez un <strong>serveur DNS</strong> et faites répondre le serveur web au nom
+                <code>www.atelier.local</code> au lieu de son adresse IP.
+            </li>
+        </ul>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>Seconde Bac Pro CIEL — Lycée Charlie Chaplin</strong></p>
+        <p>TP réalisé par <strong>Tanguy Signoret</strong> | <a
+                href="mailto:tanguy.signoret@ac-lyon.fr">tanguy.signoret@ac-lyon.fr</a></p>
+        <p>Mise à jour : décembre 2026</p>
+    </footer>
+</body>
+
+</html>
