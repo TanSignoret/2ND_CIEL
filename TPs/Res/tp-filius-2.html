@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TP — Construire un réseau complet avec Filius</title>
+    <link rel="stylesheet" href="../../Ressources/style.css">
+    <style>
+        .fil {
+            font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+            background: var(--ink);
+            color: #7ee787;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin: 8px 0;
+            overflow-x: auto;
+            display: inline-block;
+        }
+
+        .zone {
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 12px 16px;
+            margin: 10px 0;
+            background: var(--surface-2);
+            font-size: 1.05rem;
+        }
+
+        .adresse {
+            font-family: "IBM Plex Mono", monospace;
+            background: var(--surface-2);
+            border: 1px dashed var(--muted);
+            padding: 2px 8px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        .schema {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 1.5rem auto;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="hero">
+        <div class="eyebrow">TP · Réseaux · Filius</div>
+        <h1>🧱 Construire un réseau complet</h1>
+        <p class="lede">Vous allez construire un <strong>réseau</strong> : des ordinateurs et un
+            serveur, plusieurs services (serveur web, DHCP, DNS) et un <strong>routeur</strong>
+            pour relier les deux réseaux.</p>
+        <div class="chips">
+            <span class="chip">Seconde Bac Pro CIEL</span>
+            <span class="chip">Individuel</span>
+            <span class="chip">Filius</span>
+            <span class="chip">Compte rendu sur Pronote</span>
+        </div>
+    </header>
+
+    <div class="callout">
+        <span class="lbl">🎯 Situation professionnelle</span>
+        <p>Vous êtes en stage chez <em>Réseau Pro</em>. On vous demande de participer à la mise en
+            place d'un réseau local. Cette entreprise occupe deux pièces :</p>
+        <ul class="plain">
+            <li>un <strong>atelier</strong> où travaillent les techniciens et où se trouve le
+                serveur de l'entreprise ;</li>
+            <li>un <strong>bureau</strong> où travaillent le secrétariat et la direction.</li>
+        </ul>
+    </div>
+
+    <!-- Plan et adressage -->
+    <section id="plan">
+        <div class="sec-head">
+            <span class="sec-num">00</span>
+            <h2>Le plan du réseau, avant de toucher Filius</h2>
+            <span class="sec-tag">au tableau puis sur votre copie</span>
+        </div>
+        <p>En entreprise, on ne câble <strong>jamais</strong> sans un plan d'adressage écrit. Le
+            voici : recopiez-le dans le compte rendu, il servira du début à la fin.</p>
+        <div class="tw">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Réseau</th>
+                        <th>Machine</th>
+                        <th>Rôle</th>
+                        <th>Adresse IP</th>
+                        <th>Masque</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td rowspan="4">Atelier<br>192.168.10.0</td>
+                        <td>PC-Atelier-1</td>
+                        <td>Poste technicien</td>
+                        <td><span class="adresse">192.168.10.1</span></td>
+                        <td><span class="adresse">255.255.255.0</span></td>
+                    </tr>
+                    <tr>
+                        <td>PC-Atelier-2</td>
+                        <td>Poste atelier</td>
+                        <td>donné automatiquement (DHCP)</td>
+                        <td>donné automatiquement</td>
+                    </tr>
+                    <tr>
+                        <td>PC-Atelier-3</td>
+                        <td>Poste atelier</td>
+                        <td>donné automatiquement (DHCP)</td>
+                        <td>donné automatiquement</td>
+                    </tr>
+                    <tr>
+                        <td>SERV-WEB</td>
+                        <td>Serveur web + serveur DNS + serveur DHCP</td>
+                        <td><span class="adresse">192.168.10.10</span></td>
+                        <td><span class="adresse">255.255.255.0</span></td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2">Bureau<br>192.168.20.0</td>
+                        <td>PC-Bureau-1</td>
+                        <td>Poste secrétariat</td>
+                        <td><span class="adresse">192.168.20.1</span></td>
+                        <td><span class="adresse">255.255.255.0</span></td>
+                    </tr>
+                    <tr>
+                        <td>PC-Bureau-2</td>
+                        <td>Poste direction</td>
+                        <td><span class="adresse">192.168.20.2</span></td>
+                        <td><span class="adresse">255.255.255.0</span></td>
+                    </tr>
+                    <tr>
+                        <td colspan="3">Routeur, interface eth0 (côté atelier)</td>
+                        <td><span class="adresse">192.168.10.254</span></td>
+                        <td><span class="adresse">255.255.255.0</span></td>
+                    </tr>
+                    <tr>
+                        <td colspan="3">Routeur, interface eth1 (côté bureau)</td>
+                        <td><span class="adresse">192.168.20.254</span></td>
+                        <td><span class="adresse">255.255.255.0</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p>Et le voici en dessin : le <strong>schéma du réseau à construire</strong> au fil du
+            TP. Sur ce schéma, chaque trait est un câble, et les adresses écrites sont celles
+            du plan d'adressage. Vérifiez votre propre réseau à la fin de chaque partie en le
+            comparant à ce dessin.</p>
+        <svg class="schema" viewBox="0 0 900 430" xmlns="http://www.w3.org/2000/svg" role="img"
+            aria-label="Schéma du réseau à construire : deux LAN reliés par un routeur">
+            <!-- Fond -->
+            <rect x="0" y="0" width="900" height="430" fill="var(--surface)" rx="10" stroke="var(--line)" />
+
+            <!-- Zone atelier -->
+            <rect x="15" y="30" width="400" height="385" rx="10" fill="none" stroke="var(--muted)"
+                stroke-dasharray="6 4" />
+            <text x="215" y="55" text-anchor="middle" font-size="14" font-weight="bold" fill="var(--ink)">ATELIER ·
+                192.168.10.0/24</text>
+
+            <!-- Zone bureau -->
+            <rect x="485" y="30" width="400" height="385" rx="10" fill="none" stroke="var(--muted)"
+                stroke-dasharray="6 4" />
+            <text x="685" y="55" text-anchor="middle" font-size="14" font-weight="bold" fill="var(--ink)">BUREAU ·
+                192.168.20.0/24</text>
+
+            <!-- Câbles atelier : switch -> machines -->
+            <line x1="215" y1="120" x2="65" y2="290" stroke="var(--muted)" stroke-width="2" />
+            <line x1="215" y1="120" x2="155" y2="290" stroke="var(--muted)" stroke-width="2" />
+            <line x1="215" y1="120" x2="275" y2="290" stroke="var(--muted)" stroke-width="2" />
+            <line x1="215" y1="120" x2="355" y2="290" stroke="var(--muted)" stroke-width="2" />
+            <!-- Câble switch atelier -> routeur (eth0) -->
+            <line x1="215" y1="120" x2="415" y2="235" stroke="var(--muted)" stroke-width="2" />
+
+            <!-- Câbles bureau : switch -> machines -->
+            <line x1="685" y1="120" x2="575" y2="290" stroke="var(--muted)" stroke-width="2" />
+            <line x1="685" y1="120" x2="795" y2="290" stroke="var(--muted)" stroke-width="2" />
+            <!-- Câble routeur (eth1) -> switch bureau -->
+            <line x1="485" y1="235" x2="685" y2="120" stroke="var(--muted)" stroke-width="2" />
+
+            <!-- Switch atelier -->
+            <rect x="165" y="95" width="100" height="34" rx="8" fill="var(--surface-2)" stroke="var(--accent)"
+                stroke-width="2" />
+            <text x="215" y="117" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--ink)">SWITCH</text>
+
+            <!-- Switch bureau -->
+            <rect x="635" y="95" width="100" height="34" rx="8" fill="var(--surface-2)" stroke="var(--accent)"
+                stroke-width="2" />
+            <text x="685" y="117" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--ink)">SWITCH</text>
+
+            <!-- Routeur -->
+            <rect x="415" y="215" width="70" height="42" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"
+                stroke-width="2" />
+            <text x="450" y="241" text-anchor="middle" font-size="12" font-weight="bold"
+                fill="var(--ink)">ROUTEUR</text>
+            <text x="408" y="227" text-anchor="end" font-size="10" fill="var(--muted)">eth0</text>
+            <text x="492" y="227" font-size="10" fill="var(--muted)">eth1</text>
+
+            <!-- Adresses du routeur -->
+            <text x="450" y="175" text-anchor="middle" font-size="10" fill="var(--muted)">eth0 :
+                <tspan font-weight="bold">192.168.10.254</tspan>
+            </text>
+            <text x="450" y="190" text-anchor="middle" font-size="10" fill="var(--muted)">eth1 :
+                <tspan font-weight="bold">192.168.20.254</tspan>
+            </text>
+
+            <!-- Machines atelier -->
+            <g>
+                <rect x="15" y="290" width="100" height="58" rx="8" fill="var(--surface)" stroke="var(--line)" />
+                <text x="65" y="310" text-anchor="middle" font-size="11" font-weight="bold" fill="var(--ink)">🖥
+                    PC-Atelier-1</text>
+                <text x="65" y="328" text-anchor="middle" font-size="10" fill="var(--muted)"
+                    font-family="monospace">192.168.10.1</text>
+            </g>
+            <g>
+                <rect x="105" y="290" width="100" height="58" rx="8" fill="var(--surface)" stroke="var(--line)" />
+                <text x="155" y="310" text-anchor="middle" font-size="11" font-weight="bold" fill="var(--ink)">🖥
+                    PC-Atelier-2</text>
+                <text x="155" y="328" text-anchor="middle" font-size="10" fill="var(--muted)"
+                    font-family="monospace">DHCP</text>
+            </g>
+            <g>
+                <rect x="225" y="290" width="100" height="58" rx="8" fill="var(--surface)" stroke="var(--line)" />
+                <text x="275" y="310" text-anchor="middle" font-size="11" font-weight="bold" fill="var(--ink)">🖥
+                    PC-Atelier-3</text>
+                <text x="275" y="328" text-anchor="middle" font-size="10" fill="var(--muted)"
+                    font-family="monospace">DHCP</text>
+            </g>
+            <g>
+                <rect x="305" y="290" width="100" height="58" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"
+                    stroke-width="2" />
+                <text x="355" y="308" text-anchor="middle" font-size="11" font-weight="bold" fill="var(--ink)">🗄
+                    SERV-WEB</text>
+                <text x="355" y="322" text-anchor="middle" font-size="9.5" fill="var(--muted)"
+                    font-family="monospace">web · DNS · DHCP</text>
+                <text x="355" y="336" text-anchor="middle" font-size="10" fill="var(--muted)"
+                    font-family="monospace">192.168.10.10</text>
+            </g>
+
+            <!-- Machines bureau -->
+            <g>
+                <rect x="525" y="290" width="100" height="58" rx="8" fill="var(--surface)" stroke="var(--line)" />
+                <text x="575" y="310" text-anchor="middle" font-size="11" font-weight="bold" fill="var(--ink)">🖥
+                    PC-Bureau-1</text>
+                <text x="575" y="328" text-anchor="middle" font-size="10" fill="var(--muted)"
+                    font-family="monospace">192.168.20.1</text>
+            </g>
+            <g>
+                <rect x="745" y="290" width="100" height="58" rx="8" fill="var(--surface)" stroke="var(--line)" />
+                <text x="795" y="310" text-anchor="middle" font-size="11" font-weight="bold" fill="var(--ink)">🖥
+                    PC-Bureau-2</text>
+                <text x="795" y="328" text-anchor="middle" font-size="10" fill="var(--muted)"
+                    font-family="monospace">192.168.20.2</text>
+            </g>
+
+            <!-- Légende passerelles -->
+            <rect x="15" y="365" width="870" height="46" rx="8" fill="var(--surface-2)" stroke="var(--line)" />
+            <text x="450" y="384" text-anchor="middle" font-size="11" fill="var(--ink)">Passerelle
+                des postes de l'atelier : <tspan font-weight="bold">192.168.10.254</tspan> (eth0)
+                · Passerelle des postes du bureau : <tspan font-weight="bold">192.168.20.254</tspan>
+                (eth1)</text>
+            <text x="450" y="402" text-anchor="middle" font-size="11" fill="var(--ink)">Le site de
+                l'entreprise : <tspan font-weight="bold">reseau-pro.fr</tspan> → 192.168.10.10
+                (enregistrement DNS) · Plage DHCP : 192.168.10.100 à 192.168.10.200</text>
+        </svg>
+    </section>
+
+    <!-- Partie 1 : LAN -->
+    <section id="partie1">
+        <div class="sec-head">
+            <span class="sec-num">01</span>
+            <h2>Le LAN de l'atelier : switch, 3 postes, 1 serveur</h2>
+            <span class="sec-tag">Premier réseau local</span>
+        </div>
+        <ol class="steps">
+            <li class="step">
+                <span class="step-num">1</span>
+                <div class="step-head"><span class="step-title">Câbler</span></div>
+                <div class="step-body">
+                    <p>Lancez Filius, mode <strong>Conception</strong>.
+                        Déposez <strong>1 switch</strong>, <strong>3 ordinateurs</strong>
+                        (<code>PC-Atelier-1</code>, <code>PC-Atelier-2</code>,
+                        <code>PC-Atelier-3</code>) et <strong>1 serveur</strong>
+                        (<code>SERV-WEB</code>). Câblez les quatre machines au switch.
+                    </p>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">2</span>
+                <div class="step-head"><span class="step-title">Adresser</span></div>
+                <div class="step-body">
+                    <p>Configurez <code>PC-Atelier-1</code>
+                        (<span class="adresse">192.168.10.1</span>) et <code>SERV-WEB</code>
+                        (<span class="adresse">192.168.10.10</span>) selon le plan. Donnez aussi à
+                        <code>PC-Atelier-2</code> et <code>PC-Atelier-3</code> des adresses
+                        <strong>provisoires</strong> (<span class="adresse">192.168.10.2</span> et
+                        <span class="adresse">192.168.10.3</span>) : elles disparaîtront à la
+                        partie 04, quand le DHCP prendra le relais. Pour l'instant, laissez la
+                        passerelle et le DNS vides : ils n'existent pas encore, et c'est
+                        justement le sujet du TP.
+                    </p>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">3</span>
+                <div class="step-head"><span class="step-title">Tester</span></div>
+                <div class="step-body">
+                    <p>Passez en mode <strong>Simulation</strong>. Depuis PC-Atelier-1 :</p>
+                    <div class="fil">ping 192.168.10.2</div>
+                    <div class="fil">ping 192.168.10.10</div>
+                    <p>Les deux doivent réussir : les quatre machines sont dans le
+                        <strong>même réseau local</strong>, le switch les relie directement.
+                    </p>
+                    <p><strong>Capture 1</strong> : les deux ping réussis depuis
+                        PC-Atelier-1.</p>
+                </div>
+            </li>
+        </ol>
+        <div class="callout question">
+            <span class="lbl">✍️ Dans le compte rendu</span>
+            <p>Quelle commande avez-vous utilisée pour vérifier qu'une machine en rejoint une
+                autre ? Essayez <code>ping 192.168.20.1</code> depuis PC-Atelier-1 et notez le
+                résultat : pourquoi échoue-t-il alors que PC-Bureau-1 n'existe même pas encore ?</p>
+        </div>
+    </section>
+
+    <!-- Partie 2 : web -->
+    <section id="partie2">
+        <div class="sec-head">
+            <span class="sec-num">02</span>
+            <h2>Le serveur web : le site de l'entreprise</h2>
+            <span class="sec-tag">Premier service</span>
+        </div>
+        <ol class="steps">
+            <li class="step">
+                <span class="step-num">1</span>
+                <div class="step-head"><span class="step-title">Installer le serveur web</span></div>
+                <div class="step-body">
+                    <p>Toujours en mode Simulation, double-cliquez sur <code>SERV-WEB</code> →
+                        <strong>Bureau</strong> → gestion des logiciels → installez le
+                        <strong>serveur web</strong>, puis redémarrez le serveur. Ouvrez le
+                        logiciel serveur web et modifiez la page d'accueil (un titre, deux
+                        phrases de bienvenue : ce sera la vitrine de l'entreprise).
+                    </p>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">2</span>
+                <div class="step-head"><span class="step-title">Consulter le site et lire le journal</span></div>
+                <div class="step-body">
+                    <p>Depuis le navigateur de <code>PC-Atelier-2</code>, ouvrez
+                        <code>http://192.168.10.10</code> : votre page s'affiche. Sur le
+                        serveur, le logiciel d'analyse du serveur web montre la requête de
+                        PC-Atelier-2, avec la date et l'adresse du visiteur.
+                    </p>
+                    <p><strong>Capture 2</strong> : le site dans le navigateur de PC-Atelier-2,
+                        et le journal du serveur qui montre la requête.</p>
+                    <p><em>Notez bien l'adresse que vous tapez : <code>192.168.10.10</code>.
+                            Personne ne veut retenir ce nombre par cœur : le DNS de la partie 05
+                            est là pour ça.</em></p>
+                </div>
+            </li>
+        </ol>
+        <div class="callout question">
+            <span class="lbl">✍️ Dans le compte rendu</span>
+            <p>Quelle adresse avez-vous tapée dans le navigateur pour consulter le site, et
+                pourquoi celle-là ? Que trouve-t-on dans le journal du serveur web après la
+                visite d'un poste ?</p>
+        </div>
+    </section>
+
+    <!-- Partie 3 : routeur -->
+    <section id="partie3">
+        <div class="sec-head">
+            <span class="sec-num">03</span>
+            <h2>Le routeur : relier l'atelier et le bureau</h2>
+            <span class="sec-tag">Première propagation</span>
+        </div>
+        <ol class="steps">
+            <li class="step">
+                <span class="step-num">1</span>
+                <div class="step-head"><span class="step-title">Construire le second réseau</span></div>
+                <div class="step-body">
+                    <p>En mode Conception, ajoutez un <strong>second switch</strong> et
+                        <strong>2 ordinateurs</strong> (<code>PC-Bureau-1</code>,
+                        <code>PC-Bureau-2</code>), câblés ensemble. Adresses selon le plan
+                        (192.168.20.1 et 192.168.20.2). Vérifiez le ping entre les deux postes
+                        du bureau.
+                    </p>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">2</span>
+                <div class="step-head"><span class="step-title">Placer et configurer le routeur</span></div>
+                <div class="step-body">
+                    <p>Ajoutez un <strong>routeur</strong> et câblez son interface
+                        <strong>eth0</strong> sur le switch de l'atelier et son interface
+                        <strong>eth1</strong> sur le switch du bureau. Configurez les interfaces
+                        (192.168.10.254 côté atelier, 192.168.20.254 côté bureau) : le routeur a
+                        <strong>une adresse dans chaque réseau</strong>.
+                    </p>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">3</span>
+                <div class="step-head"><span class="step-title">Propager la passerelle</span></div>
+                <div class="step-body">
+                    <p>Les réseaux sont reliés, mais aucune machine ne sait <strong>par où
+                            sortir</strong>. Il faut renseigner la <strong>passerelle</strong> —
+                        et là, la règle d'or s'applique déjà :</p>
+                    <div class="tw">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Qui ?</th>
+                                    <th>Mise à jour à faire</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>PC-Atelier-1, PC-Atelier-2, PC-Atelier-3 (atelier)</td>
+                                    <td>Passerelle = <span class="adresse">192.168.10.254</span></td>
+                                </tr>
+                                <tr>
+                                    <td>SERV-WEB (atelier)</td>
+                                    <td>Passerelle = <span class="adresse">192.168.10.254</span></td>
+                                </tr>
+                                <tr>
+                                    <td>PC-Bureau-1, PC-Bureau-2</td>
+                                    <td>Passerelle = <span class="adresse">192.168.20.254</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">4</span>
+                <div class="step-head"><span class="step-title">Tester l'interconnexion</span></div>
+                <div class="step-body">
+                    <p>Depuis <code>PC-Bureau-1</code> :</p>
+                    <div class="fil">ping 192.168.10.1</div>
+                    <p>Le ping traverse le switch du bureau, le routeur, le switch de l'atelier.
+                        Activez l'animation des paquets pour le voir partir et revenir. Ouvrez
+                        aussi <code>http://192.168.10.10</code> depuis PC-Bureau-1 : le site de
+                        l'entreprise est consulté depuis l'autre local.</p>
+                    <p><strong>Capture 3</strong> : le ping réussi entre les deux réseaux, ou le
+                        site ouvert depuis PC-Bureau-1.</p>
+                </div>
+            </li>
+        </ol>
+        <div class="callout question">
+            <span class="lbl">✍️ Dans le compte rendu</span>
+            <p>À quoi sert la <strong>passerelle</strong> que vous avez configurée sur les
+                machines ? Retirez-la <strong>uniquement</strong> sur PC-Atelier-2, refaites le
+                ping vers le bureau, puis remettez-la : que concluez-vous ?</p>
+        </div>
+    </section>
+
+    <!-- Partie 4 : DHCP -->
+    <section id="partie4">
+        <div class="sec-head">
+            <span class="sec-num">04</span>
+            <h2>Le serveur DHCP : des adresses automatiques</h2>
+            <span class="sec-tag">La configuration automatique</span>
+        </div>
+        <p>Configurer à la main, c'est bien pour 6 machines, impossible pour 200. Le service
+            <strong>DHCP</strong> distribue la configuration aux machines qui démarrent :
+            l'adresse IP, <strong>mais pas seulement</strong>.
+        </p>
+        <ol class="steps">
+            <li class="step">
+                <span class="step-num">1</span>
+                <div class="step-head"><span class="step-title">Installer le service DHCP</span></div>
+                <div class="step-body">
+                    <p>Toujours sur <code>SERV-WEB</code> (mode Simulation → Bureau), installez le
+                        logiciel <strong>Serveur DHCP</strong> et redémarrez le serveur. Le
+                        serveur de l'entreprise héberge désormais <strong>trois services</strong> :
+                        web, DNS (partie 05) et DHCP.</p>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">2</span>
+                <div class="step-head"><span class="step-title">Configurer ce que le DHCP distribue</span></div>
+                <div class="step-body">
+                    <p>Ouvrez le logiciel Serveur DHCP et renseignez :</p>
+                    <div class="tw">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Information distribuée</th>
+                                    <th>Valeur</th>
+                                    <th>Pourquoi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Plage d'adresses</td>
+                                    <td><span class="adresse">192.168.10.100</span> à <span
+                                            class="adresse">192.168.10.200</span></td>
+                                    <td>Évite les doublons avec les adresses fixes (.1 et .10)</td>
+                                </tr>
+                                <tr>
+                                    <td>Passerelle</td>
+                                    <td><span class="adresse">192.168.10.254</span></td>
+                                    <td>La même que celle des machines manuelles : celle du routeur !</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>Relisez cette dernière ligne : <strong>le DHCP ne devine rien</strong>. Le
+                        routeur existe depuis la partie 03, donc le DHCP doit <strong>le propager
+                            lui aussi</strong> aux machines qu'il configure.</p>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">3</span>
+                <div class="step-head"><span class="step-title">Basculer les postes en automatique</span></div>
+                <div class="step-body">
+                    <p>En mode Conception, passez <code>PC-Atelier-2</code> et
+                        <code>PC-Atelier-3</code> en <strong>adresse automatique (DHCP)</strong> :
+                        leurs adresses provisoires (.2 et .3) ne sont plus utilisées. Repassez en
+                        Simulation et <strong>redémarrez les deux machines</strong>
+                        (éteindre/allumer). Sur PC-Atelier-2, tapez <code>ipconfig</code> : vous
+                        devez voir une adresse de la plage (.100 à .200), <strong>et la passerelle
+                            reçue du DHCP</strong>.
+                    </p>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">4</span>
+                <div class="step-head"><span class="step-title">Vérifier que la propagation a marché</span></div>
+                <div class="step-body">
+                    <p>Depuis PC-Atelier-2 (automatique) :</p>
+                    <div class="fil">ping 192.168.20.1</div>
+                    <p>Si la passerelle est bien distribuée, PC-Atelier-2 atteint
+                        <strong>le bureau</strong> sans que vous ayez jamais tapé 192.168.10.254
+                        sur cette machine. Si le ping échoue, retournez dans la configuration du
+                        DHCP : c'est là que l'information manque, pas sur le poste.
+                    </p>
+                    <p><strong>Capture 4</strong> : la configuration du serveur DHCP (plage +
+                        passerelle) et le <code>ipconfig</code> de PC-Atelier-2 avec l'adresse
+                        reçue.</p>
+                </div>
+            </li>
+        </ol>
+        <div class="callout question">
+            <span class="lbl">✍️ Dans le compte rendu</span>
+            <p>Quelles informations le serveur DHCP a-t-il distribuées à PC-Atelier-2 ? Comment
+                les avez-vous vérifiées, et pourquoi l'adresse reçue est-elle différente de la
+                provisoire de la partie 01 ?</p>
+        </div>
+    </section>
+
+    <!-- Partie 5 : DNS -->
+    <section id="partie5">
+        <div class="sec-head">
+            <span class="sec-num">05</span>
+            <h2>Le serveur DNS : appeler le site par son nom</h2>
+            <span class="sec-tag"></span>
+        </div>
+        <ol class="steps">
+            <li class="step">
+                <span class="step-num">1</span>
+                <div class="step-head"><span class="step-title">Installer le service DNS et créer
+                        l'enregistrement</span></div>
+                <div class="step-body">
+                    <p>Sur <code>SERV-WEB</code> (mode Simulation → Bureau), installez aussi le
+                        logiciel <strong>Serveur DNS</strong> et redémarrez. Ouvrez le logiciel
+                        DNS et créez l'enregistrement :</p>
+                    <div class="tw">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nom</th>
+                                    <th>Adresse IP</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>reseau-pro.fr</code></td>
+                                    <td><span class="adresse">192.168.10.10</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">2</span>
+                <div class="step-head"><span class="step-title">Propager, entièrement</span></div>
+                <div class="step-body">
+                    <p>Le DNS existe, mais personne n'est au courant. La règle d'or s'applique
+                        <strong>deux fois</strong>, et c'est le cœur du TP :
+                    </p>
+                    <div class="tw">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Qui ?</th>
+                                    <th>Mise à jour à faire</th>
+                                    <th>Comment ?</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>PC-Atelier-1, PC-Bureau-1, PC-Bureau-2, SERV-WEB</td>
+                                    <td>Serveur DNS = <span class="adresse">192.168.10.10</span></td>
+                                    <td>À la main, dans la configuration IP de chaque machine</td>
+                                </tr>
+                                <tr>
+                                    <td>PC-Atelier-2, PC-Atelier-3 (en automatique)</td>
+                                    <td>Serveur DNS = <span class="adresse">192.168.10.10</span></td>
+                                    <td><strong>Pas sur les postes !</strong> Dans les options du
+                                        <strong>serveur DHCP</strong>, qui doit désormais distribuer
+                                        cette information
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>Modifiez donc la configuration du <strong>serveur DHCP</strong> pour qu'il
+                        distribue le DNS (<span class="adresse">192.168.10.10</span>) en plus de
+                        l'adresse et de la passerelle, puis <strong>redémarrez
+                            PC-Atelier-2</strong> : vérifiez avec <code>ipconfig</code> que les trois
+                        informations sont arrivées ensemble.</p>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">3</span>
+                <div class="step-head"><span class="step-title">Le test final, la récompense du TP</span></div>
+                <div class="step-body">
+                    <p>Depuis <code>PC-Bureau-1</code> puis depuis <code>PC-Atelier-2</code>,
+                        ouvrez dans le navigateur :</p>
+                    <div class="zone">
+                        <p>http://<strong>reseau-pro.fr</strong></p>
+                    </div>
+                    <p>Le site s'affiche, appelé <strong>par son nom</strong>, depuis l'autre
+                        réseau, sur une machine configurée <strong>automatiquement</strong>. Vous
+                        venez de faire fonctionner ensemble : le switch, le serveur web, le
+                        routeur, la passerelle, le DHCP et le DNS.</p>
+                    <p><strong>Capture 5</strong> : le site ouvert sur
+                        <code>reseau-pro.fr</code> depuis PC-Bureau-1, barre d'adresse
+                        visible.
+                    </p>
+                </div>
+            </li>
+        </ol>
+        <div class="callout question">
+            <span class="lbl">✍️ Dans le compte rendu</span>
+            <p>Expliquez avec vos mots pourquoi le site répond maintenant au nom
+                <code>reseau-pro.fr</code> alors qu'aucune machine ne s'appelle ainsi : qui a
+                traduit le nom, et en quoi ?
+            </p>
+        </div>
+    </section>
+
+    <!-- Mémo propagation -->
+    <section id="memo">
+        <div class="sec-head">
+            <span class="sec-num">06</span>
+            <h2>Mémo : la propagation, qui doit savoir quoi ?</h2>
+            <span class="sec-tag">à coller dans le compte rendu</span>
+        </div>
+        <p>Le tableau qui résume tout le TP, à compléter de la colonne « Chez nous, comment on
+            l'a fait ? » :</p>
+        <div class="tw">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Quand on ajoute…</th>
+                        <th>Information nouvelle</th>
+                        <th>Machines manuelles</th>
+                        <th>Machines automatiques (DHCP)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Le switch / le LAN</td>
+                        <td>Adresse IP + masque</td>
+                        <td>À configurer une par une</td>
+                        <td>Distribuée par le DHCP (plage)</td>
+                    </tr>
+                    <tr>
+                        <td>Le routeur</td>
+                        <td>La passerelle</td>
+                        <td>À renseigner sur chaque machine</td>
+                        <td>À ajouter dans les <strong>options du DHCP</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Le serveur DNS</td>
+                        <td>L'adresse du serveur DNS</td>
+                        <td>À renseigner sur chaque machine</td>
+                        <td>À ajouter dans les <strong>options du DHCP</strong>, puis redémarrer la machine</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Compte rendu -->
+    <section id="compte-rendu">
+        <div class="sec-head">
+            <span class="sec-num">07</span>
+            <h2>Le compte rendu (sur Pronote, en PDF)</h2>
+            <span class="sec-tag">dépôt sur Pronote</span>
+        </div>
+        <p>Un compte rendu <strong>individuel</strong>, contenant dans l'ordre :</p>
+        <ol>
+            <li>Votre prénom et nom, la date, nom du fichier Filius enregistré
+                (<code>reseau-pme-nom.fls</code>) ;</li>
+            <li>le <strong>plan d'adressage recopié</strong> (partie 00) ;</li>
+            <li>les réponses aux <strong>questions « Dans le compte rendu »</strong> des
+                parties 01 à 05, dans l'ordre ;</li>
+            <li>les <strong>5 captures</strong> : deux ping du LAN · site + journal du serveur ·
+                ping inter-réseaux · DHCP (config + ipconfig) · site sur
+                <code>reseau-pro.fr</code> ;
+            </li>
+            <li>le <strong>schéma final</strong> : redessiné à la main, à partir du schéma de la
+                partie 00, avec vos adresses réelles, les passerelles et l'adresse du DNS
+                indiquées ;</li>
+            <li>le <strong>mémo de propagation complété</strong>.</li>
+        </ol>
+    </section>
+
+    <!-- Bonus -->
+    <section id="bonus">
+        <div class="sec-head">
+            <span class="sec-num">08</span>
+            <h2>🚀 Aller plus loin (si vous avez fini)</h2>
+            <span class="sec-tag">facultatif</span>
+        </div>
+        <ul class="plain">
+            <li>Créez un <strong>deuxième enregistrement DNS</strong> :
+                <code>intranet.reseau-pro.fr</code> qui pointe aussi vers 192.168.10.10. Ajoutez au
+                site une seconde page pour distinguer les deux noms.
+            </li>
+            <li>Mettez <strong>tout le bureau en DHCP</strong> : il faudra un second serveur DHCP
+                côté bureau, ou passer par le routeur (cherchez « relais DHCP »). Documentez ce
+                que vous avez choisi et pourquoi.</li>
+            <li>Test de panne complet : éteignez tour à tour le switch de l'atelier, le routeur,
+                le DHCP, le DNS. Pour chaque panne, notez <strong>ce qui marche encore et ce qui
+                    est coupé</strong> : c'est votre premier diagnostic réseau.</li>
+            <li>Comparez avec le TP Apache : dans Filius tout est clé en main ; dans le vrai
+                TP, c'est vous qui avez installé le serveur. Listez 3 différences entre un
+                réseau simulé et un réseau réel.</li>
+        </ul>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>Seconde Bac Pro CIEL — Lycée Charlie Chaplin</strong></p>
+        <p>TP réalisé par <strong>Tanguy Signoret</strong> | <a
+                href="mailto:tanguy.signoret@ac-lyon.fr">tanguy.signoret@ac-lyon.fr</a></p>
+        <p>Mise à jour : décembre 2026</p>
+    </footer>
+</body>
+
+</html>
