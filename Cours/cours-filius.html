@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiche outil — Bien utiliser Filius</title>
+    <link rel="stylesheet" href="../Ressources/style.css">
+    <style>
+        .fil {
+            font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+            background: var(--ink);
+            color: #7ee787;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin: 8px 0;
+            overflow-x: auto;
+            display: inline-block;
+        }
+
+        .zone {
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 12px 16px;
+            margin: 10px 0;
+            background: var(--surface-2);
+            font-size: 1.05rem;
+        }
+
+        .ecran {
+            border: 2px dashed var(--accent);
+            border-radius: var(--radius);
+            padding: 14px 16px;
+            margin: 14px 0;
+            background: var(--surface-2);
+        }
+
+        .ecran .lbl-ecran {
+            display: inline-block;
+            background: var(--accent);
+            color: #fff;
+            font-size: 0.85rem;
+            font-weight: bold;
+            padding: 2px 10px;
+            border-radius: 20px;
+            margin-bottom: 8px;
+        }
+
+        .photo {
+            border: 2px dashed var(--muted);
+            border-radius: var(--radius);
+            padding: 18px;
+            margin: 14px 0;
+            text-align: center;
+            color: var(--muted);
+            font-style: italic;
+        }
+
+        .schema {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0.5rem auto;
+        }
+
+        .kv {
+            font-family: "IBM Plex Mono", monospace;
+            background: var(--surface-2);
+            border: 1px dashed var(--muted);
+            padding: 2px 8px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="hero">
+        <div class="eyebrow">Fiche outil · Réseaux · Filius</div>
+        <h1>🛠️ Bien utiliser Filius</h1>
+        <p class="lede">Filius simule un vrai réseau : on <strong>câble</strong> en mode
+            construction, on <strong>utilise</strong> les machines en mode simulation. Cette
+            fiche récapitule tout ce dont vous avez besoin pendant les TP et les évaluations.</p>
+        <div class="chips">
+            <span class="chip">Seconde Bac Pro CIEL</span>
+            <span class="chip">À garder à côté de soi</span>
+            <span class="chip">Filius</span>
+        </div>
+    </header>
+
+    <!-- Les deux modes -->
+    <section id="modes">
+        <div class="sec-head">
+            <span class="sec-num">01</span>
+            <h2>Les deux modes de Filius</h2>
+            <span class="sec-tag">la règle d'or</span>
+        </div>
+        <p>En bas de la fenêtre, deux boutons basculent entre deux mondes. <strong>Toujours
+                vérifier dans quel mode on est avant de chercher un problème.</strong></p>
+        <div class="tw">
+            <table>
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>🔨 Mode construction</th>
+                        <th>▶️ Mode simulation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>On y fait quoi ?</strong></td>
+                        <td>On <em>construit</em> : placer, câbler, configurer, installer</td>
+                        <td>On <em>utilise</em> : naviguer, pinger, regarder les paquets</td>
+                    </tr>
+                    <tr>
+                        <td><strong>On peut…</strong></td>
+                        <td>ajouter/retirer des machines, changer les IP</td>
+                        <td>ouvrir le navigateur, la ligne de commandes, capturer le trafic</td>
+                    </tr>
+                    <tr>
+                        <td><strong>On ne peut pas…</strong></td>
+                        <td>tester le réseau (pas de navigateur)</td>
+                        <td>déplacer ou recâbler quoi que ce soit</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Quand y aller ?</strong></td>
+                        <td>au début, et à chaque modification du réseau</td>
+                        <td>dès que le réseau est câblé, pour chaque test</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <img src="../TPs/Res/Ressources/filius-home.png" alt="Filius en mode conception" class="illu">
+    </section>
+
+    <!-- Mode construction -->
+    <section id="construction">
+        <div class="sec-head">
+            <span class="sec-num">02</span>
+            <h2>Construire : la barre d'outils</h2>
+            <span class="sec-tag">les machines, le câble, le rapatriement</span>
+        </div>
+        <p>En mode construction, la barre verticale à gauche contient tout le matériel. Un
+            <strong>clic sur une icône</strong> la sélectionne, puis un <strong>clic dans
+                la zone de travail</strong> la dépose.
+        </p>
+        
+        <img src="../TPs/Res/Ressources/filius-palette.png" alt="Filius en mode conception" class="illu">
+
+        <div class="callout">
+            <span class="lbl">🔗 Câbler correctement</span>
+            <ul class="plain">
+                <li>Sélectionner l'outil <strong>« connexion »</strong>, cliquer sur la
+                    <strong>première</strong> machine, puis sur la <strong>seconde</strong> :
+                    Filius choisit tout seul le câble droit (cuivre) ou croisé.
+                </li>
+                <li>Un trait <strong>vert</strong> = lien correct. Si rien ne s'affiche, vous
+                    avez peut-être cliqué deux fois sur la même machine.</li>
+                <li>Le <strong>rapatriement</strong> (flèche double ⤴) aligne proprement les
+                    liens quand le schéma devient brouillon : à utiliser sans modération
+                    avant une capture d'écran.</li>
+            </ul>
+        </div>
+        
+        <img src="../TPs/Res/Ressources/filius-plan.png" alt="Filius en mode conception" class="illu">
+
+    </section>
+
+    <!-- Configurer une machine -->
+    <section id="configurer">
+        <div class="sec-head">
+            <span class="sec-num">03</span>
+            <h2>Configurer une machine</h2>
+            <span class="sec-tag">double-clic en mode construction</span>
+        </div>
+        <ol class="steps">
+            <li class="step">
+                <span class="step-num">1</span>
+                <div class="step-head"><span class="step-title">Renommer</span></div>
+                <div class="step-body">
+                    <p>En mode construction, double-cliquez sur la machine : la fenêtre
+                        s'ouvre avec son <strong>nom d'hôte</strong> (ex.
+                        <code>PC-Atelier-1</code>).
+                    </p>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">2</span>
+                <div class="step-head"><span class="step-title">Renseigner l'adresse IP</span></div>
+                <div class="step-body">
+                    <p>Dans la même fenêtre, il y a :</p>
+                    <ul class="plain">
+                        <li>À gauche : la partie configuration <strong>manuelle</strong> de la machine ;</li>
+                        <p>On peut y configurer le nom de la machine, l'adresse IP, le masque, le serveur DNS et la passerelle.</p>
+                        <li>À droite : la partie configuration <strong>automatique</strong> de la machine (notament la configuraiton DHCP);</li>
+                    </ul>
+                    <p><strong>Validez toujours</strong> avant de fermer la fenêtre.</p>
+                </div>
+            </li>
+        </ol>
+
+        <img src="../TPs/Res/Ressources/filius-ip-settings.png" alt="Filius en mode conception" class="illu">
+    </section>
+
+    <!-- Le serveur -->
+    <section id="serveur">
+        <div class="sec-head">
+            <span class="sec-num">04</span>
+            <h2>Installer les services sur le serveur</h2>
+            <span class="sec-tag">web · DNS · DHCP</span>
+        </div>
+        <p>Un serveur Filius n'a rien d'installé au départ : c'est à vous de tout mettre.
+            En mode construction, double-cliquez sur le serveur, puis passez par
+            <strong>« Installation de logiciels »</strong> (à gauche) pour installer, puis
+            <strong>configurer</strong>, chaque service :
+        </p>
+        <div class="tw">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Service</th>
+                        <th>On installe…</th>
+                        <th>À configurer</th>
+                        <th>Erreur classique</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Serveur web</strong></td>
+                        <td>« Serveur web »</td>
+                        <td>Titre et contenu de la page d'accueil, port <span class="kv">80</span>,
+                            chemin racine <span class="kv">/</span></td>
+                        <td>Oublier le port 80 : le navigateur affiche « connexion refusée »</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Serveur DNS</strong></td>
+                        <td>« Serveur DNS »</td>
+                        <td>Un enregistrement : nom (ex. <code>studio-nova.fr</code>) →
+                            adresse IP du serveur web</td>
+                        <td>Adresse IP erronée dans l'enregistrement : le site ne répond pas
+                            ou répond « introuvable »</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Serveur DHCP</strong></td>
+                        <td>« Serveur DHCP »</td>
+                        <td>Plage d'adresses (première / dernière), masque, <strong>durée du
+                                bail</strong>, et dans les options : DNS, passerelle si besoin</td>
+                        <td>Plage qui contient l'adresse d'une machine fixe : deux machines
+                            en conflit</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="callout">
+            <span class="lbl">💡 L'ordre qui marche toujours</span>
+            <ol>
+                <li>configurer l'adresse IP <strong>fixe</strong> du serveur ;</li>
+                <li>installer le <strong>serveur web</strong>, écrire la page ;</li>
+                <li>installer le <strong>DNS</strong>, créer l'enregistrement vers le serveur ;</li>
+                <li>installer le <strong>DHCP</strong>, définir la plage ;</li>
+                <li>passer en <strong>mode simulation</strong> et tester chaque service
+                    <em>un par un</em>, dans cet ordre.
+                </li>
+            </ol>
+        </div>
+        
+        <img src="../TPs/Res/Ressources/filius-home-pc.png" alt="Filius en mode conception" class="illu">
+        <img src="../TPs/Res/Ressources/filius-web-srv.png" alt="Filius en mode conception" class="illu">
+
+    </section>
+
+    <!-- Mode simulation -->
+    <section id="simulation">
+        <div class="sec-head">
+            <span class="sec-num">05</span>
+            <h2>Tester : le mode simulation</h2>
+            <span class="sec-tag">navigateur · commandes · paquets</span>
+        </div>
+        <p>En mode simulation, <strong>double-cliquez sur une machine</strong> pour ouvrir son
+            bureau : navigateur web et ligne de commandes y sont toujours disponibles.</p>
+
+        <p><strong>La ligne de commandes</strong> comprend les commandes vues en cours :</p>
+        <div class="tw">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Commande</th>
+                        <th>Ce qu'elle fait</th>
+                        <th>Exemple</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="kv">ping</span></td>
+                        <td>Teste si une machine répond</td>
+                        <td><code>ping 192.168.10.1</code></td>
+                    </tr>
+                    <tr>
+                        <td><span class="kv">ipconfig</span></td>
+                        <td>Affiche l'adresse IP, le masque, le DNS, la passerelle de la machine</td>
+                        <td><code>ipconfig</code></td>
+                    </tr>
+                    <tr>
+                        <td><span class="kv">nslookup</span></td>
+                        <td>Interroge le DNS : quel nom correspond à quelle IP ?</td>
+                        <td><code>nslookup studio-nova.fr</code></td>
+                    </tr>
+                    <tr>
+                        <td><span class="kv">hostname</span></td>
+                        <td>Affiche le nom de la machine</td>
+                        <td><code>hostname</code></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="callout">
+            <span class="lbl">👁️ Regarder les paquets circuler</span>
+            <p>Dans le champ du bas, tapez une requête (ex. l'adresse du site), choisissez la
+                machine qui l'émet, validez : des <strong>enveloppes animées</strong> partent
+                de machine en machine. C'est le meilleur outil pour <em>comprendre</em> le
+                DHCP (DORA), le DNS et le ping : qui parle, à qui, dans quel ordre.</p>
+        </div>
+        
+        <img src="../TPs/Res/Ressources/filius-ping.png" alt="Filius en mode conception" class="illu">
+
+    </section>
+
+    <!-- Dépannage -->
+    <section id="depannage">
+        <div class="sec-head">
+            <span class="sec-num">06</span>
+            <h2>Ça ne marche pas ? Les 6 pannes classiques</h2>
+            <span class="sec-tag">à vérifier dans cet ordre</span>
+        </div>
+        <div class="tw">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Symptôme</th>
+                        <th>Cause probable</th>
+                        <th>Solution</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>« ping » : délai dépassé</td>
+                        <td>Adresse IP ou masque faux, ou mauvais réseau</td>
+                        <td><code>ipconfig</code> des deux côtés, comparer au plan</td>
+                    </tr>
+                    <tr>
+                        <td>Le navigateur n'ouvre rien par IP</td>
+                        <td>Serveur web non installé ou mal configuré (port, racine)</td>
+                        <td>Vérifier l'installation et le journal du serveur</td>
+                    </tr>
+                    <tr>
+                        <td>Le site marche par IP mais pas par nom</td>
+                        <td>DNS mal renseigné : enregistrement faux, ou DNS absent du poste</td>
+                        <td><code>nslookup</code> sur le poste, vérifier l'enregistrement</td>
+                    </tr>
+                    <tr>
+                        <td>Le poste DHCP garde 0.0.0.0</td>
+                        <td>DHCP non démarré, ou mauvaise plage ; machine non redémarrée</td>
+                        <td>Vérifier la plage et <strong>redémarrer</strong> la machine</td>
+                    </tr>
+                    <tr>
+                        <td>Impossible de câbler / modifier</td>
+                        <td>… vous êtes en mode simulation !</td>
+                        <td>Revenir en mode construction (partie 01)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>Seconde Bac Pro CIEL — Lycée Charlie Chaplin</strong></p>
+        <p>Fiche outil réalisée par <strong>Tanguy Signoret</strong> | <a
+                href="mailto:tanguy.signoret@ac-lyon.fr">tanguy.signoret@ac-lyon.fr</a></p>
+        <p>Mise à jour : décembre 2026</p>
+    </footer>
+</body>
+
+</html>

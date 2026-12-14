@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TP noté — Monter un LAN complet avec Filius</title>
+    <link rel="stylesheet" href="../../Ressources/style.css">
+    <style>
+        .fil {
+            font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+            background: var(--ink);
+            color: #7ee787;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin: 8px 0;
+            overflow-x: auto;
+            display: inline-block;
+        }
+
+        .zone {
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 12px 16px;
+            margin: 10px 0;
+            background: var(--surface-2);
+            font-size: 1.05rem;
+        }
+
+        .adresse {
+            font-family: "IBM Plex Mono", monospace;
+            background: var(--surface-2);
+            border: 1px dashed var(--muted);
+            padding: 2px 8px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        .schema {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 1.5rem auto;
+        }
+
+        .capture {
+            border-left: 4px solid var(--accent);
+            background: var(--surface-2);
+            padding: 10px 14px;
+            margin: 12px 0;
+            border-radius: 0 8px 8px 0;
+            font-size: 1rem;
+        }
+
+        .capture strong {
+            color: var(--accent);
+        }
+    </style>
+</head>
+
+<body>
+    <header class="hero">
+        <div class="eyebrow">TP noté · Réseaux · Filius</div>
+        <h1>Monter un LAN complet sur Filius</h1>
+        <div class="chips">
+            <span class="chip">Seconde Bac Pro CIEL</span>
+            <span class="chip">2 heures</span>
+            <span class="chip">Individuel</span>
+            <span class="chip">Compte rendu sur Pronote</span>
+        </div>
+    </header>
+
+    <div class="callout">
+        <span class="lbl">🎯 Situation professionnelle</span>
+        <p>Le studio photo <em>Studio Nova</em> vient d'acheter <b>quatre</b> ordinateurs et <b>un serveur</b>.<br>On vous confie la mise en service du réseau de
+            l'atelier. Le site interne du studio doit répondre au nom
+            <strong>studio-nova.fr</strong>. Deux nouveaux postes arrivent en cours de TP :
+            ils devront être configurés <strong>automatiquement</strong>.
+        </p>
+    </div>
+
+    <div class="callout">
+        <span class="lbl">📸 Les captures d'écran</span>
+        <p>Chaque partie demande une <strong>capture d'écran</strong> de votre travail : elle
+            prouve que c'est bien <em>vous</em> qui avez construit le réseau. Utilisez la
+            touche <span class="adresse">Windows + Maj + S</span>, collez l'image dans votre
+            compte rendu et ajoutez un titre (ex. « Capture 1 — ping de PC-Accueil vers le
+            serveur »).</p>
+    </div>
+
+    <!-- Plan d'adressage -->
+    <section id="plan">
+        <div class="sec-head">
+            <span class="sec-num">00</span>
+            <h2>Le plan d'adressage</h2>
+            <span class="sec-tag">à recopier dans le compte rendu</span>
+        </div>
+        <p>Voici le plan du réseau de l'atelier :</p>
+        <div class="tw">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Réseau</th>
+                        <th>Machine</th>
+                        <th>Rôle</th>
+                        <th>Adresse IP</th>
+                        <th>Masque</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td rowspan="4">Atelier<br>192.168.30.0/24</td>
+                        <td>SERV-NOVA</td>
+                        <td>Serveur (web, DNS, DHCP)</td>
+                        <td><span class="adresse">192.168.30.10</span></td>
+                        <td><span class="adresse">255.255.255.0</span></td>
+                    </tr>
+                    <tr>
+                        <td>PC-Accueil</td>
+                        <td>Poste secretariat (adresse fixe)</td>
+                        <td><span class="adresse">192.168.30.1</span></td>
+                        <td><span class="adresse">255.255.255.0</span></td>
+                    </tr>
+                    <tr>
+                        <td>PC-1</td>
+                        <td>Poste retouche photo</td>
+                        <td>donnée automatiquement (DHCP)</td>
+                        <td><span class="adresse">255.255.255.0</span></td>
+                    </tr>
+                    <tr>
+                        <td>PC-2</td>
+                        <td>Poste retouche photo</td>
+                        <td>donnée automatiquement (DHCP)</td>
+                        <td><span class="adresse">255.255.255.0</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <svg class="schema" viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img"
+            aria-label="Schéma du réseau à construire">
+            <rect x="20" y="20" width="720" height="260" rx="14" fill="none" stroke="var(--muted)"
+                stroke-dasharray="6 6" />
+            <text x="40" y="48" font-size="15" font-weight="bold">LAN Atelier — 192.168.30.0/24</text>
+
+            <rect x="330" y="90" width="100" height="40" rx="6" fill="var(--surface-2)" stroke="var(--accent)"
+                stroke-width="2" />
+            <text x="380" y="115" font-size="14" text-anchor="middle">Switch</text>
+
+            <rect x="90" y="200" width="110" height="46" rx="6" fill="var(--surface-2)" stroke="var(--ink)"
+                stroke-width="2" />
+            <text x="145" y="220" font-size="13" text-anchor="middle">PC-Accueil</text>
+            <text x="145" y="238" font-size="12" text-anchor="middle" font-family="monospace">.30.1 fixe</text>
+
+            <rect x="320" y="200" width="120" height="46" rx="6" fill="var(--surface-2)" stroke="var(--ink)"
+                stroke-width="2" />
+            <text x="380" y="220" font-size="13" text-anchor="middle">PC-1</text>
+            <text x="380" y="238" font-size="12" text-anchor="middle" font-family="monospace">DHCP</text>
+
+            <rect x="560" y="200" width="120" height="46" rx="6" fill="var(--surface-2)" stroke="var(--ink)"
+                stroke-width="2" />
+            <text x="620" y="220" font-size="13" text-anchor="middle">PC-2</text>
+            <text x="620" y="238" font-size="12" text-anchor="middle" font-family="monospace">DHCP</text>
+
+            <rect x="280" y="22" width="200" height="52" rx="6" fill="var(--accent)" />
+            <text x="380" y="43" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="bold">SERV-NOVA</text>
+            <text x="380" y="62" font-size="12" text-anchor="middle" fill="#ffffff" font-family="monospace">web + DNS +
+                DHCP · .30.10</text>
+
+            <line x1="145" y1="200" x2="355" y2="130" stroke="var(--ink)" stroke-width="2" />
+            <line x1="380" y1="200" x2="380" y2="130" stroke="var(--ink)" stroke-width="2" />
+            <line x1="620" y1="200" x2="405" y2="130" stroke="var(--ink)" stroke-width="2" />
+            <line x1="380" y1="74" x2="380" y2="90" stroke="var(--ink)" stroke-width="2" />
+        </svg>
+
+        <div class="callout question">
+            <span class="lbl">✍️ Dans le compte rendu — avant de commencer</span>
+            <p><strong>Q1.</strong> D'après le masque <span class="adresse">255.255.255.0</span>
+                (/24), combien de machines ce réseau peut-il contenir au maximum ?</p>
+        </div>
+    </section>
+
+    <!-- Câblage et adressage -->
+    <section id="cablage">
+        <div class="sec-head">
+            <span class="sec-num">01</span>
+            <h2>Câbler et adresser</h2>
+            <span class="sec-tag">Filius · mode construction</span>
+        </div>
+        <ol class="steps">
+            <li class="step">
+                <span class="step-num">1</span>
+                <div class="step-head"><span class="step-title">Placer le matériel</span></div>
+                <div class="step-body">
+                    <p>Dans Filius, placez : <strong>un commutateur (switch)</strong>,
+                        <strong>un serveur</strong> et <strong>trois ordinateurs de bureau</strong>.
+                        Renommez-les exactement comme sur le plan :
+                        <code>SERV-NOVA</code>, <code>PC-Accueil</code>,
+                        <code>PC-1</code>, <code>PC-2</code>.
+                    </p>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">2</span>
+                <div class="step-head"><span class="step-title">Câbler</span></div>
+                <div class="step-body">
+                    <p>Reliez chaque machine au switch avec un <strong>câble</strong>.</p>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">3</span>
+                <div class="step-head"><span class="step-title">Adresser les machines fixes</span></div>
+                <div class="step-body">
+                    <p>Configurez à la main, en suivant le plan : <code>SERV-NOVA</code>
+                        (<span class="adresse">192.168.30.10</span>) et <code>PC-Accueil</code>
+                        (<span class="adresse">192.168.30.1</span>), masque
+                        <span class="adresse">255.255.255.0</span>. Les deux PC
+                        <strong>ne se configurent pas</strong> pour l'instant : c'est le DHCP
+                        qui s'en chargera (partie 05).
+                    </p>
+                </div>
+            </li>
+        </ol>
+        <div class="capture"><strong>Capture 1</strong> — Ajouter une capture d'écran de votre réseau.</div>
+        <div class="callout question">
+            <span class="lbl">✍️ Dans le compte rendu</span>
+            <p><strong>Q2.</strong> À quoi sert le switch dans ce réseau ?</p>
+        </div>
+    </section>
+
+    <!-- Tests ping -->
+    <section id="tests">
+        <div class="sec-head">
+            <span class="sec-num">02</span>
+            <h2>Tester la liaison avec ping</h2>
+            <span class="sec-tag">mode simulation</span>
+        </div>
+        <p>Passez en <strong>mode simulation</strong>. Depuis le bureau de
+            <code>PC-Accueil</code>, ouvrez la ligne de commandes et testez :
+        </p>
+        <div class="zone">
+            <div class="fil">ping 192.168.30.10</div>
+        </div>
+        <p>Puis, dans la zone de saisie en bas de la fenêtre Filius, observez le paquet
+            aller-retour entre les deux machines.</p>
+        <div class="capture"><strong>Capture 2</strong> — le résultat du ping dans la fenêtre
+            de commandes de PC-Accueil.</div>
+        <div class="callout question">
+            <span class="lbl">✍️ Dans le compte rendu</span>
+            <p><strong>Q3.</strong> À quoi sert la commande <code>ping</code> ? Que prouve
+                le fait que PC-Accueil reçoive des réponses du serveur ?</p>
+        </div>
+    </section>
+
+    <!-- Serveur web -->
+    <section id="web">
+        <div class="sec-head">
+            <span class="sec-num">03</span>
+            <h2>Le serveur web du studio</h2>
+            <span class="sec-tag">SERV-NOVA</span>
+        </div>
+        <ol class="steps">
+            <li class="step">
+                <span class="step-num">1</span>
+                <div class="step-head"><span class="step-title">Installer et configurer le serveur web</span></div>
+                <div class="step-body">
+                    <p>Ouvrir l'explorateur de fichier puis le dossier webserver puis le fichier index.html</p>
+                    <p>Sur <code>SERV-NOVA</code>, ouvrez l'installation logicielle et
+                        installez le <strong>serveur web</strong>.</p>
+                    <p>Une fois démarré:</p>
+                    <ul class="plain">
+                        <li>Installer <code>l'explorateur de fichier</code></li>
+                        <li>Ouvrez le document <code>index.html</code> situé dans le dossier <code>webserver</code></li>
+                        <li>A partir de vos connaissances, changer cette page pour qu'elle ressemble à celle de l'entreprise <code>Studio Nova</code> (le titre de l'entreprise, une phrase d'accueil par exemple).</li>
+                    </ul>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">2</span>
+                <div class="step-head"><span class="step-title">Consulter le site par son adresse IP</span></div>
+                <div class="step-body">
+                    <p>Depuis le navigateur de <code>PC-Accueil</code>, ouvrez :</p>
+                    <div class="zone">
+                        <p>http://<strong>192.168.30.10</strong></p>
+                    </div>
+                    <p>La page « Studio Nova — Intranet » s'affiche. Consultez le
+                        <strong>journal du serveur</strong> sur SERV-NOVA : votre requête y
+                        est inscrite.
+                    </p>
+                </div>
+            </li>
+        </ol>
+        <div class="callout question">
+            <span class="lbl">✍️ Dans le compte rendu</span>
+            <p><strong>Q4.</strong> Qui a répondu à la requête du navigateur, et sur quel
+                port la conversation a-t-elle eu lieu ?</p>
+        </div>
+    </section>
+
+    <!-- DNS -->
+    <section id="dns">
+        <div class="sec-head">
+            <span class="sec-num">04</span>
+            <h2>Le nom du studio : le DNS</h2>
+            <span class="sec-tag">studio-nova.fr</span>
+        </div>
+        <ol class="steps">
+            <li class="step">
+                <span class="step-num">1</span>
+                <div class="step-head"><span class="step-title">Installer le serveur DNS</span></div>
+                <div class="step-body">
+                    <p>Sur <code>SERV-NOVA</code>, installez le <strong>serveur DNS</strong>.
+                        Ajoutez un enregistrement :</p>
+                    <ul class="plain">
+                        <li>nom : <code>studio-nova.fr</code> ;</li>
+                        <li>adresse IP : <span class="adresse">192.168.30.10</span>.</li>
+                    </ul>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">2</span>
+                <div class="step-head"><span class="step-title">Indiquer le DNS aux machines</span></div>
+                <div class="step-body">
+                    <p>Dans la configuration IP de <code>PC-Accueil</code>, renseignez le
+                        serveur DNS : <span class="adresse">192.168.30.10</span>.</p>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">3</span>
+                <div class="step-head"><span class="step-title">Tester avec le nom</span></div>
+                <div class="step-body">
+                    <p>Depuis le navigateur de <code>PC-Accueil</code>, ouvrez :</p>
+                    <div class="zone">
+                        <p>http://<strong>studio-nova.fr</strong></p>
+                    </div>
+                    <p>La même page s'affiche, mais cette fois appelée <strong>par son
+                            nom</strong>.</p>
+                </div>
+            </li>
+        </ol>
+        <div class="callout question">
+            <span class="lbl">✍️ Dans le compte rendu</span>
+            <p><strong>Q5.</strong> Expliquez avec vos mots ce que le serveur DNS a fait
+                entre le moment où vous avez tapé <code>studio-nova.fr</code> et le moment
+                où la page s'est affichée.</p>
+        </div>
+    </section>
+
+    <!-- DHCP -->
+    <section id="dhcp">
+        <div class="sec-head">
+            <span class="sec-num">05</span>
+            <h2>Les nouveaux postes : le DHCP</h2>
+            <span class="sec-tag">PC-Retouche-1 et PC-Retouche-2</span>
+        </div>
+        <ol class="steps">
+            <li class="step">
+                <span class="step-num">1</span>
+                <div class="step-head"><span class="step-title">Installer et configurer le serveur DHCP</span></div>
+                <div class="step-body">
+                    <p>Sur <code>SERV-NOVA</code>, installez le <strong>serveur DHCP</strong>
+                        et configurez la plage d'adresses distribuées :</p>
+                    <ul class="plain">
+                        <li>première adresse : <span class="adresse">192.168.30.100</span> ;</li>
+                        <li>dernière adresse : <span class="adresse">192.168.30.150</span> ;</li>
+                        <li>masque : <span class="adresse">255.255.255.0</span> ;</li>
+                        <li>serveur DNS : <span class="adresse">192.168.30.10</span>.</li>
+                    </ul>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">2</span>
+                <div class="step-head"><span class="step-title">Mettre les PC en configuration automatique</span></div>
+                <div class="step-body">
+                    <p>Sur <code>PC-1</code> et <code>PC-2</code>, passez
+                        la configuration réseau en <strong>« obtenir l'adresse
+                            automatiquement (DHCP) »</strong>, puis redémarrez les machines.</p>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">3</span>
+                <div class="step-head"><span class="step-title">Vérifier ce que le DHCP a distribué</span></div>
+                <div class="step-body">
+                    <p>Sur <code>PC-1</code>, ouvrez la ligne de commandes et
+                        tapez :</p>
+                    <div class="zone">
+                        <div class="fil">ipconfig</div>
+                    </div>
+                    <p>Le poste a reçu une adresse de la plage (entre .100 et .150), le bon
+                        masque, et l'adresse du DNS. Vérifiez aussi que
+                        <code>PC-Retouche-2</code> a reçu <strong>une adresse
+                            différente</strong>.
+                    </p>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">4</span>
+                <div class="step-head"><span class="step-title">Le test final</span></div>
+                <div class="step-body">
+                    <p>Depuis le navigateur de <code>PC-1</code>, ouvrez
+                        <code>http://studio-nova.fr</code> : le site s'affiche sur une machine
+                        que vous n'avez <strong>jamais configurée à la main</strong>. Le LAN
+                        est complet : câblage, IP, web, DNS, DHCP.
+                    </p>
+                </div>
+            </li>
+        </ol>
+        <div class="capture"><strong>Capture 5</strong> — le résultat d'<code>ipconfig</code>
+            sur PC-1 <em>.</div>
+        <div class="callout question">
+            <span class="lbl">✍️ Dans le compte rendu</span>
+            <p><strong>Q6.</strong> Pourquoi la plage DHCP commence-t-elle à
+                <span class="adresse">192.168.30.100</span> et non à
+                <span class="adresse">192.168.30.1</span> ? Quel problème éviterait-on à tout
+                prix si elle contenait l'adresse du serveur ?
+            </p>
+        </div>
+    </section>
+
+    <!-- Bonus -->
+    <section id="bonus">
+        <div class="sec-head">
+            <span class="sec-num">06</span>
+            <h2>🚀 Bonus — la direction veut son réseau (2 pts)</h2>
+            <span class="sec-tag">facultatif, si vous avez tout terminé</span>
+        </div>
+        <p>La direction s'installe dans la pièce d'à côté et veut son propre réseau
+            <span class="adresse">192.168.40.0/24</span>, avec un poste
+            <code>PC-Direction</code> en adresse fixe <span class="adresse">192.168.40.1</span>.
+        </p>
+        <ol class="steps">
+            <li class="step">
+                <span class="step-num">1</span>
+                <div class="step-head"><span class="step-title">Relier les deux réseaux</span></div>
+                <div class="step-body">
+                    <p>Ajoutez un <strong>deuxième switch</strong> et un
+                        <strong>routeur</strong>. Choisissez vous-même ses deux adresses en
+                        suivant la convention des TP précédents, et notez votre choix dans le
+                        compte rendu avec une phrase de justification.
+                    </p>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">2</span>
+                <div class="step-head"><span class="step-title">Tester depuis la direction</span></div>
+                <div class="step-body">
+                    <p>Depuis <code>PC-Direction</code> : <code>ping</code> vers le serveur,
+                        puis ouvrez <code>http://studio-nova.fr</code> (pensez à la
+                        passerelle <em>et</em> au DNS sur PC-Direction).</p>
+                    <p><strong>Capture bonus</strong> — le site ouvert depuis PC-Direction.</p>
+                </div>
+            </li>
+        </ol>
+    </section>
+
+    <!-- Compte rendu -->
+    <section id="compte-rendu">
+        <div class="sec-head">
+            <span class="sec-num">08</span>
+            <h2>Le compte rendu (sur Pronote, en PDF)</h2>
+            <span class="sec-tag">dépôt sur Pronote</span>
+        </div>
+        <p>Un dossier de rendu, contenant :</p>
+        <ol>
+            <li>votre prénom et nom, la date, le nom de votre fichier Filius
+                (<code>studio-nova-nom-prenom.fls</code>) ;</li>
+            <li>un compte-rendu avec les réponses au <strong>questions</strong> et les <strong>captures</strong> titrées ;</li>
+        </ol>
+        <p>Déposez le dossier ZIP sur Pronote <strong>avant la fin de la séance</strong>.</p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>Seconde Bac Pro CIEL — Lycée Charlie Chaplin</strong></p>
+        <p>TP réalisé par <strong>Tanguy Signoret</strong> | <a
+                href="mailto:tanguy.signoret@ac-lyon.fr">tanguy.signoret@ac-lyon.fr</a></p>
+        <p>Mise à jour : décembre 2026</p>
+    </footer>
+</body>
+
+</html>
