@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TP 6 — Ce mot de passe peut-il être découvert ?</title>
+    <link rel="stylesheet" href="../../Ressources/style.css">
+    <style>
+        .fil {
+            font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+            background: var(--ink);
+            color: #7ee787;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin: 8px 0;
+            overflow-x: auto;
+            display: block;
+            white-space: pre;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .zone {
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 12px 16px;
+            margin: 10px 0;
+            background: var(--surface-2);
+            font-size: 1.05rem;
+        }
+
+        .kv {
+            font-family: "IBM Plex Mono", monospace;
+            background: var(--surface-2);
+            border: 1px dashed var(--muted);
+            padding: 2px 8px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        .capture {
+            border-left: 4px solid var(--accent);
+            background: var(--surface-2);
+            padding: 10px 14px;
+            margin: 12px 0;
+            border-radius: 0 8px 8px 0;
+            font-size: 1rem;
+        }
+
+        .capture strong {
+            color: var(--accent);
+        }
+
+        .trou {
+            color: #ffd580;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="hero">
+        <div class="eyebrow">TP 6 · Cybersécurité · Python</div>
+        <h1>Cybersécurité - mots de passe et programmation</h1>
+        <div class="chips">
+            <span class="chip">Seconde Bac Pro CIEL</span>
+            <span class="chip">2 heures</span>
+            <span class="chip">Python</span>
+        </div>
+    </header>
+
+    <div class="callout">
+        <span class="lbl">🎯 Situation</span>
+        <p>Un hacker a laissé derrière lui <strong>trois fichiers</strong>
+            trouvés sur le serveur du studio photo <strong>Studio Nova</strong>. Dans
+            chacun, on cherche la même chose : le mot de passe de la directrice. Vous
+            allez découvrir comment il est protégé, et si un attaquant peut le
+            retrouver. Les programmes sont <strong>presque entièrement écrits</strong> :
+            il ne vous reste que quelques <strong>trous</strong> à compléter, guidés.</p>
+        <p><strong>Règles</strong> : travail individuel, IA interdites. Chaque programme
+            se recopie dans un fichier Python (<code>fichier1.py</code>,
+            <code>fichier2.py</code>…) puis s'exécute. Les trous sont signalés par des
+            <strong>pointillés</strong> avec une indication.
+        </p>
+    </div>
+
+    <section id="intro">
+        <div class="sec-head">
+            <span class="sec-num">00</span>
+            <h2>Introduction - utiliser Python</h2>
+            <span class="sec-tag">10 min</span>
+        </div>
+        <p>Vous allez utiliser <strong>Python</strong> pour exécuter les programmes.<br>Si
+            vous n'avez jamais utilisé Python, voici quelques informaitons à savoir :</p>
+        <ul>
+            <li>Pour exécuter un programme, ouvrez un terminal et tapez <code>python3 nom_du_fichier.py</code>.</li>
+            <li>Pour éditer un fichier, vous pouvez utiliser un éditeur de texte simple (comme VS Code), ou un <strong>IDE en ligne : <a href="https://www.online-python.com/" target="_blank">Online Python</a></strong>.</li>
+            <li>Si vous avez des erreurs lors de l'exécution, lisez attentivement le message d'erreur pour comprendre ce qui ne va pas.</li>
+        </ul>
+
+    </section>
+
+    <!-- 01 fichier mystérieux -->
+    <section id="fichier1">
+        <div class="sec-head">
+            <span class="sec-num">01</span>
+            <h2>Fichier n°1 : l'empreinte</h2>
+            <span class="sec-tag">15 min</span>
+        </div>
+        <p>Le premier fichier ne contient pas le mot de passe, mais une longue suite de
+            chiffres et de lettres :</p>
+        <a href="Ressources/comptes.txt" target="_blank">Télécharger le fichier comptes.txt</a>
+        <p>Ouvrez-le : vous y trouverez une suite de 64 caractères hexadécimaux. C'est
+            l'empreinte du mot de passe de la directrice.</p>
+        <div class="zone">
+            <p><strong>comptes.txt</strong> — <code>mot de passe de la directrice : <span class="kv">e93e24c1b877a15df5e4a8cbb20f351b891b750779cf5e8fb99119a7142d89cf</span></code></p>
+        </div>
+        <p>Le mot de passe est donc <strong>protégé</strong> : il n'est pas stocké en clair dans le fichier, mais sous forme d'une <strong>empreinte</strong>. Même si le hacker a volé le fichier, il ne peut pas retrouver le mot de passe directement. Il va devoir <strong>deviner</strong> le mot de passe, puis calculer son empreinte pour vérifier si elle correspond à celle du fichier.</p>
+        <p>Pour calculer l'empreinte d'un mot, on utilise une <strong>fonction de hachage</strong>. Ici, c'est la fonction <strong>sha256</strong> qui est utilisée. Elle prend un mot en entrée et renvoie une empreinte de 64 caractères hexadécimaux. La même entrée donnera toujours la même empreinte, mais il est impossible de retrouver l'entrée à partir de l'empreinte.</p>
+
+        <p>Vérifions que le mot <code>soleil</code> donne bien l'empreinte du fichier.</p>
+        <p>Créez <code>fichier1.py</code> :</p>
+        <div class="fil">import hashlib
+
+# Ligne 3 : le mot que la directrice utilise (elle l'a avoué !)
+mot = ".........."
+
+# Ligne 6 : on calcule l'empreinte de ce mot
+empreinte = hashlib.sha256(mot.encode()).hexdigest()
+print("Empreinte de", mot, ":", empreinte)</div>
+        <div class="callout question">
+            <span class="lbl">✍️ TROU à compléter</span>
+            <p>À la ligne 3, remplacez les pointillés par le mot de passe de la
+                directrice, donné dans la situation. Exécutez : vous devez retrouver
+                <strong>exactement</strong> l'empreinte du fichier comptes.txt.
+            </p>
+        </div>
+        <div class="callout question">
+            <span class="lbl">✍️ Dans le compte rendu</span>
+            <p><strong>Q1.</strong> Le fichier comptes.txt contient-il le mot de passe ?
+                Pourquoi le site le stocke-t-il sous cette forme au lieu de le garder
+                en clair ? (une phrase)</p>
+        </div>
+    </section>
+
+    <!-- 02 dictionnaire -->
+    <section id="fichier2">
+        <div class="sec-head">
+            <span class="sec-num">02</span>
+            <h2>Fichier n°2 : l'attaque par dictionnaire</h2>
+            <span class="sec-tag">25 min</span>
+        </div>
+        <p>Le hacker a volé le fichier des empreintes. Il ne peut pas le décoder, mais il
+            a une idée : <strong>hacher des mots courants</strong> et comparer les
+            empreintes. Si la directrice a choisi un mot simple, l'empreinte
+            correspondra.</p>
+            <p>Créez <code>fichier2.py</code> :</p>
+        <div class="fil">import hashlib
+
+# Ligne 3 : l'empreinte du fichier volé (celle de la partie 01)
+empreinte_volee = "e93e24c1b877a15df5e4a8cbb20f351b891b750779cf5e8fb99119a7142d89cf"
+
+# Ligne 6 : le dictionnaire du hacker : des mots de passe très courants
+liste_mots = ["123456", "azerty", "soleil", "motdepasse", "admin", "..........", ".........."]
+
+# Ligne 9 : on essaie chaque mot du dictionnaire, un par un
+essais = 0
+for mot in liste_mots:
+    essais = essais + 1
+    empreinte = hashlib.sha256(mot.encode()).hexdigest()
+
+    # Ligne 15 : on compare l'empreinte calculée avec l'empreinte volée
+    if empreinte == ....................:
+        print("MOT DE PASSE TROUVÉ :", mot, "— nombre d'essais :", essais)
+        break</div>
+        <div class="callout question">
+            <span class="lbl">✍️ TROUS à compléter (2 endroits)</span>
+            <ul class="plain">
+                <li><strong>TROU 1 et TROU 2</strong> (ligne 6) : à la place des
+                    pointillés, écrivez <strong>deux mots de passe courants</strong> que
+                    le hacker pourrait essayer (à votre avis : que tape un utilisateur
+                    pressé ?). Attention : sans guillemets, Python affichera une erreur.</li>
+                <li><strong>TROU 3</strong> (ligne 15) : après le <code>==</code>,
+                    recopiez le <strong>nom de la variable</strong> qui contient
+                    l'empreinte du fichier volé (regardez la ligne 3).</li>
+            </ul>
+        </div>
+        <p><strong>Mission 1</strong> — Exécutez. Notez le mot trouvé et le nombre
+            d'essais dans le compte rendu.</p>
+        <p><strong>Mission 2</strong> — La directrice, alertée, change son mot de passe
+            en <code>S0l3il!2026</code>. Remplacez la ligne 3 par la nouvelle empreinte
+            volée : <span class="kv">b146f1269d81f422eb2708073e51c9a99c1a900242a70cf9a718eeee00d92d94</span>.
+            Relancez. Notez le résultat.</p>
+        <div class="capture"><strong>Capture 1</strong> — les deux exécutions de
+            fichier2.py : la mission 1 (mot trouvé) et la mission 2 (échec).</div>
+        <div class="callout question">
+            <span class="lbl">✍️ Dans le compte rendu</span>
+            <p><strong>Q2.</strong> Que fait la boucle <span class="kv">for mot in
+                    liste_mots:</span> ? (une phrase)</p>
+            <p><strong>Q3.</strong> Pourquoi la mission 2 échoue-t-elle ? Donnez
+                <strong>deux</strong> raisons trouvées dans le mot
+                <code>S0l3il!2026</code>.
+            </p>
+        </div>
+    </section>
+
+    <!-- 03 césar -->
+    <section id="fichier4">
+        <div class="sec-head">
+            <span class="sec-num">03</span>
+            <h2>Le vieux fichier chiffré</h2>
+            <span class="sec-tag">35 min</span>
+        </div>
+        <p>Dans les archives, un ancien fichier contient un mot de passe
+            <strong>chiffré</strong> au code César — la méthode utilisée autrefois par
+            Jules César : chaque lettre est <strong>décalée</strong> dans l'alphabet.
+            Ici, pas de hachage : le message peut être <strong>retrouvé</strong>, à
+            condition de connaître la clé (le décalage). Or la clé a été perdue…
+        </p>
+        <a href="Ressources/archives.txt" target="_blank">Télécharger le fichier archives.txt</a>
+        <p>Ouvrez-le : vous y trouverez un mot de passe chiffré. Pour le retrouver, il faut <strong>tester toutes les clés possibles</strong> (de 0 à 25). Le programme ci-dessous fait exactement ça.</p>
+        <p>Créez <code>fichier4.py</code> :</p>
+        <p>Pas de clé ? Essayons les 26 clés possibles. Créez
+            <code>fichier4.py</code> :
+        </p>
+        <div class="fil"># Ligne 1 : le message chiffré trouvé dans les archives
+message_chiffre = "........"
+
+# Ligne 4 : l'alphabet, pour compter les lettres (a=0, b=1, c=2, ...)
+alphabet = "abcdefghijklmnopqrstuvwxyz"
+
+# Ligne 7 : la clé est perdue : on essaie toutes les clés (0 à 25)
+for cle in range(26):
+    traduction = ""
+    for lettre in message_chiffre:
+        numero = alphabet.index(lettre) # position de la lettre dans l'alphabet
+        # Ligne 13 : pour DÉCHIFFRER, on RECULE la lettre de "cle" crans.
+        # (le % 26 sert à tourner en rond sur l'alphabet)
+        traduction = traduction + alphabet[(numero ....... cle) % 26]
+        print("Clé", cle, "→", traduction)</div>
+        <div class="callout question">
+            <span class="lbl">✍️ TROU à compléter</span>
+            <p><strong>TROU 1</strong> (ligne 1) : quel est le message chiffré trouvé dans les archives ?
+            <p><strong>TROU 2</strong> (ligne 13) : pour <em>déchiffrer</em>, on
+                <strong>recule</strong> de <code>cle</code> crans. Remplacez les
+                pointillés par l'opération qu'il faut entre <code>numero</code> et
+                <code>cle</code> : <code>+</code> ou <code>-</code> ?
+            </p>
+        </div>
+        <p><strong>Mission 6</strong> — Exécutez. Dans les 26 lignes affichées,
+            cherchez celle qui donne un <strong>mot français</strong> : c'est l'ancien
+            mot de passe, et le numéro de sa ligne est la <strong>clé</strong> qui avait
+            servi à le chiffrer.</p>
+        <p><strong>Mission 7 (sur papier)</strong> — Chiffrez à la main le mot
+            <code>studio</code> avec la clé 3 : pour <em>chiffrer</em> on
+            <strong>avance</strong> de 3 crans ! Écrivez le résultat dans le compte
+            rendu, puis vérifiez-le : dans fichier4.py, remplacez
+            <code>message_chiffre = "vrohlo"</code> par
+            <code>message_chiffre = "studio"</code> et, ligne 13, échangez l'opération
+            (<strong>TROU 2</strong>) : pour chiffrer on avance. Exécutez et cherchez
+            la ligne <strong>Clé 3</strong>.
+        </p>
+        <div class="capture"><strong>Capture 3</strong> — fichier4.py : la sortie de la
+            mission 6 (bonne ligne entourée) et celle de la mission 7 (ligne
+            « Clé 3 »).</div>
+        <div class="callout question">
+            <span class="lbl">✍️ Dans le compte rendu</span>
+            <p><strong>Q6.</strong> Recopiez et complétez ce tableau :</p>
+            <div class="tw">
+                <table>
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>Mot de passe haché (parties 01-03)</th>
+                            <th>Mot de passe chiffré (partie 04)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Peut-on retrouver le mot ?</td>
+                            <td>… à compléter …</td>
+                            <td>… à compléter …</td>
+                        </tr>
+                        <tr>
+                            <td>Y a-t-il une clé ?</td>
+                            <td>… à compléter …</td>
+                            <td>… à compléter …</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p><strong>Q7.</strong> Pourquoi le César ne protège-t-il plus rien
+                aujourd'hui ? (indice : combien de clés avez-vous testées en une
+                seconde ?)</p>
+        </div>
+    </section>
+
+    <!-- Synthèse -->
+    <section id="synthese">
+        <div class="sec-head">
+            <span class="sec-num">05</span>
+            <h2>Synthèse : les trois conseils à la directrice</h2>
+            <span class="sec-tag">rédaction finale · 20 min</span>
+        </div>
+        <p>Rédigez <strong>trois phrases</strong>, une par fichier, chacune avec un
+            conseil pour la directrice :</p>
+        <ol>
+            <li><strong>Fichier n°1</strong> (l'empreinte) : son nouveau mot de passe
+                doit ressembler à quoi, et pourquoi ?</li>
+            <li><strong>Fichier n°2</strong> (le dictionnaire) : quels mots de passe
+                ne faut-il <em>jamais</em> choisir, et pourquoi ?</li>
+            <li><strong>Fichier n°3</strong> (le César) : quand on cache un secret,
+                qu'est-ce qui doit rester secret absolument ?</li>
+        </ol>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>Seconde Bac Pro CIEL — Lycée Charlie Chaplin</strong></p>
+        <p>TP réalisé par <strong>Tanguy Signoret</strong> | <a
+                href="mailto:tanguy.signoret@ac-lyon.fr">tanguy.signoret@ac-lyon.fr</a></p>
+        <p>Mise à jour : décembre 2026</p>
+    </footer>
+</body>
+
+</html>
