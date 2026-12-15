@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprendre les attaques : DoS, mots de passe, hachage et chiffrement</title>
+    <link rel="stylesheet" href="../Ressources/style.css">
+    <style>
+        .kv {
+            font-family: "IBM Plex Mono", monospace;
+            background: var(--surface-2);
+            border: 1px dashed var(--muted);
+            padding: 2px 8px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        .analogie {
+            border: 2px solid var(--accent);
+            border-radius: var(--radius);
+            padding: 14px 18px;
+            margin: 14px 0;
+            background: var(--surface-2);
+        }
+
+        .analogie .lbl-an {
+            display: inline-block;
+            background: var(--accent);
+            color: #fff;
+            font-size: 0.85rem;
+            font-weight: bold;
+            padding: 2px 10px;
+            border-radius: 20px;
+            margin-bottom: 8px;
+        }
+
+        .schema {
+            width: 100%;
+            max-width: 480px;
+            height: auto;
+            display: block;
+            margin: 0.5rem auto;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="hero">
+        <div class="eyebrow">Cours · Cybersécurité · Vulgarisation</div>
+        <h1>🛡️ Pourquoi mon mot de passe est-il en sécurité ?</h1>
+        <p class="lede">Pas de code, pas de commandes, pas de vocabulaire d'expert dans ce
+            cours : uniquement des <strong>images</strong> et des <strong>comparaisons
+                avec la vie de tous les jours</strong>. À la fin, vous saurez expliquer avec
+            vos mots ce qu'est une attaque <strong>DoS</strong>, pourquoi un site ne
+            connaît jamais votre mot de passe, et la différence entre
+            <strong>hacher</strong> et <strong>chiffrer</strong>.
+        </p>
+        <div class="chips">
+            <span class="chip">Seconde Bac Pro CIEL</span>
+            <span class="chip">Cours de vulgarisation</span>
+            <span class="chip">Support des TP 6 et 7</span>
+        </div>
+    </header>
+
+    <!-- Pourquoi attaquer -->
+    <section id="pourquoi">
+        <div class="sec-head">
+            <span class="sec-num">01</span>
+            <h2>Pourquoi attaquer un ordinateur ?</h2>
+            <span class="sec-tag">3 grands motifs</span>
+        </div>
+        <p>Une attaque informatique, c'est un geste <strong>interdit par la loi</strong>
+            (jusqu'à 5 ans de prison et 150 000 € d'amende). Mais pourquoi certains
+            s'y risquent-ils ? Presque toujours pour l'une de ces trois raisons :</p>
+        <div class="tw">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Motif</th>
+                        <th>L'attaquant veut…</th>
+                        <th>Exemple de la vraie vie</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Voler</strong></td>
+                        <td>lire des secrets : mots de passe, photos, comptes en banque</td>
+                        <td>fausser la boîte aux lettres d'un voisin pour lire son courrier</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Défigurer</strong></td>
+                        <td>modifier une page web, effacer des données</td>
+                        <td>recouvrir une affiche d'un autre message</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Faire tomber</strong></td>
+                        <td>couper un service, rendre un site inaccessible</td>
+                        <td>bloquer la porte d'un magasin</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p>Les TP que vous avez faits concernent le premier motif (le vol de mot de
+            passe) et le troisième (faire tomber un site). Mais avant, il faut une
+            règle du jeu commune.</p>
+
+        <div class="analogie">
+            <span class="lbl-an">🏦 La règle du jeu : la triade C.I.D.</span>
+            <p>Toute la cybersécurité cherche à protéger trois choses, comme une banque
+                protège son coffre :</p>
+            <ul class="plain">
+                <li><strong>C — Confidentialité</strong> : seules les bonnes personnes
+                    peuvent <em>lire</em>. <em>Comme le coffre : seul le client a la clé.</em></li>
+                <li><strong>I — Intégrité</strong> : personne ne peut <em>modifier</em>
+                    en secret. <em>Comme le relevé de compte : il ne doit jamais être
+                        trafiqué.</em></li>
+                <li><strong>D — Disponibilité</strong> : le service doit être
+                    <em>accessible</em> quand on en a besoin. <em>Comme la banque :
+                        elle doit être ouverte aux horaires annoncés.</em>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- DoS -->
+    <section id="dos">
+        <div class="sec-head">
+            <span class="sec-num">02</span>
+            <h2>Faire tomber un site : l'attaque DoS</h2>
+            <span class="sec-tag">l'attaque du « trop de monde »</span>
+        </div>
+
+        <div class="analogie">
+            <span class="lbl-an">🏪 L'analogie du magasin</span>
+            <p>Imaginez le petit commerce d'un village. Sa porte laisse passer
+                <strong>un client à la fois</strong> : ça va très vite, tout le monde
+                est servi. Un matin, quelqu'un envoie <strong>des centaines de faux
+                    clients</strong> : ils entrent, regardent, ressortent, reviennent,
+                encore et encore. La file d'attente s'allonge, les vrais clients
+                n'entrent plus : le magasin est <strong>ouvert, mais
+                    inaccessible</strong>. Personne n'a volé la caisse : le magasin
+                fonctionne toujours. C'est ça, une attaque <strong>DoS</strong>
+                (Denial of Service) : ne rien casser, mais <em>empêcher les autres
+                    d'être servis</em>.
+            </p>
+        </div>
+
+        <svg class="schema" viewBox="0 0 480 190" xmlns="http://www.w3.org/2000/svg" role="img"
+            aria-label="Un magasin attaqué par une foule : les vrais clients attendent derrière">
+            <rect x="20" y="60" width="120" height="100" rx="6" fill="var(--surface-2)" stroke="var(--ink)"
+                stroke-width="2" />
+            <rect x="60" y="110" width="40" height="50" fill="var(--accent)" />
+            <text x="80" y="50" font-size="13" text-anchor="middle" font-weight="bold">Le serveur (magasin)</text>
+            <g font-size="18">
+                <text x="150" y="100">🧍🧍🧍🧍🧍</text>
+                <text x="150" y="130">🧍🧍🧍🧍🧍</text>
+                <text x="150" y="160">🧍🧍🧍🧍🧍</text>
+            </g>
+            <text x="290" y="85" font-size="12" text-anchor="middle" fill="var(--muted)">faux clients envoyés</text>
+            <text x="290" y="100" font-size="12" text-anchor="middle" fill="var(--muted)">par l'attaquant</text>
+            <g font-size="20">
+                <text x="410" y="130">🧍</text>
+            </g>
+            <text x="410" y="160" font-size="11" text-anchor="middle" fill="var(--accent)">vrai client</text>
+            <text x="410" y="175" font-size="11" text-anchor="middle" fill="var(--accent)">qui attend…</text>
+        </svg>
+
+        <p><strong>Et le DDoS ?</strong> Même chose, mais au lieu d'un seul attaquant
+            devant la porte, il y en a <strong>des milliers, venus de partout</strong>.
+            C'est comme si des bus entiers de faux clients arrivaient de dix villes
+            différentes. On l'appelle <em> Distributed</em> DoS, « distribué », parce
+            que l'attaque est répartie sur beaucoup de machines. Souvent, ces machines
+            ne le savent même pas : ce sont des ordinateurs <strong>piratés au
+                préalable</strong> et pilotés à distance, une armée qu'on appelle un
+            « botnet ».</p>
+
+        <div class="analogie">
+            <span class="lbl-an">🤔 Pourquoi c'est difficile à contrer</span>
+            <p>Un seul attaquant devant la porte ? On appelle la sécurité et on le fait
+                partir : en informatique, on bloque <strong>son adresse</strong>.
+                Mais des milliers de faux clients venus de partout ? Impossible de les
+                trier un par un, d'autant qu'ils ressemblent à des clients normaux.
+                La seule parade, c'est de placer <strong>des vigiles en amont</strong>
+                (des services spécialisés qui filtrent la foule avant qu'elle
+                n'arrive au magasin). C'est pour ça qu'une grande entreprise ne se
+                défend pas toute seule d'une DDoS.</p>
+        </div>
+
+        <div class="callout">
+            <span class="lbl">📌 À retenir — DoS / DDoS</span>
+            <ul class="plain">
+                <li>DoS = submerger un serveur de requêtes pour que <strong>plus personne
+                        ne soit servi</strong> ; le site est ouvert mais inaccessible.</li>
+                <li>DDoS = la même attaque répartie sur des <strong>milliers de
+                        machines</strong>, souvent piratées sans le savoir de leur
+                    propriétaire.</li>
+                <li>C'est l'attaque de la <strong>Disponibilité</strong> : on ne vole
+                    rien, on empêche les autres d'accéder.</li>
+                <li>Elle peut aussi servir de <strong>diversion</strong> : pendant que
+                    tout le monde s'occupe du site qui tombe, le voleur agit ailleurs.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Mots de passe -->
+    <section id="mdp">
+        <div class="sec-head">
+            <span class="sec-num">03</span>
+            <h2>Que fait un site de votre mot de passe ?</h2>
+            <span class="sec-tag">deux façons de le cacher</span>
+        </div>
+        <p>Vous tapez votre mot de passe sur un site. Que se passe-t-il ensuite ?
+            Vous allez voir qu'un site sérieux <strong>ne garde jamais votre mot de
+                passe</strong>. Il le transforme en autre chose, de deux façons possibles :
+            le <strong>hachage</strong> et le <strong>chiffrement</strong>. Ce ne sont
+            pas des synonymes, et la différence est importante.</p>
+
+        <div class="analogie">
+            <span class="lbl-an">🥤 Le hachage : le smoothie</span>
+            <p>Mettez une banane, des fraises et du lait dans un <strong>mixeur</strong>
+                et mélangez bien. Vous obtenez un smoothie. Question : pouvez-vous
+                <strong>redonner la banane, la fraise et le lait</strong> à partir du
+                smoothie ? <strong>Non</strong>, et c'est exactement le but.
+            </p>
+            <p>Le <strong>hachage</strong>, c'est ça : on transforme le mot de passe en
+                une longue <em>empreinte</em> (chez vous, sha256, un smoothie de 64
+                caractères). À chaque connexion, le site re-mixe ce que vous tapez et
+                compare les deux smoothies. Le site n'a donc <strong>jamais</strong>
+                votre mot de passe, et un voleur qui repart avec le fichier n'obtient
+                que des smoothies. S'il veut le mot de passe, il doit deviner des mots,
+                les mixer un par un et comparer : c'est ce que vous avez fait au
+                TP 6 avec le dictionnaire et la force brute.</p>
+        </div>
+
+        <div class="analogie">
+            <span class="lbl-an">🔐 Le chiffrement : le coffre à clé</span>
+            <p>Maintenant, rangez un mot dans un <strong>coffre</strong> et fermez-le
+                avec une <strong>clé</strong>. Celui qui a la clé peut rouvrir le coffre
+                et retrouver le mot <strong>exactement comme avant</strong> : l'opération
+                se défait. C'est le <strong>chiffrement</strong>. C'est ce que faisait
+                le code César du TP 6 : chiffrer, c'est décaler les lettres ;
+                déchiffrer, c'est les redécaler, <em>à condition d'avoir la clé</em>
+                (le décalage).</p>
+            <p>Le chiffrement protège ce qui doit <strong>revenir</strong> un jour :
+                vos messages, vos fichiers, la ligne entre votre navigateur et un site
+                en HTTPS. Le hachage protège ce qui ne doit <strong>jamais</strong>
+                revenir : votre mot de passe.</p>
+        </div>
+
+        <div class="tw">
+            <table>
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>🥤 Hachage (l'empreinte)</th>
+                        <th>🔐 Chiffrement (le coffre)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>L'image</td>
+                        <td>le mixeur et le smoothie</td>
+                        <td>le coffre et sa clé</td>
+                    </tr>
+                    <tr>
+                        <td>Peut-on revenir en arrière ?</td>
+                        <td><strong>jamais</strong></td>
+                        <td><strong>oui, avec la clé</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Que doit-on protéger ?</td>
+                        <td>rien : l'empreinte seule ne suffit pas</td>
+                        <td>la <strong>clé</strong>, absolument</td>
+                    </tr>
+                    <tr>
+                        <td>Sert à garder…</td>
+                        <td>les mots de passe</td>
+                        <td>les messages, les fichiers, le HTTPS</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="callout question">
+            <span class="lbl">✍️ À l'oral</span>
+            <p>Un ami vous dit : « le site de la SNCF m'a envoyé mon mot de passe par
+                e-mail, trop pratique ! ». Qu'en pensez-vous ? Que pouvez-vous en
+                déduire sur la façon dont ce site garde les mots de passe ?
+                <em>(Indice : s'il peut vous le renvoyer, c'est qu'il l'a gardé tel
+                    quel, ou dans un coffre dont il a la clé : les deux sont dangereux.)</em>
+            </p>
+        </div>
+    </section>
+
+    <!-- Bon mot de passe -->
+    <section id="bon-mdp">
+        <div class="sec-head">
+            <span class="sec-num">04</span>
+            <h2>Alors, c'est quoi un bon mot de passe ?</h2>
+            <span class="sec-tag">ce que le TP 6 vous a montré</span>
+        </div>
+        <p>Vous l'avez testé vous-mêmes : les attaques essayent d'abord les mots
+            courants, puis toutes les combinaisons possibles. On en tire trois
+            règles, sans aucun jargon :</p>
+        <ol class="steps">
+            <li class="step">
+                <span class="step-num">1</span>
+                <div class="step-head"><span class="step-title">Long, plutôt que compliqué</span></div>
+                <div class="step-body">
+                    <p>Chaque lettre ajoutée multiplie le travail de l'attaquant.
+                        Une phrase facile à retenir mais longue
+                        (<em>Mabitetdansonsacados123</em>) est plus solide qu'un mot
+                        court avec des caractères bizarres.</p>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">2</span>
+                <div class="step-head"><span class="step-title">Unique, jamais recyclé</span></div>
+                <div class="step-body">
+                    <p>Les dictionnaires d'attaquants contiennent les mots de passe
+                        les plus utilisés au monde. Si vous réutilisez le même partout,
+                        il suffit qu'<strong>un seul</strong> site soit attaqué pour
+                        que tous vos comptes tombent.</p>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">3</span>
+                <div class="step-head"><span class="step-title">Doublé d'une seconde clé</span></div>
+                <div class="step-body">
+                    <p>Même volé, un mot de passe ne suffit plus si le compte demande
+                        une <strong>double authentification</strong> (un code sur votre
+                        téléphone). C'est le coffre avec une deuxième clé : le voleur
+                        en a volé une, il lui manque l'autre.</p>
+                </div>
+            </li>
+        </ol>
+        <div class="callout">
+            <span class="lbl">📌 À retenir — mots de passe</span>
+            <p>Un site sérieux ne stocke <strong>jamais</strong> votre mot de passe :
+                il en garde l'<strong>empreinte</strong> (le smoothie). Votre rôle à
+                vous : un mot de passe <strong>long</strong>, <strong>unique</strong>,
+                et si possible protégé par une <strong>double authentification</strong>.</p>
+        </div>
+    </section>
+
+    <!-- Synthèse -->
+    <section id="synthese">
+        <div class="sec-head">
+            <span class="sec-num">05</span>
+            <h2>En une page : les 5 phrases à savoir dire</h2>
+            <span class="sec-tag">à recopier dans le cahier</span>
+        </div>
+        <ol>
+            <li>La cybersécurité protège trois choses : <strong>Confidentialité</strong>
+                (personne ne lit), <strong>Intégrité</strong> (personne ne modifie),
+                <strong>Disponibilité</strong> (tout le monde peut accéder).
+            </li>
+            <li>Une attaque <strong>DoS</strong> ne vole rien : elle submerge un serveur
+                de requêtes, comme une foule de faux clients devant un magasin, pour
+                que les vrais clients ne soient plus servis.</li>
+            <li>Une <strong>DDoS</strong>, c'est la même chose menée par des milliers
+                de machines, souvent piratées ; presque impossible à contrer seul,
+                car on ne peut pas bloquer des milliers d'adresses une par une.</li>
+            <li>Le <strong>hachage</strong> transforme un mot de passe en empreinte
+                irréversible (le smoothie) : c'est ainsi qu'un site garde vos mots
+                de passe sans jamais les connaître.</li>
+            <li>Le <strong>chiffrement</strong> est réversible avec une clé (le coffre) :
+                il protège ce qui doit être retrouvé, comme vos messages ou le HTTPS.</li>
+        </ol>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>Seconde Bac Pro CIEL — Lycée Charlie Chaplin</strong></p>
+        <p>Cours réalisé par <strong>Tanguy Signoret</strong> | <a
+                href="mailto:tanguy.signoret@ac-lyon.fr">tanguy.signoret@ac-lyon.fr</a></p>
+        <p>Mise à jour : décembre 2026</p>
+    </footer>
+</body>
+
+</html>

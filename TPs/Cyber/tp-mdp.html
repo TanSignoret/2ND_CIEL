@@ -38,67 +38,132 @@
             border-radius: 6px;
             white-space: nowrap;
         }
-
-        .capture {
-            border-left: 4px solid var(--accent);
-            background: var(--surface-2);
-            padding: 10px 14px;
-            margin: 12px 0;
-            border-radius: 0 8px 8px 0;
-            font-size: 1rem;
-        }
-
-        .capture strong {
-            color: var(--accent);
-        }
-
-        .trou {
-            color: #ffd580;
-            font-weight: bold;
-        }
     </style>
 </head>
 
 <body>
     <header class="hero">
         <div class="eyebrow">TP 6 · Cybersécurité · Python</div>
-        <h1>Cybersécurité - mots de passe et programmation</h1>
+        <h1>Attaque sur les mots de passe</h1>
         <div class="chips">
             <span class="chip">Seconde Bac Pro CIEL</span>
-            <span class="chip">2 heures</span>
             <span class="chip">Python</span>
         </div>
     </header>
 
     <div class="callout">
         <span class="lbl">🎯 Situation</span>
-        <p>Un hacker a laissé derrière lui <strong>trois fichiers</strong>
-            trouvés sur le serveur du studio photo <strong>Studio Nova</strong>. Dans
-            chacun, on cherche la même chose : le mot de passe de la directrice. Vous
-            allez découvrir comment il est protégé, et si un attaquant peut le
-            retrouver. Les programmes sont <strong>presque entièrement écrits</strong> :
-            il ne vous reste que quelques <strong>trous</strong> à compléter, guidés.</p>
-        <p><strong>Règles</strong> : travail individuel, IA interdites. Chaque programme
-            se recopie dans un fichier Python (<code>fichier1.py</code>,
-            <code>fichier2.py</code>…) puis s'exécute. Les trous sont signalés par des
-            <strong>pointillés</strong> avec une indication.
+        <p>Trois fichiers sont sur le bureau de la directrice. Le premier semble
+            illisible. Le deuxième contient des empreintes. Le troisième est « chiffré ».
+            Un à un, vous allez comprendre ce qu'ils contiennent — et si le mot de passe
+            <code>soleil</code> de la directrice est vraiment en sécurité.
         </p>
     </div>
 
-    <section id="intro">
+    <!-- 00 prise en main python -->
+    <section id="python">
         <div class="sec-head">
             <span class="sec-num">00</span>
-            <h2>Introduction - utiliser Python</h2>
-            <span class="sec-tag">10 min</span>
+            <h2>Avant de commencer : créer et exécuter un programme Python</h2>
+            <span class="sec-tag">à faire une fois, puis à refaire pour chaque fichier</span>
         </div>
-        <p>Vous allez utiliser <strong>Python</strong> pour exécuter les programmes.<br>Si
-            vous n'avez jamais utilisé Python, voici quelques informaitons à savoir :</p>
-        <ul>
-            <li>Pour exécuter un programme, ouvrez un terminal et tapez <code>python3 nom_du_fichier.py</code>.</li>
-            <li>Pour éditer un fichier, vous pouvez utiliser un éditeur de texte simple (comme VS Code), ou un <strong>IDE en ligne : <a href="https://www.online-python.com/" target="_blank">Online Python</a></strong>.</li>
-            <li>Si vous avez des erreurs lors de l'exécution, lisez attentivement le message d'erreur pour comprendre ce qui ne va pas.</li>
-        </ul>
-
+        <p>Tout le TP repose sur quatre petits programmes Python. Voici la marche à
+            suivre, <strong>une seule fois à lire en entier</strong> : ensuite, ce
+            sera toujours pareil.</p>
+        <ol class="steps">
+            <li class="step">
+                <span class="step-num">1</span>
+                <div class="step-head"><span class="step-title">Ouvrir un terminal et se placer dans le bon
+                        dossier</span></div>
+                <div class="step-body">
+                    <p>Ouvrez un terminal. Placez-vous dans le dossier de travail
+                        (celui où se trouvent les fichiers du TP) :</p>
+                    <div class="fil">cd nom-du-dossier</div>
+                    <p>Pour vérifier que vous êtes au bon endroit, listez les
+                        fichiers :</p>
+                    <div class="fil">ls</div>
+                    <p>Vous devez voir <code>comptes.txt</code>,
+                        <code>fichier1.py</code>, <code>fichier2.py</code>…
+                    </p>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">2</span>
+                <div class="step-head"><span class="step-title">Ouvrir le programme dans un éditeur de texte</span>
+                </div>
+                <div class="step-body">
+                    <p>Un programme Python est un simple fichier texte. Pour l'ouvrir
+                        et le modifier, utilisez l'éditeur de votre poste, par
+                        exemple avec <strong>nano</strong> :</p>
+                    <div class="fil">nano fichier1.py</div>
+                    <p>Le programme s'affiche. Repérez <strong>les trous</strong>
+                        (les pointillés <span class="trou">..........</span>) :
+                        c'est là que vous écrirez.</p>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">3</span>
+                <div class="step-head"><span class="step-title">Compléter un trou, enregistrer, quitter</span></div>
+                <div class="step-body">
+                    <p>Remplacez les pointillés par votre réponse (attention aux
+                        guillemets quand la consigne en demande). Puis, avec
+                        <strong>nano</strong> :
+                    </p>
+                    <div class="fil">Ctrl+O puis Entrée → enregistrer
+Ctrl+X → taper Y -> quitter</div>
+                    <p><strong>Enregistrez souvent</strong> : rien n'est sauvé
+                        tant que vous n'avez pas enregistré.</p>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">4</span>
+                <div class="step-head"><span class="step-title">Exécuter le programme</span></div>
+                <div class="step-body">
+                    <p>De retour dans le terminal, exécutez le programme avec la
+                        commande <code>python3</code> suivie du nom du fichier :</p>
+                    <div class="fil">python3 fichier1.py</div>
+                    <p>Le résultat s'affiche juste en dessous : c'est ce que le
+                        programme a à vous dire.</p>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">5</span>
+                <div class="step-head"><span class="step-title">Si ça ne marche pas : lire le message d'erreur</span>
+                </div>
+                <div class="step-body">
+                    <p>Python ne se vexe jamais : quand quelque chose ne va pas, il
+                        <strong>écrit pourquoi</strong>, avec le numéro de la ligne
+                        concernée. Les deux messages les plus fréquents dans ce TP :
+                    </p>
+                    <ul class="plain">
+                        <li><span class="kv">SyntaxError</span> : un trou n'est pas
+                            encore complété (les pointillés ne sont pas du Python),
+                            ou il manque une parenthèse ou un guillemet.
+                            → rouvrez le fichier, complétez la ligne indiquée.</li>
+                        <li><span class="kv">NameError</span> ou
+                            <span class="kv">IndentationError</span> : un nom est mal
+                            recopié, ou une ligne a perdu son indentation (ses
+                            espaces de début de ligne, elles comptent !).
+                            → comparez avec le fichier d'origine.
+                        </li>
+                    </ul>
+                    <p><strong>La bonne habitude</strong> : corriger, réenregistrer,
+                        relancer. Un programmeur passe sa vie à faire ces trois
+                        gestes.</p>
+                </div>
+            </li>
+        </ol>
+        <div class="callout">
+            <span class="lbl">💡 Le circuit à retenir</span>
+            <p><strong>éditer → enregistrer → exécuter → lire → corriger si besoin</strong>
+                :
+                <code>nano fichier.py</code> pour modifier,
+                <span class="kv">Ctrl+O</span> pour enregistrer,
+                <span class="kv">Ctrl+X</span> pour quitter,
+                <code>python3 fichier.py</code> pour exécuter. Ce circuit sera le
+                même pour les quatre fichiers du TP, et pour le dos.py du TP 7.
+            </p>
+        </div>
     </section>
 
     <!-- 01 fichier mystérieux -->
@@ -110,17 +175,16 @@
         </div>
         <p>Le premier fichier ne contient pas le mot de passe, mais une longue suite de
             chiffres et de lettres :</p>
-        <a href="Ressources/comptes.txt" target="_blank">Télécharger le fichier comptes.txt</a>
-        <p>Ouvrez-le : vous y trouverez une suite de 64 caractères hexadécimaux. C'est
-            l'empreinte du mot de passe de la directrice.</p>
         <div class="zone">
-            <p><strong>comptes.txt</strong> — <code>mot de passe de la directrice : <span class="kv">e93e24c1b877a15df5e4a8cbb20f351b891b750779cf5e8fb99119a7142d89cf</span></code></p>
+            <p><strong>comptes.txt</strong> — <code>directrice :
+                <span class="kv">e93e24c1b877a15df5e4a8cbb20f351b891b750779cf5e8fb99119a7142d89cf</span></code></p>
         </div>
-        <p>Le mot de passe est donc <strong>protégé</strong> : il n'est pas stocké en clair dans le fichier, mais sous forme d'une <strong>empreinte</strong>. Même si le hacker a volé le fichier, il ne peut pas retrouver le mot de passe directement. Il va devoir <strong>deviner</strong> le mot de passe, puis calculer son empreinte pour vérifier si elle correspond à celle du fichier.</p>
-        <p>Pour calculer l'empreinte d'un mot, on utilise une <strong>fonction de hachage</strong>. Ici, c'est la fonction <strong>sha256</strong> qui est utilisée. Elle prend un mot en entrée et renvoie une empreinte de 64 caractères hexadécimaux. La même entrée donnera toujours la même empreinte, mais il est impossible de retrouver l'entrée à partir de l'empreinte.</p>
-
-        <p>Vérifions que le mot <code>soleil</code> donne bien l'empreinte du fichier.</p>
-        <p>Créez <code>fichier1.py</code> :</p>
+        <p>C'est une <strong>empreinte</strong> : le résultat d'un <strong>hachage</strong>
+            (fonction sha256). L'empreinte d'un mot se calcule facilement, mais l'opération
+            est <strong>impossible à inverser</strong> : personne ne peut « décoder »
+            l'empreinte pour retrouver le mot.</p>
+        <p>Vérifions que le mot <code>soleil</code> donne bien l'empreinte du fichier.
+            Créez <code>fichier1.py</code> :</p>
         <div class="fil">import hashlib
 
 # Ligne 3 : le mot que la directrice utilise (elle l'a avoué !)
@@ -154,8 +218,7 @@ print("Empreinte de", mot, ":", empreinte)</div>
         <p>Le hacker a volé le fichier des empreintes. Il ne peut pas le décoder, mais il
             a une idée : <strong>hacher des mots courants</strong> et comparer les
             empreintes. Si la directrice a choisi un mot simple, l'empreinte
-            correspondra.</p>
-            <p>Créez <code>fichier2.py</code> :</p>
+            correspondra. Créez <code>fichier2.py</code> :</p>
         <div class="fil">import hashlib
 
 # Ligne 3 : l'empreinte du fichier volé (celle de la partie 01)
@@ -192,12 +255,10 @@ for mot in liste_mots:
             en <code>S0l3il!2026</code>. Remplacez la ligne 3 par la nouvelle empreinte
             volée : <span class="kv">b146f1269d81f422eb2708073e51c9a99c1a900242a70cf9a718eeee00d92d94</span>.
             Relancez. Notez le résultat.</p>
-        <div class="capture"><strong>Capture 1</strong> — les deux exécutions de
-            fichier2.py : la mission 1 (mot trouvé) et la mission 2 (échec).</div>
         <div class="callout question">
             <span class="lbl">✍️ Dans le compte rendu</span>
-            <p><strong>Q2.</strong> Que fait la boucle <span class="kv">for mot in
-                    liste_mots:</span> ? (une phrase)</p>
+            <p><strong>Q2.</strong> Que cherche le programme à trouver en essayant
+                un par un les mots de sa liste ? (une phrase)</p>
             <p><strong>Q3.</strong> Pourquoi la mission 2 échoue-t-elle ? Donnez
                 <strong>deux</strong> raisons trouvées dans le mot
                 <code>S0l3il!2026</code>.
@@ -206,7 +267,7 @@ for mot in liste_mots:
     </section>
 
     <!-- 03 césar -->
-    <section id="fichier4">
+    <section id="fichier3">
         <div class="sec-head">
             <span class="sec-num">03</span>
             <h2>Le vieux fichier chiffré</h2>
@@ -218,14 +279,15 @@ for mot in liste_mots:
             Ici, pas de hachage : le message peut être <strong>retrouvé</strong>, à
             condition de connaître la clé (le décalage). Or la clé a été perdue…
         </p>
-        <a href="Ressources/archives.txt" target="_blank">Télécharger le fichier archives.txt</a>
-        <p>Ouvrez-le : vous y trouverez un mot de passe chiffré. Pour le retrouver, il faut <strong>tester toutes les clés possibles</strong> (de 0 à 25). Le programme ci-dessous fait exactement ça.</p>
-        <p>Créez <code>fichier4.py</code> :</p>
+        <div class="zone">
+            <p><strong>archives.txt</strong> — <code>ancien mot de passe chiffré :
+                <span class="kv">vrohlo</span></code></p>
+        </div>
         <p>Pas de clé ? Essayons les 26 clés possibles. Créez
-            <code>fichier4.py</code> :
+            <code>fichier3.py</code> :
         </p>
         <div class="fil"># Ligne 1 : le message chiffré trouvé dans les archives
-message_chiffre = "........"
+message_chiffre = "vrohlo"
 
 # Ligne 4 : l'alphabet, pour compter les lettres (a=0, b=1, c=2, ...)
 alphabet = "abcdefghijklmnopqrstuvwxyz"
@@ -241,8 +303,7 @@ for cle in range(26):
         print("Clé", cle, "→", traduction)</div>
         <div class="callout question">
             <span class="lbl">✍️ TROU à compléter</span>
-            <p><strong>TROU 1</strong> (ligne 1) : quel est le message chiffré trouvé dans les archives ?
-            <p><strong>TROU 2</strong> (ligne 13) : pour <em>déchiffrer</em>, on
+            <p><strong>TROU 1</strong> (ligne 13) : pour <em>déchiffrer</em>, on
                 <strong>recule</strong> de <code>cle</code> crans. Remplacez les
                 pointillés par l'opération qu'il faut entre <code>numero</code> et
                 <code>cle</code> : <code>+</code> ou <code>-</code> ?
@@ -261,39 +322,6 @@ for cle in range(26):
             (<strong>TROU 2</strong>) : pour chiffrer on avance. Exécutez et cherchez
             la ligne <strong>Clé 3</strong>.
         </p>
-        <div class="capture"><strong>Capture 3</strong> — fichier4.py : la sortie de la
-            mission 6 (bonne ligne entourée) et celle de la mission 7 (ligne
-            « Clé 3 »).</div>
-        <div class="callout question">
-            <span class="lbl">✍️ Dans le compte rendu</span>
-            <p><strong>Q6.</strong> Recopiez et complétez ce tableau :</p>
-            <div class="tw">
-                <table>
-                    <thead>
-                        <tr>
-                            <th></th>
-                            <th>Mot de passe haché (parties 01-03)</th>
-                            <th>Mot de passe chiffré (partie 04)</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Peut-on retrouver le mot ?</td>
-                            <td>… à compléter …</td>
-                            <td>… à compléter …</td>
-                        </tr>
-                        <tr>
-                            <td>Y a-t-il une clé ?</td>
-                            <td>… à compléter …</td>
-                            <td>… à compléter …</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-            <p><strong>Q7.</strong> Pourquoi le César ne protège-t-il plus rien
-                aujourd'hui ? (indice : combien de clés avez-vous testées en une
-                seconde ?)</p>
-        </div>
     </section>
 
     <!-- Synthèse -->

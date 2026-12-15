@@ -110,6 +110,136 @@
         </p>
     </div>
 
+    <!-- 00 prise en main python -->
+    <section id="python">
+        <div class="sec-head">
+            <span class="sec-num">00</span>
+            <h2>Avant de commencer : préparer et lancer un programme Python</h2>
+            <span class="sec-tag">à suivre pas à pas</span>
+        </div>
+        <p>Ce TP fait travailler <strong>deux programmes en même temps</strong> : le
+            serveur web (qui doit <em>rester allumé</em>) et l'attaque dos.py. Voici le
+            circuit complet, une fois pour toutes.</p>
+        <ol class="steps">
+            <li class="step">
+                <span class="step-num">1</span>
+                <div class="step-head"><span class="step-title">Ouvrir un terminal et se placer dans le dossier</span>
+                </div>
+                <div class="step-body">
+                    <p>Ouvrez un <strong>terminal</strong> et placez-vous dans le dossier
+                        de travail (celui des fichiers du TP) :</p>
+                    <div class="fil">cd studio-nova</div>
+                    <p>Vérifiez avec <code>ls</code> que vous voyez bien les fichiers
+                        (<code>login.html</code>, <code>dos.py</code>…).</p>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">2</span>
+                <div class="step-head"><span class="step-title">Ouvrir dos.py dans un éditeur de texte</span></div>
+                <div class="step-body">
+                    <p>Un programme Python est un simple fichier texte. Pour le lire et
+                        le modifier, utilisez l'éditeur de votre poste, par exemple
+                        <strong>nano</strong> :
+                    </p>
+                    <div class="fil">nano dos.py</div>
+                    <p>Le programme s'affiche, avec ses commentaires pour vous guider.
+                        Ne modifiez pour l'instant <strong>rien</strong> : la partie 02
+                        vous fera d'abord le <em>lire</em>.</p>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">3</span>
+                <div class="step-head"><span class="step-title">Enregistrer et quitter</span></div>
+                <div class="step-body">
+                    <p>Vous n'êtes pas obligé de modifier tout de suite. Pour quitter
+                        <strong>nano</strong> :
+                    </p>
+                    <div class="fil">Ctrl+O puis Entrée → enregistrer
+Ctrl+X → taper Y -> quitter</div>
+                    <p>Retenez ces deux raccourcis : après <em>chaque</em> modification
+                        de N ou X (partie 03), il faudra <strong>enregistrer</strong>
+                        avant de relancer, sinon Python relancera l'ancienne version.</p>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">4</span>
+                <div class="step-head"><span class="step-title">Exécuter le programme</span></div>
+                <div class="step-body">
+                    <p>Dans le terminal, la commande <code>python3</code> suivie du nom
+                        du fichier exécute le programme :</p>
+                    <div class="fil">python3 dos.py</div>
+                    <p>Le résultat s'affiche ligne par ligne, et le programme se termine
+                        tout seul par « Terminé ! ».</p>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">5</span>
+                <div class="step-head"><span class="step-title">Deux terminaux : le serveur ET l'attaque</span></div>
+                <div class="step-body">
+                    <p>Le serveur web occupe son terminal (il affiche ses logs en
+                        continu). Pour lancer l'attaque <strong>sans arrêter le
+                            serveur</strong>, ouvrez un <strong>second terminal</strong> :</p>
+                    <ul class="plain">
+                        <li><strong>Terminal 1</strong> : le serveur
+                            (<span class="kv">python3 -m http.server 8000</span>) — on n'y
+                            touche plus, on le regarde défiler ;</li>
+                        <li><strong>Terminal 2</strong> : les commandes du TP
+                            (<span class="kv">nano dos.py</span>,
+                            <span class="kv">python3 dos.py</span>…).
+                        </li>
+                    </ul>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">6</span>
+                <div class="step-head"><span class="step-title">Arrêter quelque chose : Ctrl+C</span></div>
+                <div class="step-body">
+                    <p>Dans un terminal, <span class="kv">Ctrl+C</span>
+                        <strong>interrompt</strong> le programme en cours : utile pour
+                        arrêter une attaque qui traîne, ou le serveur à la fin du TP.
+                        Si le terminal semble bloqué, c'est souvent qu'un programme
+                        tourne encore : Ctrl+C.
+                    </p>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">7</span>
+                <div class="step-head"><span class="step-title">Si ça ne marche pas : lire le message d'erreur</span>
+                </div>
+                <div class="step-body">
+                    <p>Python écrit toujours <strong>pourquoi</strong> ça échoue, avec
+                        le numéro de la ligne concernée. Les messages les plus fréquents :</p>
+                    <ul class="plain">
+                        <li><span class="kv">IndentationError</span> ou
+                            <span class="kv">SyntaxError</span> : une ligne a perdu ses
+                            espaces de début de ligne — elles comptent ! Comparez avec
+                            le programme d'origine et réalignez.
+                        </li>
+                        <li><span class="kv">ConnectionRefusedError</span> : le serveur
+                            n'est pas lancé, ou pas dans le bon dossier — vérifiez le
+                            terminal 1.</li>
+                        <li>Le programme ne se termine pas : <span class="kv">Ctrl+C</span>,
+                            puis relancez.</li>
+                    </ul>
+                    <p><strong>La bonne habitude</strong> : corriger, réenregistrer
+                        (Ctrl+O), relancer. Un programmeur passe sa vie à faire ces
+                        trois gestes.</p>
+                </div>
+            </li>
+        </ol>
+        <div class="callout">
+            <span class="lbl">💡 Le circuit à retenir</span>
+            <p><strong>éditer → enregistrer → exécuter → observer</strong> :
+                <code>nano dos.py</code> pour modifier N et X,
+                <span class="kv">Ctrl+O</span> pour enregistrer,
+                <span class="kv">Ctrl+X</span> pour quitter,
+                <code>python3 dos.py</code> pour attaquer,
+                <span class="kv">Ctrl+C</span> pour arrêter. Le serveur, lui, reste
+                dans son terminal du début à la fin.
+            </p>
+        </div>
+    </section>
+
     <!-- 01 définition -->
     <section id="definition">
         <div class="sec-head">
@@ -165,62 +295,61 @@
     <section id="dos-lecture">
         <div class="sec-head">
             <span class="sec-num">02</span>
-            <h2>L'arme du hacker : lire le programme avant de tirer</h2>
-            <span class="sec-tag">compréhension du code · 25 min</span>
+            <h2>L'arme du hacker : lire le programme avant de lancer</h2>
+            <span class="sec-tag">lecture du programme · 25 min</span>
         </div>
         <p>Le hacker a utilisé ce programme, <code>dos.py</code>.
             <strong>Vous ne l'exécuterez pas tout de suite</strong> : d'abord, comprendre.
-            Créez le fichier dans le dossier <code>studio-nova</code> de votre VM :
+            Ouvrez le fichier dans votre éditeur (<span class="kv">nano dos.py</span>,
+            voir partie 00) et lisez-le ligne par ligne avec ses commentaires :
         </p>
         <div class="fil">import urllib.request
-import time
-from concurrent.futures import ThreadPoolExecutor
+            import time
+            from concurrent.futures import ThreadPoolExecutor
 
-# Ligne 4 : la cible — UNIQUEMENT notre propre VM (127.0.0.1)
-URL = "http://127.0.0.1:8000/"
+            # Ligne 4 : la cible — UNIQUEMENT notre propre VM (127.0.0.1)
+            URL = "http://127.0.0.1:8000/"
 
-# Ligne 7 : N = nombre d'attaquants (threads) lancés en même temps
-N = 10
-# Ligne 9 : X = nombre de requêtes envoyées par chaque attaquant
-X = 10
+            # Ligne 7 : N = nombre d'attaquants (threads) lancés en même temps
+            N = 10
+            # Ligne 9 : X = nombre de requêtes envoyées par chaque attaquant
+            X = 10
 
-# Ligne 12 : un attaquant envoie X requêtes, une par une
-def attaquant(numero):
-    for i in range(X):
-        try:
+            # Ligne 12 : un attaquant envoie X requêtes, une par une
+            def attaquant(numero):
+            for i in range(X):
+            try:
             urllib.request.urlopen(URL, timeout=5)
-        except Exception:
+            except Exception:
             # Ligne 18 : si le serveur refuse (il sature), on ne
             # s'arrête pas : c'est justement le but
             pass
-print("Attaquant", numero, ":", i + 1, "/", X)
+            print("Attaquant", numero, ":", i + 1, "/", X)
 
-# Ligne 22 : chrono, puis lancement des N attaquants EN MÊME TEMPS
-debut = time.time()
-with ThreadPoolExecutor(max_workers=N) as executor:
-    for i in range(N):
-        executor.submit(attaquant, i)
-        fin = time.time()
+            # Ligne 22 : chrono, puis lancement des N attaquants EN MÊME TEMPS
+            debut = time.time()
+            with ThreadPoolExecutor(max_workers=N) as executor:
+            for i in range(N):
+            executor.submit(attaquant, i)
+            fin = time.time()
 
-print("Terminé :", N * X, "requêtes en", round(fin - debut, 1), "s")</div>
+            print("Terminé :", N * X, "requêtes en", round(fin - debut, 1), "s")</div>
         <div class="callout question">
-            <span class="lbl">✍️ Dans le compte rendu — compréhension du code</span>
-            <p><strong>Q4.</strong> Que fait la ligne
-                <span class="kv">urllib.request.urlopen(URL, timeout=5)</span> ? À quoi
-                sert le <span class="kv">timeout=5</span> ?
+            <span class="lbl">✍️ Dans le compte rendu — lecture du programme</span>
+            <p><strong>Q4.</strong> En une phrase : que fait ce programme au serveur ?
+                (Aide : relisez le tableau de la partie 01, ligne « DoS ».)</p>
+            <p><strong>Q5.</strong> Combien de requêtes en tout ? Calculez avec
+                <span class="kv">N = 10</span> et <span class="kv">X = 10</span> :
+                …………… requêtes. Puis avec <span class="kv">N = 50</span> et
+                <span class="kv">X = 40</span> (palier 3) : …………… requêtes.
             </p>
-            <p><strong>Q5.</strong> Expliquez le bloc <span class="kv">try / except</span>
-                (lignes 15 à 19) : que se passe-t-il si le serveur commence à saturer et
-                refuse la connexion ? Pourquoi l'attaquant continue-t-il ?</p>
-            <p><strong>Q6.</strong> Calculez le nombre total de requêtes envoyées avec
-                <span class="kv">N = 10</span> et <span class="kv">X = 10</span>, puis
-                avec les réglages du palier 3 (<span class="kv">N = 50</span>,
-                <span class="kv">X = 40</span>).
-            </p>
-            <p><strong>Q7.</strong> Que fait <span class="kv">ThreadPoolExecutor</span> ?
-                Les <span class="kv">N</span> attaquants travaillent-ils l'un après
-                l'autre ou tous en même temps ? Pourquoi est-ce bien plus efficace pour
-                saturer un serveur ?</p>
+            <p><strong>Q6.</strong> Regardez la ligne 4 du programme : quelle est la
+                cible de l'attaque ? Pourquoi cette adresse uniquement — que
+                risquerait-on avec une autre ? (Aide : relisez l'encadré légal en haut
+                du TP.)</p>
+            <p><strong>Q7.</strong> Pendant l'attaque, le programme affiche des
+                lignes comme « Attaquant 2 : 3/10 ». Expliquez avec vos mots ce que
+                veut dire cette ligne.</p>
         </div>
     </section>
 
@@ -239,25 +368,26 @@ print("Terminé :", N * X, "requêtes en", round(fin - debut, 1), "s")</div>
                 <span class="step-num">0</span>
                 <div class="step-head"><span class="step-title">Préparer la cible</span></div>
                 <div class="step-body">
-                    <p>Dans un dossier <code>studio-nova</code> de votre VM, créez le
+                    <p>Dans le dossier <code>studio-nova</code> de votre VM, créez le
                         fichier <code>login.html</code> (à recopier) :</p>
                     <div class="fil">&lt;!DOCTYPE html&gt;
-&lt;html lang="fr"&gt;
-&lt;head&gt;
-&lt;meta charset="utf-8"&gt;
-&lt;title&gt;Studio Nova — Connexion&lt;/title&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;h1&gt;Studio Nova — Intranet&lt;/h1&gt;
-&lt;form action="http://127.0.0.1:8000/connexion" method="get"&gt;
-&lt;label&gt;Utilisateur : &lt;input type="text" name="utilisateur"&gt;&lt;/label&gt;&lt;br&gt;
-&lt;label&gt;Mot de passe : &lt;input type="password"
-name="motdepasse"&gt;&lt;/label&gt;&lt;br&gt;
-&lt;button type="submit"&gt;Se connecter&lt;/button&gt;
-&lt;/form&gt;
-&lt;/body&gt;
-&lt;/html&gt;</div>
-                    <p>Puis lancez le serveur dans ce dossier :</p>
+                        &lt;html lang="fr"&gt;
+                        &lt;head&gt;
+                        &lt;meta charset="utf-8"&gt;
+                        &lt;title&gt;Studio Nova — Connexion&lt;/title&gt;
+                        &lt;/head&gt;
+                        &lt;body&gt;
+                        &lt;h1&gt;Studio Nova — Intranet&lt;/h1&gt;
+                        &lt;form action="http://127.0.0.1:8000/connexion" method="get"&gt;
+                        &lt;label&gt;Utilisateur : &lt;input type="text" name="utilisateur"&gt;&lt;/label&gt;&lt;br&gt;
+                        &lt;label&gt;Mot de passe : &lt;input type="password"
+                        name="motdepasse"&gt;&lt;/label&gt;&lt;br&gt;
+                        &lt;button type="submit"&gt;Se connecter&lt;/button&gt;
+                        &lt;/form&gt;
+                        &lt;/body&gt;
+                        &lt;/html&gt;</div>
+                    <p>Puis lancez le serveur dans ce dossier (terminal 1, il y restera
+                        jusqu'à la fin) :</p>
                     <div class="fil">python3 -m http.server 8000</div>
                     <p>Vérifiez : <code>http://127.0.0.1:8000/login.html</code>
                         s'affiche dans le navigateur.</p>
@@ -267,19 +397,24 @@ name="motdepasse"&gt;&lt;/label&gt;&lt;br&gt;
                 <span class="step-num">1</span>
                 <div class="step-head"><span class="step-title">Palier 1 — N = 5, X = 5</span></div>
                 <div class="step-body">
-                    <p>Lancez <span class="kv">python3 dos.py</span>. Pendant l'attaque,
-                        ouvrez <code>http://127.0.0.1:8000/login.html</code> dans le
+                    <p>Ouvrez un <strong>second terminal</strong>, et lancez
+                        l'attaque (voir partie 00) :</p>
+                    <div class="fil">python3 dos.py</div>
+                    <p>Pendant l'attaque, ouvrez
+                        <code>http://127.0.0.1:8000/login.html</code> dans le
                         navigateur : réaction du site ? Chronométrez : combien de temps
-                        met la page à s'afficher ?</p>
+                        met la page à s'afficher ?
+                    </p>
                 </div>
             </li>
             <li class="step">
                 <span class="step-num">2</span>
                 <div class="step-head"><span class="step-title">Palier 2 — N = 20, X = 20</span></div>
                 <div class="step-body">
-                    <p>Modifiez les deux valeurs, relancez, mêmes mesures. Ouvrez aussi le
-                        terminal du serveur : que voit-on défiler ? Estimez le nombre de
-                        lignes de log.</p>
+                    <p>Modifiez les deux valeurs dans nano (<span class="kv">Ctrl+O</span>
+                        pour enregistrer !), relancez <span class="kv">python3 dos.py</span>,
+                        mêmes mesures. Ouvrez aussi le terminal du serveur : que voit-on
+                        défiler ? Estimez le nombre de lignes de log.</p>
                 </div>
             </li>
             <li class="step">
@@ -346,18 +481,19 @@ name="motdepasse"&gt;&lt;/label&gt;&lt;br&gt;
         </div>
         <div class="callout question">
             <span class="lbl">✍️ Dans le compte rendu</span>
-            <p><strong>Q9.</strong> Chaque requête reçue oblige le serveur à préparer du
-                travail (lire, chercher, répondre). Expliquez, avec vos mots, pourquoi
-                2 000 requêtes simultanées l'épuisent alors qu'une seule est facile.
-                Appuyez-vous sur le log que vous avez regardé.</p>
-            <p><strong>Q10.</strong> Votre attaque est un <strong>DoS</strong> : une seule
-                machine attaquante. Cherchez la différence avec une <strong>DDoS</strong>.
-                Pourquoi une DDoS est-elle encore plus difficile à contrer ? (Indice :
-                contre qui peut-on bloquer une seule adresse ? Et un millier ?)</p>
-            <p><strong>Q11.</strong> Le hacker de mardi soir voulait-il voler des données ?
-                Déranger un service ? Expliquez pourquoi une attaque de disponibilité peut
-                servir de diversion pendant qu'une autre attaque (vol de données, TP 6)
-                se déroule ailleurs.</p>
+            <p><strong>Q9.</strong> Pendant l'attaque, un vrai visiteur veut ouvrir le
+                site du studio. Que se passe-t-il pour lui ? Appuyez-vous sur ce que
+                vous avez <strong>vu</strong> dans le navigateur pendant vos paliers.</p>
+            <p><strong>Q10.</strong> Vous avez fait une attaque <strong>DoS</strong> :
+                une seule machine qui attaque. Une <strong>DDoS</strong>, ce sont des
+                milliers de machines qui attaquent <em>en même temps</em>. À votre
+                avis, laquelle est la plus difficile à arrêter ? Pourquoi ? (Aide :
+                imaginez le magasin du cours : un seul personne à virer, ou des
+                centaines venues de partout ?)</p>
+            <p><strong>Q11.</strong> Le hacker de mardi soir ne volait rien : il
+                voulait juste faire tomber le site. À votre avis, pourquoi faire
+                tomber un site peut <em>aider</em> un hacker qui veut voler des
+                données ailleurs ? (une phrase suffit)</p>
         </div>
     </section>
 
