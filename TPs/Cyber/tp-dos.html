@@ -304,36 +304,36 @@ Ctrl+X → taper Y -> quitter</div>
             voir partie 00) et lisez-le ligne par ligne avec ses commentaires :
         </p>
         <div class="fil">import urllib.request
-            import time
-            from concurrent.futures import ThreadPoolExecutor
+import time
+from concurrent.futures import ThreadPoolExecutor
 
-            # Ligne 4 : la cible — UNIQUEMENT notre propre VM (127.0.0.1)
-            URL = "http://127.0.0.1:8000/"
+# Ligne 4 : la cible — UNIQUEMENT notre propre VM (127.0.0.1)
+URL = "http://127.0.0.1:8000/"
 
-            # Ligne 7 : N = nombre d'attaquants (threads) lancés en même temps
-            N = 10
-            # Ligne 9 : X = nombre de requêtes envoyées par chaque attaquant
-            X = 10
+# Ligne 7 : N = nombre d'attaquants (threads) lancés en même temps
+N = 10
+# Ligne 9 : X = nombre de requêtes envoyées par chaque attaquant
+X = 10
 
-            # Ligne 12 : un attaquant envoie X requêtes, une par une
-            def attaquant(numero):
-            for i in range(X):
-            try:
+# Ligne 12 : un attaquant envoie X requêtes, une par une
+def attaquant(numero):
+    for i in range(X):
+        try:
             urllib.request.urlopen(URL, timeout=5)
-            except Exception:
+        except Exception:
             # Ligne 18 : si le serveur refuse (il sature), on ne
             # s'arrête pas : c'est justement le but
             pass
-            print("Attaquant", numero, ":", i + 1, "/", X)
+    print("Attaquant", numero, ":", i + 1, "/", X)
 
-            # Ligne 22 : chrono, puis lancement des N attaquants EN MÊME TEMPS
-            debut = time.time()
-            with ThreadPoolExecutor(max_workers=N) as executor:
-            for i in range(N):
-            executor.submit(attaquant, i)
-            fin = time.time()
+# Ligne 22 : chrono, puis lancement des N attaquants EN MÊME TEMPS
+debut = time.time()
+with ThreadPoolExecutor(max_workers=N) as executor:
+    for i in range(N):
+        executor.submit(attaquant, i)
+        fin = time.time()
 
-            print("Terminé :", N * X, "requêtes en", round(fin - debut, 1), "s")</div>
+    print("Terminé :", N * X, "requêtes en", round(fin - debut, 1), "s")</div>
         <div class="callout question">
             <span class="lbl">✍️ Dans le compte rendu — lecture du programme</span>
             <p><strong>Q4.</strong> En une phrase : que fait ce programme au serveur ?
